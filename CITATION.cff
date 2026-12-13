@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite it as below."
+title: "Modeling methods on biological problems: code"
+authors:
+  - family-names: George
+    given-names: Chloe
+license: MIT
+repository-code: "https://github.com/chloelzebub/blog-code"
+url: "https://chloelzebub.github.io"

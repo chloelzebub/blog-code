@@ -1,0 +1,37 @@
+# Modeling methods on biological problems: code
+
+Code for a blog series in which each post takes one modeling method and applies it to one
+biological question. The posts follow one thread, getting a drug into a tumor.
+Blog: https://chloelzebub.github.io
+
+| Post | Method | Question |
+|---|---|---|
+| [01](posts/01-pde-modes-spheroid) | modal reduction of a diffusion PDE | which molecules reach the core of a spheroid, and how many modes that takes |
+
+Later posts are added here as they are published. All data are simulated.
+
+## Setup
+
+With [uv](https://docs.astral.sh/uv/):
+
+    uv sync
+    uv run python run.py 01          # one post: its results, then its figures
+
+Or with pip: `pip install numpy scipy matplotlib`, then `python run.py 01`.
+
+## Layout
+
+    posts/NN-name/code/        models and analysis scripts
+    posts/NN-name/code/figs/   one script per figure; each writes posts/NN-name/figures/
+    posts/NN-name/results/     tables written by the analysis scripts (not tracked)
+    style/                     a stand-in for the figure style package used for the posts
+    run.py                     reproduce a post
+    tools/export.py            how this repository is filled from the working folders
+
+Fonts: figures use Montserrat if it is installed, otherwise the matplotlib default.
+Run times and the fit-timing tables depend on the machine; every other number in a post
+should reproduce.
+
+## License
+
+Code: MIT (see LICENSE). Blog text and figures: CC BY 4.0.
