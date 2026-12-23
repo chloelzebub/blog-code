@@ -1,5 +1,7 @@
 # Modeling methods on biological problems: code
 
+![Hand-drawn pipeline from a model switchboard through an atlas and four studies to a digital twin (synthetic data)](banner.png)
+
 Code for a blog series in which each post takes one modeling method and applies it to one
 biological question. The posts follow one thread, getting a drug into a tumor.
 Blog: https://chloelzebub.github.io
