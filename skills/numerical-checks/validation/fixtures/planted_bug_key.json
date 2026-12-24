@@ -1,0 +1,11 @@
+{
+ "case_1": "unit slip: clearance entered in L/h and used as L/day",
+ "case_2": "fast input: doses given as a 3-minute pulse inside the equations, one solver call, no restart",
+ "case_3": "exposure: AUC taken by trapezoid over the daily output samples",
+ "case_4": "clean",
+ "case_5": "objective: unweighted sum of squares reported as chi-square and used with the 3.84 rule",
+ "case_6": "closed form: Gompertz written with log10 instead of the natural log",
+ "case_7": "fit: upper bound on K below the value the data want",
+ "case_8": "conservation: return flow from the peripheral compartment divided by the wrong volume",
+ "case_9": "positivity: tumor advanced with a fixed half-day Euler step and negative values clipped"
+}

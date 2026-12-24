@@ -1,0 +1,630 @@
+{
+ "reproduce": {
+  "Vcen": 14.329900000000002,
+  "Vp": 44.1796,
+  "Q": 1.907608695652174,
+  "Kcen": 2.0676728754575016,
+  "Kp": 2.241911434236616,
+  "CL": 1.095,
+  "published": {
+   "Vcen": 14.33,
+   "Vp": 44.18,
+   "Q": 1.91,
+   "Kcen": 2.07,
+   "Kp": 2.24,
+   "CL": 1.1
+  }
+ },
+ "authors": {
+  "four": [
+   0.22890413606055082,
+   0.08245411345430283
+  ],
+  "two": [
+   0.3292626258697937,
+   0.09779430720113734
+  ]
+ },
+ "runs": {
+  "skill as written: 1% on every sampled output, full liver storage": {
+   "compartments": 11,
+   "garden": {
+    "central": [
+     "art",
+     "lung",
+     "ven"
+    ],
+    "lump1": [
+     "adipose"
+    ],
+    "lump2": [
+     "bone"
+    ],
+    "lump3": [
+     "brain"
+    ],
+    "lump4": [
+     "gut"
+    ],
+    "lump5": [
+     "heart"
+    ],
+    "lump6": [
+     "kidney"
+    ],
+    "lump7": [
+     "liver"
+    ],
+    "lump8": [
+     "muscle"
+    ],
+    "lump9": [
+     "skin"
+    ],
+    "lump10": [
+     "spleen"
+    ]
+   },
+   "worst": 0.05728011757856066,
+   "resid": 0.012012447647265011,
+   "steps": [
+    [
+     "mass vein+artery+lung into central",
+     11,
+     0.05728011757856066,
+     0.012012447647265011
+    ]
+   ]
+  },
+  "same, liver storage scaled by (1-E)": {
+   "compartments": 11,
+   "garden": {
+    "central": [
+     "art",
+     "lung",
+     "ven"
+    ],
+    "lump1": [
+     "adipose"
+    ],
+    "lump2": [
+     "bone"
+    ],
+    "lump3": [
+     "brain"
+    ],
+    "lump4": [
+     "gut"
+    ],
+    "lump5": [
+     "heart"
+    ],
+    "lump6": [
+     "kidney"
+    ],
+    "lump7": [
+     "liver"
+    ],
+    "lump8": [
+     "muscle"
+    ],
+    "lump9": [
+     "skin"
+    ],
+    "lump10": [
+     "spleen"
+    ]
+   },
+   "worst": 0.05728011757856066,
+   "resid": 0.012012447647265011,
+   "steps": [
+    [
+     "mass vein+artery+lung into central",
+     11,
+     0.05728011757856066,
+     0.012012447647265011
+    ]
+   ]
+  },
+  "5% on every sampled output, scaled": {
+   "compartments": 11,
+   "garden": {
+    "central": [
+     "art",
+     "lung",
+     "ven"
+    ],
+    "lump1": [
+     "adipose"
+    ],
+    "lump2": [
+     "bone"
+    ],
+    "lump3": [
+     "brain"
+    ],
+    "lump4": [
+     "gut"
+    ],
+    "lump5": [
+     "heart"
+    ],
+    "lump6": [
+     "kidney"
+    ],
+    "lump7": [
+     "liver"
+    ],
+    "lump8": [
+     "muscle"
+    ],
+    "lump9": [
+     "skin"
+    ],
+    "lump10": [
+     "spleen"
+    ]
+   },
+   "worst": 0.05728011757856066,
+   "resid": 0.012012447647265011,
+   "steps": [
+    [
+     "mass vein+artery+lung into central",
+     11,
+     0.05728011757856066,
+     0.012012447647265011
+    ]
+   ]
+  },
+  "authors' criterion: residual below 0.09, scaled": {
+   "compartments": 2,
+   "garden": {
+    "central": [
+     "art",
+     "brain",
+     "gut",
+     "heart",
+     "kidney",
+     "liver",
+     "lung",
+     "spleen",
+     "ven"
+    ],
+    "lump1": [
+     "adipose",
+     "bone",
+     "muscle",
+     "skin"
+    ]
+   },
+   "worst": 0.29159150639155385,
+   "resid": 0.07439591862672874,
+   "steps": [
+    [
+     "mass vein+artery+lung into central",
+     11,
+     0.05728011757856066,
+     0.012012447647265011
+    ],
+    [
+     "mass brain with heart",
+     10,
+     0.057383811809482044,
+     0.012016741994018695
+    ],
+    [
+     "mass gut with spleen",
+     9,
+     0.05748118874948893,
+     0.012029506771532934
+    ],
+    [
+     "mass adipose with bone",
+     8,
+     0.057499746419643505,
+     0.012138191961213294
+    ],
+    [
+     "mass brain+heart with kidney",
+     7,
+     0.0650688949632916,
+     0.01233523457734959
+    ],
+    [
+     "prune brain+heart+kidney into central",
+     6,
+     0.08431006021922749,
+     0.013546800582142584
+    ],
+    [
+     "mass adipose+bone with skin",
+     5,
+     0.08541054959975425,
+     0.018944753780128505
+    ],
+    [
+     "mass adipose+bone+skin with muscle",
+     4,
+     0.08694812766515303,
+     0.037575011325049056
+    ],
+    [
+     "prune gut+spleen into central",
+     3,
+     0.221736258976719,
+     0.05823577727882328
+    ],
+    [
+     "prune liver into central",
+     2,
+     0.29159150639155385,
+     0.07439591862672874
+    ]
+   ]
+  },
+  "authors' criterion, full liver storage": {
+   "compartments": 3,
+   "garden": {
+    "central": [
+     "art",
+     "brain",
+     "gut",
+     "heart",
+     "kidney",
+     "lung",
+     "spleen",
+     "ven"
+    ],
+    "lump1": [
+     "adipose",
+     "bone",
+     "muscle",
+     "skin"
+    ],
+    "lump2": [
+     "liver"
+    ]
+   },
+   "worst": 0.221736258976719,
+   "resid": 0.05823577727882328,
+   "steps": [
+    [
+     "mass vein+artery+lung into central",
+     11,
+     0.05728011757856066,
+     0.012012447647265011
+    ],
+    [
+     "mass brain with heart",
+     10,
+     0.057383811809482044,
+     0.012016741994018695
+    ],
+    [
+     "mass gut with spleen",
+     9,
+     0.05748118874948893,
+     0.012029506771532934
+    ],
+    [
+     "mass adipose with bone",
+     8,
+     0.057499746419643505,
+     0.012138191961213294
+    ],
+    [
+     "mass brain+heart with kidney",
+     7,
+     0.0650688949632916,
+     0.01233523457734959
+    ],
+    [
+     "prune brain+heart+kidney into central",
+     6,
+     0.08431006021922749,
+     0.013546800582142584
+    ],
+    [
+     "mass adipose+bone with skin",
+     5,
+     0.08541054959975425,
+     0.018944753780128505
+    ],
+    [
+     "mass adipose+bone+skin with muscle",
+     4,
+     0.08694812766515303,
+     0.037575011325049056
+    ],
+    [
+     "prune gut+spleen into central",
+     3,
+     0.221736258976719,
+     0.05823577727882328
+    ]
+   ]
+  }
+ },
+ "pointwise_windows": {
+  "from15_tol3": {
+   "compartments": 6,
+   "garden": {
+    "central": [
+     "art",
+     "kidney",
+     "lung",
+     "ven"
+    ],
+    "lump1": [
+     "adipose",
+     "skin"
+    ],
+    "lump2": [
+     "bone",
+     "muscle"
+    ],
+    "lump3": [
+     "brain",
+     "heart"
+    ],
+    "lump4": [
+     "gut",
+     "spleen"
+    ],
+    "lump5": [
+     "liver"
+    ]
+   },
+   "worst": 0.02462345129071175,
+   "resid": 0.0219711052595696,
+   "steps": [
+    [
+     "mass bone with muscle",
+     10,
+     0.02715663611796515,
+     0.016735544637366543
+    ],
+    [
+     "mass adipose with skin",
+     9,
+     0.024617201039217385,
+     0.02169517318503556
+    ],
+    [
+     "mass brain with heart",
+     8,
+     0.02461733795690746,
+     0.021699452925836422
+    ],
+    [
+     "mass gut with spleen",
+     7,
+     0.024617824609219907,
+     0.021712108931558532
+    ],
+    [
+     "prune kidney into central",
+     6,
+     0.02462345129071175,
+     0.0219711052595696
+    ]
+   ]
+  },
+  "from15_tol10": {
+   "compartments": 3,
+   "garden": {
+    "central": [
+     "art",
+     "brain",
+     "gut",
+     "heart",
+     "kidney",
+     "lung",
+     "spleen",
+     "ven"
+    ],
+    "lump1": [
+     "adipose",
+     "bone",
+     "muscle",
+     "skin"
+    ],
+    "lump2": [
+     "liver"
+    ]
+   },
+   "worst": 0.0965041464623182,
+   "resid": 0.05823577727882328,
+   "steps": [
+    [
+     "mass bone with muscle",
+     10,
+     0.02715663611796515,
+     0.016735544637366543
+    ],
+    [
+     "mass adipose with skin",
+     9,
+     0.024617201039217385,
+     0.02169517318503556
+    ],
+    [
+     "mass brain with heart",
+     8,
+     0.02461733795690746,
+     0.021699452925836422
+    ],
+    [
+     "mass gut with spleen",
+     7,
+     0.024617824609219907,
+     0.021712108931558532
+    ],
+    [
+     "prune kidney into central",
+     6,
+     0.02462345129071175,
+     0.0219711052595696
+    ],
+    [
+     "prune brain+heart into central",
+     5,
+     0.04245089652800993,
+     0.023521158646468653
+    ],
+    [
+     "mass adipose+skin with bone+muscle",
+     4,
+     0.056025530689034486,
+     0.037575011325049056
+    ],
+    [
+     "prune gut+spleen into central",
+     3,
+     0.0965041464623182,
+     0.05823577727882328
+    ]
+   ]
+  },
+  "from30_tol3": {
+   "compartments": 6,
+   "garden": {
+    "central": [
+     "art",
+     "kidney",
+     "lung",
+     "ven"
+    ],
+    "lump1": [
+     "adipose",
+     "skin"
+    ],
+    "lump2": [
+     "bone",
+     "muscle"
+    ],
+    "lump3": [
+     "brain",
+     "heart"
+    ],
+    "lump4": [
+     "gut",
+     "spleen"
+    ],
+    "lump5": [
+     "liver"
+    ]
+   },
+   "worst": 0.02462345129071175,
+   "resid": 0.0219711052595696,
+   "steps": [
+    [
+     "mass bone with muscle",
+     10,
+     0.02715663611796515,
+     0.016735544637366543
+    ],
+    [
+     "mass adipose with skin",
+     9,
+     0.024617201039217385,
+     0.02169517318503556
+    ],
+    [
+     "mass brain with heart",
+     8,
+     0.02461733795690746,
+     0.021699452925836422
+    ],
+    [
+     "mass gut with spleen",
+     7,
+     0.024617824609219907,
+     0.021712108931558532
+    ],
+    [
+     "prune kidney into central",
+     6,
+     0.02462345129071175,
+     0.0219711052595696
+    ]
+   ]
+  },
+  "from30_tol10": {
+   "compartments": 3,
+   "garden": {
+    "central": [
+     "art",
+     "brain",
+     "gut",
+     "heart",
+     "kidney",
+     "lung",
+     "spleen",
+     "ven"
+    ],
+    "lump1": [
+     "adipose",
+     "bone",
+     "muscle",
+     "skin"
+    ],
+    "lump2": [
+     "liver"
+    ]
+   },
+   "worst": 0.0965041464623182,
+   "resid": 0.05823577727882328,
+   "steps": [
+    [
+     "mass bone with muscle",
+     10,
+     0.02715663611796515,
+     0.016735544637366543
+    ],
+    [
+     "mass adipose with skin",
+     9,
+     0.024617201039217385,
+     0.02169517318503556
+    ],
+    [
+     "mass brain with heart",
+     8,
+     0.02461733795690746,
+     0.021699452925836422
+    ],
+    [
+     "mass gut with spleen",
+     7,
+     0.024617824609219907,
+     0.021712108931558532
+    ],
+    [
+     "prune kidney into central",
+     6,
+     0.02462345129071175,
+     0.0219711052595696
+    ],
+    [
+     "prune brain+heart into central",
+     5,
+     0.04245089652800993,
+     0.023521158646468653
+    ],
+    [
+     "mass adipose+skin with bone+muscle",
+     4,
+     0.056025530689034486,
+     0.037575011325049056
+    ],
+    [
+     "prune gut+spleen into central",
+     3,
+     0.0965041464623182,
+     0.05823577727882328
+    ]
+   ]
+  }
+ }
+}

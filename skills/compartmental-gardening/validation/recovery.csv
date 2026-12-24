@@ -1,0 +1,32 @@
+model,test,criterion,compartments,residual,worst_pointwise_pct,note
+lidocaine,reproduce Table 4,-,-,-,-,"all six minimal lumped parameters match to the printed digits"
+lidocaine,authors 4-compartment,-,4,0.082,22.9,published reduction scored here
+lidocaine,authors minimal,-,2,0.098,32.9,published reduction scored here; time span not stated in paper
+lidocaine,skill,1% pointwise from 5 min,11,0.012,5.7,no reduction passes
+lidocaine,skill,3% pointwise from 15 min,6,0.022,2.5,
+lidocaine,skill,10% pointwise from 15 min,3,0.058,9.7,liver kept
+lidocaine,skill,residual < 0.09 scaled liver storage,2,0.074,29.2,"peripheral {adipose,bone,muscle,skin}; authors' has no skin"
+lidocaine,skill,residual < 0.09 full liver storage,3,0.058,22.2,liver could not be merged
+tmdd,reproduce,-,-,-,-,"Kd 0.0110, R* 36.7, terminal slope 0.00300"
+tmdd,prune complex (QSS),free ligand above LLOQ,2,-,99 to 300,fails at all doses
+tmdd,Michaelis-Menten (paper),free ligand above LLOQ,1,-,2.8,"L0 = 900 mg/L up to 1344 h; fails at lower doses and later times"
+planted lidocaine,scaled liver storage,10% pointwise from 15 min,2,-,-,"recovered 6 of 6 at spreads 1 and 1.5; 0 of 6 with full storage"
+planted lidocaine,either rule,3% pointwise from 15 min,3 to 5,-,-,"not recovered; correct, planted model is 3.7 to 5.6% off"
+planted lidocaine,spread 10,10% pointwise,3,0.033 to 0.040,6.7 to 7.9,"5.2 min part merged into central; right for a 15 min window"
+cao2012 amoxicillin,reproduce,-,-,-,-,"Vss 15.41 (15.4); cefazolin 11.62 (11.6)"
+cao2012 amoxicillin,planted spread 1,3% pointwise,3,-,1.7,recovered 3 of 3
+cao2012 amoxicillin,planted spread 1.5,10% pointwise,3,-,6.1,recovered 3 of 3; at 3% stops at 4
+cao2012 amoxicillin,planted spread 3 and 10,all,3 to 5,-,-,"regrouped by time constant across planted tissues"
+cao2012 amoxicillin,planted spread 10,0.09 integrated,3,-,104.7,integrated measure passes a model 105% off at one sample
+cao2013 adecatumumab,reproduce (weak),-,-,-,-,"mouse TER/CLp 9.7 and 10.0 (paper: five to ten-fold); Vlymph inferred"
+cao2013 adecatumumab,planted spread 1,3% pointwise,4,-,0.35,recovered 3 of 3
+cao2013 adecatumumab,planted spread 1.5,3% pointwise,4 to 5,-,2.1,recovered 2 of 3
+cao2013 adecatumumab,planted spread 1 and 1.5,10% pointwise,3,-,7.2 to 8.5,tight and leaky merged; goes past the published model
+simeoni2004 graft,model properties,-,-,-,-,"late growth 0.8140 g/day; threshold 434 ng/mL behaves as expected; PK and schedule assumed"
+simeoni2004 graft,PK judged on plasma,3% pointwise,5 to 6,-,2.9,tumor error 0.00%
+simeoni2004 graft,PK judged on tumor weight,3% pointwise,1 to 2,-,2.8,plasma 80 to 181% off
+simeoni2004 graft,damage chain 3 to 2 stages,tumor weight,2,-,1.2 to 7.8,dose dependent (10 to 60 mg/kg)
+simeoni2004 graft,prune damage chain,tumor weight,0,-,14.8 to 74.4,fails at every dose
+simeoni2004 graft,planted 6-stage chain,3% and 10%,2 to 5,-,-,stage count follows the limit; 3 recovered only at spread 10 and 3%
+ryu2022,dropped,-,-,-,-,parameters in a supplement that could not be read
+gulati2014,dropped,-,-,-,-,parameters in earlier papers; reduced equations are images

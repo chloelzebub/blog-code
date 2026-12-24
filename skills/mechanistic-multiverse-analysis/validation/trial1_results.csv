@@ -1,0 +1,73 @@
+cutoff,question,members,configs,truth_in_set,lo,hi,ratio,verdict,split_on,truth,truth_inside,truth_within_band,seed,loop
+2.0,"Q1 day-40 weight, 30 mg/kg every 4 days x3 (in the data)",15,5,True,19.425745998610882,19.58021324386461,1.0079516763610918,shared,,18.950765718683726,False,True,1,all 24
+2.0,"Q2 day-40 weight, 60 mg/kg every 4 days x3 (new dose)",15,5,True,13.168524467149778,18.033970791234307,1.3694754363878716,split,kill,15.689007251630734,True,True,1,all 24
+2.0,"Q3 day-40 weight, 15 mg/kg daily x12 (new schedule, same total as Q2)",15,5,True,10.161278182767566,14.184547649079619,1.3959412776568882,split,kill,11.567964671125601,True,True,1,all 24
+2.0,"Q4 day-60 weight, no drug (later time)",15,5,True,43.19633487207052,43.86878622670604,1.0155673243257104,shared,,41.68591286991287,False,True,1,all 24
+4.0,"Q1 day-40 weight, 30 mg/kg every 4 days x3 (in the data)",28,8,True,19.224242198577397,19.641475559988255,1.021703501084778,shared,,18.950765718683726,False,True,1,all 24
+4.0,"Q2 day-40 weight, 60 mg/kg every 4 days x3 (new dose)",28,8,True,12.898326043412307,18.033970791234307,1.3981636632952832,split,kill,15.689007251630734,True,True,1,all 24
+4.0,"Q3 day-40 weight, 15 mg/kg daily x12 (new schedule, same total as Q2)",28,8,True,9.645778133469989,14.184547649079619,1.470544672789073,split,kill,11.567964671125601,True,True,1,all 24
+4.0,"Q4 day-60 weight, no drug (later time)",28,8,True,41.68147801946844,44.93039020357063,1.0779461846958664,shared,,41.68591286991287,True,True,1,all 24
+10.0,"Q1 day-40 weight, 30 mg/kg every 4 days x3 (in the data)",34,8,True,19.198763490670164,19.641475559988255,1.0230594053379132,shared,,18.950765718683726,False,True,1,all 24
+10.0,"Q2 day-40 weight, 60 mg/kg every 4 days x3 (new dose)",34,8,True,12.348463785972392,18.033970791234307,1.4604222115240388,split,kill,15.689007251630734,True,False,1,all 24
+10.0,"Q3 day-40 weight, 15 mg/kg daily x12 (new schedule, same total as Q2)",34,8,True,9.645778133469989,14.184547649079619,1.470544672789073,split,kill,11.567964671125601,True,True,1,all 24
+10.0,"Q4 day-60 weight, no drug (later time)",34,8,True,41.601161147038965,46.6531411078163,1.121438436367705,shared,,41.68591286991287,True,True,1,all 24
+2.0,"Q1 day-40 weight, 30 mg/kg every 4 days x3 (in the data)",6,2,False,19.548137632481176,19.58021324386461,1.0016408525449574,shared,,18.950765718683726,False,True,1,screen then cross
+2.0,"Q2 day-40 weight, 60 mg/kg every 4 days x3 (new dose)",6,2,False,13.16930727050363,18.033970791234307,1.369394032716243,split,kill,15.689007251630734,True,True,1,screen then cross
+2.0,"Q3 day-40 weight, 15 mg/kg daily x12 (new schedule, same total as Q2)",6,2,False,10.161278182767566,13.167505109587688,1.2958512573662593,split,kill,11.567964671125601,True,True,1,screen then cross
+2.0,"Q4 day-60 weight, no drug (later time)",6,2,False,43.200797403238056,43.334828764258916,1.003102520533818,shared,,41.68591286991287,False,True,1,screen then cross
+4.0,"Q1 day-40 weight, 30 mg/kg every 4 days x3 (in the data)",15,4,False,19.37642500365577,19.641475559988255,1.0136790226413015,shared,,18.950765718683726,False,True,1,screen then cross
+4.0,"Q2 day-40 weight, 60 mg/kg every 4 days x3 (new dose)",15,4,False,12.898326043412307,18.033970791234307,1.3981636632952832,split,kill,15.689007251630734,True,True,1,screen then cross
+4.0,"Q3 day-40 weight, 15 mg/kg daily x12 (new schedule, same total as Q2)",15,4,False,9.645778133469989,13.441503026806403,1.3935115281332864,split,kill,11.567964671125601,True,True,1,screen then cross
+4.0,"Q4 day-60 weight, no drug (later time)",15,4,False,41.68147801946844,44.8416582542319,1.075817374645098,shared,,41.68591286991287,True,True,1,screen then cross
+10.0,"Q1 day-40 weight, 30 mg/kg every 4 days x3 (in the data)",17,4,False,19.273865871467343,19.641475559988255,1.019072960815044,shared,,18.950765718683726,False,True,1,screen then cross
+10.0,"Q2 day-40 weight, 60 mg/kg every 4 days x3 (new dose)",17,4,False,12.493403524192559,18.033970791234307,1.4434794134610993,split,kill,15.689007251630734,True,False,1,screen then cross
+10.0,"Q3 day-40 weight, 15 mg/kg daily x12 (new schedule, same total as Q2)",17,4,False,9.645778133469989,13.510445304137141,1.4006589325600496,split,kill,11.567964671125601,True,True,1,screen then cross
+10.0,"Q4 day-60 weight, no drug (later time)",17,4,False,41.601161147038965,46.16304662561514,1.1096576478346896,shared,,41.68591286991287,True,True,1,screen then cross
+2.0,"Q1 day-40 weight, 30 mg/kg every 4 days x3 (in the data)",12,4,True,18.844196647936627,18.932586096777857,1.0046905395062786,shared,,18.950765718683726,False,True,2,all 24
+2.0,"Q2 day-40 weight, 60 mg/kg every 4 days x3 (new dose)",12,4,True,13.03822696960157,17.501714685807205,1.3423385500660625,split,kill,15.689007251630734,True,True,2,all 24
+2.0,"Q3 day-40 weight, 15 mg/kg daily x12 (new schedule, same total as Q2)",12,4,True,10.153920439420999,13.028200226663222,1.2830709384016132,split,kill,11.567964671125601,True,True,2,all 24
+2.0,"Q4 day-60 weight, no drug (later time)",12,4,True,42.162789016869354,42.48056170059256,1.0075368041615098,shared,,41.68591286991287,False,True,2,all 24
+4.0,"Q1 day-40 weight, 30 mg/kg every 4 days x3 (in the data)",24,6,True,18.64497207059772,18.932586096777857,1.0154258223123698,shared,,18.950765718683726,False,True,2,all 24
+4.0,"Q2 day-40 weight, 60 mg/kg every 4 days x3 (new dose)",24,6,True,12.689285026635178,17.501714685807205,1.3792514431719831,split,kill,15.689007251630734,True,True,2,all 24
+4.0,"Q3 day-40 weight, 15 mg/kg daily x12 (new schedule, same total as Q2)",24,6,True,10.137926689209179,13.028200226663222,1.2850951309926568,split,kill,11.567964671125601,True,True,2,all 24
+4.0,"Q4 day-60 weight, no drug (later time)",24,6,True,41.916333268244124,44.08484194261631,1.0517342168384525,shared,,41.68591286991287,False,True,2,all 24
+10.0,"Q1 day-40 weight, 30 mg/kg every 4 days x3 (in the data)",34,8,True,18.308529563737835,18.932586096777857,1.0340855627355263,shared,,18.950765718683726,False,True,2,all 24
+10.0,"Q2 day-40 weight, 60 mg/kg every 4 days x3 (new dose)",34,8,True,12.025423721186481,17.501714685807205,1.4553927654933734,split,kill,15.689007251630734,True,False,2,all 24
+10.0,"Q3 day-40 weight, 15 mg/kg daily x12 (new schedule, same total as Q2)",34,8,True,10.137926689209179,13.360697377844156,1.3178924830917644,split,kill,11.567964671125601,True,True,2,all 24
+10.0,"Q4 day-60 weight, no drug (later time)",34,8,True,40.384184224131275,45.333120957314954,1.1225464084087275,shared,,41.68591286991287,True,True,2,all 24
+2.0,"Q1 day-40 weight, 30 mg/kg every 4 days x3 (in the data)",6,2,False,18.864665412842218,18.9186250006102,1.002860352229266,shared,,18.950765718683726,False,True,2,screen then cross
+2.0,"Q2 day-40 weight, 60 mg/kg every 4 days x3 (new dose)",6,2,False,13.041105593707098,17.501714685807205,1.342042249412699,split,kill,15.689007251630734,True,True,2,screen then cross
+2.0,"Q3 day-40 weight, 15 mg/kg daily x12 (new schedule, same total as Q2)",6,2,False,10.153920439420999,13.028200226663222,1.2830709384016132,split,kill,11.567964671125601,True,True,2,screen then cross
+2.0,"Q4 day-60 weight, no drug (later time)",6,2,False,42.162789016869354,42.3813171235221,1.0051829613682652,shared,,41.68591286991287,False,True,2,screen then cross
+4.0,"Q1 day-40 weight, 30 mg/kg every 4 days x3 (in the data)",13,4,False,18.598395067419474,18.9186250006102,1.0172181487719711,shared,,18.950765718683726,False,True,2,screen then cross
+4.0,"Q2 day-40 weight, 60 mg/kg every 4 days x3 (new dose)",13,4,False,12.689285026635178,17.501714685807205,1.3792514431719831,split,kill,15.689007251630734,True,True,2,screen then cross
+4.0,"Q3 day-40 weight, 15 mg/kg daily x12 (new schedule, same total as Q2)",13,4,False,10.137926689209179,13.028200226663222,1.2850951309926568,split,kill,11.567964671125601,True,True,2,screen then cross
+4.0,"Q4 day-60 weight, no drug (later time)",13,4,False,41.916333268244124,44.04576838840188,1.0508020371565043,shared,,41.68591286991287,False,True,2,screen then cross
+10.0,"Q1 day-40 weight, 30 mg/kg every 4 days x3 (in the data)",17,4,False,18.32787757156903,18.9186250006102,1.032232178916208,shared,,18.950765718683726,False,True,2,screen then cross
+10.0,"Q2 day-40 weight, 60 mg/kg every 4 days x3 (new dose)",17,4,False,12.03114056556438,17.501714685807205,1.4547012056280635,split,kill,15.689007251630734,True,False,2,screen then cross
+10.0,"Q3 day-40 weight, 15 mg/kg daily x12 (new schedule, same total as Q2)",17,4,False,10.137926689209179,13.360697377844156,1.3178924830917644,split,kill,11.567964671125601,True,True,2,screen then cross
+10.0,"Q4 day-60 weight, no drug (later time)",17,4,False,40.384184224131275,45.29519029323172,1.1216071628894242,shared,,41.68591286991287,True,True,2,screen then cross
+2.0,"Q1 day-40 weight, 30 mg/kg every 4 days x3 (in the data)",36,12,True,15.323461098598091,18.9431314491351,1.2362175442771324,shared,,18.950765718683726,False,True,3,all 24
+2.0,"Q2 day-40 weight, 60 mg/kg every 4 days x3 (new dose)",36,12,True,13.418561733528222,17.25809302568537,1.2861358294878595,split,kill,15.689007251630734,True,True,3,all 24
+2.0,"Q3 day-40 weight, 15 mg/kg daily x12 (new schedule, same total as Q2)",36,12,True,11.0822115075262,14.039366052585978,1.266837945030331,split,kill,11.567964671125601,True,True,3,all 24
+2.0,"Q4 day-60 weight, no drug (later time)",36,12,True,15.616678684083027,42.221571513932275,2.7036204283927368,split,growth,41.68591286991287,True,False,3,all 24
+4.0,"Q1 day-40 weight, 30 mg/kg every 4 days x3 (in the data)",56,16,True,15.233632544138533,18.9431314491351,1.2435071801980597,shared,,18.950765718683726,False,True,3,all 24
+4.0,"Q2 day-40 weight, 60 mg/kg every 4 days x3 (new dose)",56,16,True,12.96287656659402,17.481803250953604,1.3486052390566678,split,kill,15.689007251630734,True,True,3,all 24
+4.0,"Q3 day-40 weight, 15 mg/kg daily x12 (new schedule, same total as Q2)",56,16,True,10.506575143254684,14.039366052585978,1.3362457186250056,split,kill,11.567964671125601,True,True,3,all 24
+4.0,"Q4 day-60 weight, no drug (later time)",56,16,True,15.557497767013892,43.132874729464035,2.7724814989797015,split,growth,41.68591286991287,True,False,3,all 24
+10.0,"Q1 day-40 weight, 30 mg/kg every 4 days x3 (in the data)",66,16,True,15.233632544138533,18.9431314491351,1.2435071801980597,shared,,18.950765718683726,False,True,3,all 24
+10.0,"Q2 day-40 weight, 60 mg/kg every 4 days x3 (new dose)",66,16,True,12.277681231249115,17.481803250953604,1.423868474973839,split,kill,15.689007251630734,True,False,3,all 24
+10.0,"Q3 day-40 weight, 15 mg/kg daily x12 (new schedule, same total as Q2)",66,16,True,9.85737938006807,14.039366052585978,1.4242493376052885,split,kill,11.567964671125601,True,True,3,all 24
+10.0,"Q4 day-60 weight, no drug (later time)",66,16,True,15.557497767013892,45.6737214719414,2.9358012551852686,split,growth,41.68591286991287,True,False,3,all 24
+2.0,"Q1 day-40 weight, 30 mg/kg every 4 days x3 (in the data)",4,2,False,15.323461098598091,18.85585530358919,1.2305219546851769,shared,,18.950765718683726,False,True,3,screen then cross
+2.0,"Q2 day-40 weight, 60 mg/kg every 4 days x3 (new dose)",4,2,False,13.594839445743492,14.19469479185749,1.0441237536131265,shared,,15.689007251630734,False,True,3,screen then cross
+2.0,"Q3 day-40 weight, 15 mg/kg daily x12 (new schedule, same total as Q2)",4,2,False,13.211724984013859,14.039366052585978,1.0626444366328818,shared,,11.567964671125601,False,True,3,screen then cross
+2.0,"Q4 day-60 weight, no drug (later time)",4,2,False,15.616678684083027,41.5094094528724,2.6580177701408427,split,growth,41.68591286991287,False,False,3,screen then cross
+4.0,"Q1 day-40 weight, 30 mg/kg every 4 days x3 (in the data)",6,2,False,15.323461098598091,18.85585530358919,1.2305219546851769,shared,,18.950765718683726,False,True,3,screen then cross
+4.0,"Q2 day-40 weight, 60 mg/kg every 4 days x3 (new dose)",6,2,False,13.300058992525836,14.19469479185749,1.0672655512155553,shared,,15.689007251630734,False,True,3,screen then cross
+4.0,"Q3 day-40 weight, 15 mg/kg daily x12 (new schedule, same total as Q2)",6,2,False,13.211724984013859,14.039366052585978,1.0626444366328818,shared,,11.567964671125601,False,True,3,screen then cross
+4.0,"Q4 day-60 weight, no drug (later time)",6,2,False,15.616678684083027,43.040285130298656,2.7560460198343306,split,growth,41.68591286991287,True,False,3,screen then cross
+10.0,"Q1 day-40 weight, 30 mg/kg every 4 days x3 (in the data)",7,2,False,15.323461098598091,18.85585530358919,1.2305219546851769,shared,,18.950765718683726,False,True,3,screen then cross
+10.0,"Q2 day-40 weight, 60 mg/kg every 4 days x3 (new dose)",7,2,False,12.277681231249115,14.19469479185749,1.1561380788848954,shared,,15.689007251630734,False,False,3,screen then cross
+10.0,"Q3 day-40 weight, 15 mg/kg daily x12 (new schedule, same total as Q2)",7,2,False,12.074342091106153,14.039366052585978,1.1627437707705202,shared,,11.567964671125601,False,True,3,screen then cross
+10.0,"Q4 day-60 weight, no drug (later time)",7,2,False,15.616678684083027,45.6737214719414,2.92467575186095,split,growth,41.68591286991287,True,False,3,screen then cross

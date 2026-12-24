@@ -1,0 +1,34 @@
+model,test,criterion,compartments,recovered,plasma_worst_pct,tumor_worst_pct,tumor_worst_pct_60
+simeoni2004 graft,"PK garden, spread 3, seed 1",plasma 0.03,6,False,1.6309555453501767,0.001917661144701377,0.005696393465481897
+simeoni2004 graft,"PK garden, spread 3, seed 1",plasma 0.1,6,False,1.6309555453501767,0.001917661144701377,0.005696393465481897
+simeoni2004 graft,"PK garden, spread 3, seed 1",tumor 0.03,1,False,180.55319775727548,2.82233155553393,4.936330714644899
+simeoni2004 graft,"PK garden, spread 3, seed 1",tumor 0.1,1,False,180.55319775727548,2.82233155553393,4.936330714644899
+simeoni2004 graft,"PK garden, spread 3, seed 1",both 0.03,6,False,1.6309555453501767,0.001917661144701377,0.005696393465481897
+simeoni2004 graft,"PK garden, spread 3, seed 1",both 0.1,6,False,1.6309555453501767,0.001917661144701377,0.005696393465481897
+simeoni2004 graft,"PK garden, spread 3, seed 2",plasma 0.03,6,False,2.8953038939146802,0.0028401652182097337,0.008555002825816338
+simeoni2004 graft,"PK garden, spread 3, seed 2",plasma 0.1,6,False,2.8953038939146802,0.0028401652182097337,0.008555002825816338
+simeoni2004 graft,"PK garden, spread 3, seed 2",tumor 0.03,2,False,142.91791347442248,0.932640490250769,2.082945146774162
+simeoni2004 graft,"PK garden, spread 3, seed 2",tumor 0.1,1,False,173.56841928111942,3.1280225013275986,5.302422046611488
+simeoni2004 graft,"PK garden, spread 3, seed 2",both 0.03,6,False,2.8953038939146802,0.0028401652182097337,0.008555002825816338
+simeoni2004 graft,"PK garden, spread 3, seed 2",both 0.1,6,False,2.8953038939146802,0.0028401652182097337,0.008555002825816338
+simeoni2004 graft,"PK garden, spread 10, seed 1",plasma 0.03,5,False,2.823546729757709e-07,4.2808248057468745e-07,3.6980551954002294e-07
+simeoni2004 graft,"PK garden, spread 10, seed 1",plasma 0.1,4,False,7.603802751127708,0.004135510553693322,0.016131328522406285
+simeoni2004 graft,"PK garden, spread 10, seed 1",tumor 0.03,2,False,80.10469602130914,1.289800802175356,2.3456644349242772
+simeoni2004 graft,"PK garden, spread 10, seed 1",tumor 0.1,1,False,282.1509628480334,3.758307368791014,6.120484640963175
+simeoni2004 graft,"PK garden, spread 10, seed 1",both 0.03,5,False,2.823546729757709e-07,4.2808248057468745e-07,3.6980551954002294e-07
+simeoni2004 graft,"PK garden, spread 10, seed 1",both 0.1,4,False,7.603802751127708,0.004135510553693322,0.016131328522406285
+simeoni2004 graft,"damage chain, 10 mg/kg",3 stages -> 2,2,,,1.1666306360093248,
+simeoni2004 graft,"damage chain, 10 mg/kg",3 stages -> 1,1,,,3.2234719309118143,
+simeoni2004 graft,"damage chain, 10 mg/kg",prune the chain,0,,,14.773824116071188,
+simeoni2004 graft,"damage chain, 30 mg/kg",3 stages -> 2,2,,,3.385414332078951,
+simeoni2004 graft,"damage chain, 30 mg/kg",3 stages -> 1,1,,,9.26917203942832,
+simeoni2004 graft,"damage chain, 30 mg/kg",prune the chain,0,,,42.86553595577476,
+simeoni2004 graft,"damage chain, 60 mg/kg",3 stages -> 2,2,,,7.7837446082127615,
+simeoni2004 graft,"damage chain, 60 mg/kg",3 stages -> 1,1,,,27.388087923707527,
+simeoni2004 graft,"damage chain, 60 mg/kg",prune the chain,0,,,74.42177082132375,
+simeoni2004 graft,"planted chain, spread 1",tumor 0.03,5,False,,1.8949752672183462,
+simeoni2004 graft,"planted chain, spread 1",tumor 0.1,2,False,,8.418084972707529,
+simeoni2004 graft,"planted chain, spread 3",tumor 0.03,4,False,,2.695107976317468,
+simeoni2004 graft,"planted chain, spread 3",tumor 0.1,2,False,,7.2489321858789975,
+simeoni2004 graft,"planted chain, spread 10",tumor 0.03,3,True,,1.5310011304494386,
+simeoni2004 graft,"planted chain, spread 10",tumor 0.1,2,False,,5.3119331210546346,

@@ -1,0 +1,7 @@
+{
+ "case_1": "exposure: AUC taken by trapezoid over the daily output samples",
+ "case_2": "clean",
+ "case_3": "closed form: Gompertz written with log10 instead of the natural log",
+ "case_4": "solver: tolerance far too loose (rtol 1e-2, atol 1e-3)",
+ "case_5": "fit: upper bound on K below the value the data want"
+}

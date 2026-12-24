@@ -1,0 +1,132 @@
+{
+ "reproduce": {
+  "Kd": 0.01098901098901099,
+  "Rstar": 36.666666666666664,
+  "terminal_slope": 0.0029969526940482553
+ },
+ "rows": [
+  {
+   "L0": 0.3,
+   "n_scored": 1,
+   "qss_worst": 0.9889932699900117,
+   "mm_paper_worst": 0.9122556727605227,
+   "mm_gibiansky_worst": 1.6404222197640785,
+   "mm_paper_first_h": 0.9122556727605227,
+   "mm_paper_by_time": [
+    91.2
+   ]
+  },
+  {
+   "L0": 1,
+   "n_scored": 1,
+   "qss_worst": 0.9885868231931142,
+   "mm_paper_worst": 1.563049372502996,
+   "mm_gibiansky_worst": 1.7768291732749848,
+   "mm_paper_first_h": 1.563049372502996,
+   "mm_paper_by_time": [
+    156.3
+   ]
+  },
+  {
+   "L0": 3,
+   "n_scored": 2,
+   "qss_worst": 0.987006716892922,
+   "mm_paper_worst": 119.75869804393471,
+   "mm_gibiansky_worst": 142.80440041894144,
+   "mm_paper_first_h": 1.5920692949616213,
+   "mm_paper_by_time": [
+    159.2,
+    11975.9
+   ]
+  },
+  {
+   "L0": 10,
+   "n_scored": 4,
+   "qss_worst": 2.8679593629911286,
+   "mm_paper_worst": 228.8322505190244,
+   "mm_gibiansky_worst": 495.19582172373384,
+   "mm_paper_first_h": 1.174860357067852,
+   "mm_paper_by_time": [
+    117.5,
+    1175.5,
+    22883.2,
+    11202.3
+   ]
+  },
+  {
+   "L0": 30,
+   "n_scored": 6,
+   "qss_worst": 2.965641767883201,
+   "mm_paper_worst": 35.51414596972511,
+   "mm_gibiansky_worst": 663.7173737888767,
+   "mm_paper_first_h": 0.5337663742019199,
+   "mm_paper_by_time": [
+    53.4,
+    68.0,
+    76.7,
+    118.4,
+    3551.4,
+    100.0
+   ]
+  },
+  {
+   "L0": 100,
+   "n_scored": 8,
+   "qss_worst": 2.9634866437025713,
+   "mm_paper_worst": 1.6103834826710353,
+   "mm_gibiansky_worst": 835.8890902555453,
+   "mm_paper_first_h": 0.1361562315498921,
+   "mm_paper_by_time": [
+    13.6,
+    13.7,
+    14.0,
+    15.0,
+    17.8,
+    29.4,
+    161.0,
+    100.0
+   ]
+  },
+  {
+   "L0": 300,
+   "n_scored": 10,
+   "qss_worst": 2.9934063225293066,
+   "mm_paper_worst": 1.0,
+   "mm_gibiansky_worst": 1276.0556593271576,
+   "mm_paper_first_h": 0.04165358352963211,
+   "mm_paper_by_time": [
+    4.2,
+    4.2,
+    4.2,
+    4.3,
+    4.5,
+    5.0,
+    5.8,
+    7.4,
+    33.5,
+    100.0
+   ]
+  },
+  {
+   "L0": 900,
+   "n_scored": 11,
+   "qss_worst": 2.9950629300978875,
+   "mm_paper_worst": 1.0,
+   "mm_gibiansky_worst": 1464.285747450778,
+   "mm_paper_first_h": 0.013512202477057977,
+   "mm_paper_by_time": [
+    1.4,
+    1.4,
+    1.4,
+    1.4,
+    1.4,
+    1.4,
+    1.5,
+    1.6,
+    1.9,
+    2.8,
+    100.0
+   ]
+  }
+ ]
+}
