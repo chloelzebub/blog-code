@@ -11,3 +11,4 @@ dependencies = [
 
 [dependency-groups]
 dev = ["pytest>=8"]
+skills = ["pandas>=2"]

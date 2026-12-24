@@ -27,7 +27,8 @@ test assistants themselves were not kept.
 
 The scripts use relative paths and find their neighbors from their own location, so they run from a fresh clone
 from any working directory: `python skills/compartmental-gardening/validation/lidocaine_pilari2010.py`, and so
-on. They need Python with numpy, scipy and pandas. Each was run this way from a clean copy on 2026-12-24.
+on. They need Python with numpy, scipy and pandas (with uv: `uv run --group skills python ...`). Each was run this way
+from a clean copy on 2026-12-24.
 Three exceptions:
 - `trial1_illustrative_model.py` writes one CSV into the directory it is run from.
 - `mechanistic-multiverse-analysis/validation/trial1_tgi_multiverse.py` holds the model, the fit and the scoring
@@ -82,8 +83,8 @@ fine model itself misses the data, since that is a question about assumptions an
 
 ## How these were made
 
-Drafted by Claude (Anthropic) on 2026-12-24 from the posts and their code, then revised over a day of tests
-that Chloe George directed and judged: published models reproduced before use, planted answers, and fresh
-assistants given only the file. A rule that cites a number traces to a post or to a write-up in a `validation/` folder.
-The tests are small. Most used one model, simulated data, and assistants from the same model family that wrote
-the files; none used real data, and none used a model from another company.
+Built on 2026-12-24 by Chloe George with drafting assistance from Claude (Anthropic), from the Math at the bench
+posts and their code, and revised over a day of tests Chloe directed and judged: published models reproduced before
+use, planted answers, and fresh assistants given only the file. Every rule that cites a number traces to a post or to
+a write-up in a `validation/` folder. The tests are small: most used one model, simulated data, and assistants from
+the same model family that helped draft the files; none used real data, and none used a model from another company.

@@ -16,9 +16,8 @@ Later posts are added here as they are published. All data are simulated.
 
 ## Skills for AI models
 
-[`skills/`](skills) holds four instruction files an AI model can follow to apply these methods to another
-model: compartmental gardening, mechanistic multiverse analysis, numerical checks and a prior-work check. Each
-says what it was tested on and where it stops. Start with [`skills/README.md`](skills/README.md).
+[`skills/`](skills) holds instruction files an AI model can follow to apply these methods to another model.
+Each says what it was tested on and where it stops. Start with [`skills/README.md`](skills/README.md).
 
 ## Setup
 

@@ -1,4 +1,4 @@
-"""fig 1: the mechanistic multiverse in eight steps (schematic; toy shapes, no model output). From _claude_sketches/rashomon_schematic.py (Dec 2).
+"""fig 1: the mechanistic multiverse in eight steps (schematic; toy shapes, no model output). From an unpublished first-pass sketch (Dec 2).
 
 Toy shapes only; no model or work data.
 Pens: black = structure and the multiverse; red = members of the Rashomon set and their predictions;

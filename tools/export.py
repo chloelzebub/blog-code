@@ -7,7 +7,7 @@ and commit what changed here. The export only adds and overwrites; it never dele
 removed from a post has to be removed here by hand (git rm).
 
 Left out on purpose: exercises (held-out work), DEBT.md (understanding-debt notes), the reading-guide
-code, Claude's sketches folder, notes/, refs/, draft/, figures/, results/ and caches. Each post gets a
+code, the first-pass sketches folder, notes/, refs/, draft/, figures/, results/ and caches. Each post gets a
 public README written from POSTS below, not the private working README.
 """
 from __future__ import annotations
