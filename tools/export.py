@@ -42,6 +42,15 @@ POSTS = {
               "mass, prune, graft, shape) and judged on the grafted tumor response, for a linear and a saturating "
               "drug effect.",
     ),
+    "03-mechanistic-multiverse": dict(
+        title="Mechanistic multiverse analysis: an assumption switchboard for 48 tumor models",
+        include=["multiverse.py", "run_multiverse.py", "seed_check.py", "tests/test_multiverse.py", "figs/_web.py",
+                 "figs/fig1_overview.py", "figs/fig2_fits.py", "figs/fig3_robust.py", "figs/fig4_cutoff.py"],
+        steps=["run_multiverse.py", "seed_check.py"],
+        about="48 tumor growth-and-treatment models, one per configuration of an assumption switchboard, fitted to one "
+              "synthetic xenograft experiment; the set that fits and which of its predictions are shared or split. "
+              "Needs post 02's code (the drug input).",
+    ),
 }
 
 README = """# {title}

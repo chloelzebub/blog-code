@@ -10,6 +10,7 @@ Blog: https://chloelzebub.github.io
 |---|---|---|
 | [01](posts/01-pde-modes-spheroid) | modal reduction of a diffusion PDE | which molecules reach the core of a spheroid, and how many modes that takes |
 | [02](posts/02-compartmental-gardening) | compartmental gardening: reducing a PBPK model (arrange, prune, mass, divide, shape, graft) | how small a body model can be and still predict the tumor response |
+| [03](posts/03-mechanistic-multiverse) | mechanistic multiverse analysis (assumption switchboard) | which tumor predictions are shared by every model the data allow, and which split |
 
 Later posts are added here as they are published. All data are simulated.
 
@@ -22,6 +23,8 @@ With [uv](https://docs.astral.sh/uv/):
     uv run pytest posts
 
 Or with pip: `pip install numpy scipy matplotlib pytest`, then `python run.py 02`.
+
+Post 03 uses post 02's code for the drug input, and its fits take a few minutes on four cores.
 
 ## Layout
 
