@@ -31,6 +31,17 @@ POSTS = {
         about="A diffusion PDE for drug entering a spheroid, built up from a one-compartment model, "
               "replaced by a few of its modes, with a rule for how many modes a given time and accuracy need.",
     ),
+    "02-compartmental-gardening": dict(
+        title="How small can a body model be? Gardening a PBPK model down to a tumor",
+        include=["garden.py", "ladder_results.py", "adipose_sweep.py", "shape_divide.py", "tests/test_garden.py",
+                 "figs/_web.py",
+                 "figs/fig1_garden.py", "figs/fig2_time_constants.py", "figs/fig3_ladder.py",
+                 "figs/fig4_lipophilic.py", "figs/fig5_edits.py"],
+        steps=["ladder_results.py", "adipose_sweep.py", "shape_divide.py"],
+        about="A 15-compartment PBPK garden for a drug and a tumor, cut down one edit at a time (arrange, divide, "
+              "mass, prune, graft, shape) and judged on the grafted tumor response, for a linear and a saturating "
+              "drug effect.",
+    ),
 }
 
 README = """# {title}

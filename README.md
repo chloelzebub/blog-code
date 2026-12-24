@@ -9,6 +9,7 @@ Blog: https://chloelzebub.github.io
 | Post | Method | Question |
 |---|---|---|
 | [01](posts/01-pde-modes-spheroid) | modal reduction of a diffusion PDE | which molecules reach the core of a spheroid, and how many modes that takes |
+| [02](posts/02-compartmental-gardening) | compartmental gardening: reducing a PBPK model (arrange, prune, mass, divide, shape, graft) | how small a body model can be and still predict the tumor response |
 
 Later posts are added here as they are published. All data are simulated.
 
@@ -17,13 +18,14 @@ Later posts are added here as they are published. All data are simulated.
 With [uv](https://docs.astral.sh/uv/):
 
     uv sync
-    uv run python run.py 01          # one post: its results, then its figures
+    uv run python run.py 02          # one post: its results, then its figures
+    uv run pytest posts
 
-Or with pip: `pip install numpy scipy matplotlib`, then `python run.py 01`.
+Or with pip: `pip install numpy scipy matplotlib pytest`, then `python run.py 02`.
 
 ## Layout
 
-    posts/NN-name/code/        models and analysis scripts
+    posts/NN-name/code/        models, analysis scripts, tests
     posts/NN-name/code/figs/   one script per figure; each writes posts/NN-name/figures/
     posts/NN-name/results/     tables written by the analysis scripts (not tracked)
     style/                     a stand-in for the figure style package used for the posts
