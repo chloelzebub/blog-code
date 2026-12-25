@@ -39,6 +39,10 @@ Every module runs directly in the browser on simulated data with no build step, 
 
 [`inkcanvas.js`](inkcanvas.js) renders the light sage-white archival paper texture, hand-inked lines, stippled shadows, and Okabe–Ito color tokens shared across all 15 modules.
 
+## Further reading
+
+See [`REFERENCES.md`](REFERENCES.md) for the consolidated list of verified citations (with DOIs and official guidance links) shown at the bottom of each module.
+
 ## License
 
 Code: MIT (see repository `LICENSE`). Prose and visuals: CC BY 4.0.
