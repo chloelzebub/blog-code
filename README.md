@@ -14,6 +14,10 @@ Blog: https://chloelzebub.github.io
 
 Later posts are added here as they are published. All data are simulated.
 
+## Modeling notes
+
+[`notes/`](notes) holds the HTML and JavaScript source for all 15 interactive modules at [chloelzebub.github.io/notes](https://chloelzebub.github.io/notes/), along with the shared [`inkcanvas.js`](notes/inkcanvas.js) drawing engine. No build step required; all data are simulated.
+
 ## Skills for AI models
 
 [`skills/`](skills) holds instruction files an AI model can follow to apply these methods to another model.
@@ -36,6 +40,7 @@ Post 03 uses post 02's code for the drug input, and its fits take a few minutes 
     posts/NN-name/code/        models, analysis scripts, tests
     posts/NN-name/code/figs/   one script per figure; each writes posts/NN-name/figures/
     posts/NN-name/results/     tables written by the analysis scripts (not tracked)
+    notes/                     HTML/JS source for the 15 interactive Modeling notes modules
     skills/NAME/SKILL.md       instructions for an AI model; skills/NAME/validation/ holds the tests
     style/                     a stand-in for the figure style package used for the posts
     run.py                     reproduce a post
