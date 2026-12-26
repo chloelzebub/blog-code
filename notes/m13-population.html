@@ -89,19 +89,33 @@
   .plain-guide{margin-top:11px;padding-top:10px;border-top:1px dashed var(--rule,rgba(43,38,32,0.16));display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px 16px;}
   .plain-guide div{font-size:0.82rem;line-height:1.48;color:var(--ink,#2B2620);}
   .plain-guide strong{display:block;font-size:0.72rem;text-transform:uppercase;letter-spacing:0.07em;color:var(--flux,#D55E00);margin-bottom:2px;}
+  .apply-skill, .bench-text {font-size:.83rem;line-height:1.55;color:var(--ink-soft);overflow-wrap:anywhere}
+  .apply-skill a {color:#005b42;text-underline-offset:3px}
+  .apply-skill blockquote {margin:1em 0;padding-left:1em;border-left:3px solid var(--flux);color:var(--ink)}
+  :focus-visible {outline:3px solid #0072B2;outline-offset:2px}
+  @media(max-width:660px) {
+    .wrap {padding:12px 12px 36px}
+    .top-nav,.pane-title,.time-strip,.code-tabs {flex-wrap:wrap}
+    .card,.pane,.notes-grid > * {min-width:0;overflow-wrap:anywhere}
+    .pane,.note-card,.terms-card {overflow-x:auto}
+    .pill,.refs-list a {white-space:normal;overflow-wrap:anywhere}
+    .terms-card summary {letter-spacing:.025em}
+    table.audit {min-width:520px}
+    canvas {max-width:100%}
+  }
 </style>
 </head>
 <body>
 <div class="wrap">
   <nav class="top-nav">
-    <div><a href="index.html">← Back to Notes</a><span style="margin:0 8px;opacity:0.4;">·</span><span>Part III · Interrogation &amp; Scale · Module 13 of 15</span></div>
+    <div><a href="index.html">← Back to Notes</a><span style="margin:0 8px;opacity:0.4;">·</span><span>Part III · Interrogation &amp; Scale · M13 · 14 of 15</span></div>
     <button type="button" class="font-btn" id="fontToggleBtn" aria-pressed="false">Dyslexia-friendly font</button>
   </nav>
   <header>
     <div>
       <div class="kicker">Modeling notes · Part III, Module 13</div>
       <h1>Population (NLME) Models</h1>
-      <p class="subtitle">From one patient to twelve—fit all individuals simultaneously with a two-level hierarchical model. Toggle sparse sampling to physically watch empirical Bayes estimates shrink toward the typical value, then inspect the Visual Predictive Check.</p>
+      <p class="subtitle">Twelve patients, one population. I held the population parameters fixed and estimated each patient’s deviation. How much can I still learn about an individual if I keep just one sample?</p>
     </div>
   </header>
 
@@ -111,31 +125,35 @@
         <button class="btn active" id="bDense">Dense (8 / pt)</button>
         <button class="btn warn" id="bSparse">Sparse (1 / pt)</button>
         <button class="btn" id="bRedraw">New noise draw</button>
-        <button class="btn" id="bVpcOk">VPC: Good ω</button>
+        <button class="btn" id="bVpcOk">VPC · reference ω</button>
         <button class="btn warn" id="bVpcBad">VPC: Narrow ω</button>
       </div>
       <span class="pill" id="shPill">η-shrinkage = 0.04</span>
     </div>
     <div class="dual-grid">
       <div class="pane">
-        <div class="pane-title"><span>Shrinkage of Individual EBEs (12 Patients)</span><span>teal = true θᵢ · orange = shrunk EBE</span></div>
-        <canvas id="shCanvas"></canvas>
+        <div class="pane-title"><span>Shrinkage of Individual EBEs (12 Patients)</span><span>teal = true ηᵢ · orange = estimate</span></div>
+        <canvas id="shCanvas" aria-label="True and estimated individual deviations" aria-describedby="shPill vpcNote">True and estimated individual deviations</canvas>
       </div>
       <div class="pane">
-        <div class="pane-title"><span>Visual Predictive Check (VPC)</span><span>shaded = 5th–95th sim · lines = obs</span></div>
-        <canvas id="vpcCanvas"></canvas>
+        <div class="pane-title"><span>Visual Predictive Check (VPC)</span><span>dots = observed · bars = 90% ranges</span></div>
+        <canvas id="vpcCanvas" aria-label="Observed and simulated percentiles" aria-describedby="shPill vpcNote">Observed and simulated percentiles</canvas>
+        <p id="vpcNote" class="bench-text"></p>
+        <details><summary>Read the percentiles</summary><div style="overflow:auto"><table class="mini">
+          <thead><tr><th>Hour</th><th>Percentile</th><th>Observed</th><th>Simulated 5–95%</th></tr></thead>
+          <tbody id="vpcRows"></tbody></table></div></details>
       </div>
     </div>
   </div>
 
   <div class="bet-card">
     <div style="font-size:0.73rem;text-transform:uppercase;letter-spacing:0.08em;font-weight:700;color:#7d5f0b;">Predict first</div>
-    <div class="bet-q">A patient in your study has only <strong>1 sparse sample</strong>, so their η-shrinkage jumps to <strong>0.55 (55%)</strong>. What happens if you plot their empirical Bayes estimates (EBEs) against covariates like body weight?</div>
+    <div class="bet-q">Suppose I have one sample per patient and the SD of the estimated η values is 45% of ω. With 55% shrinkage across the cohort, what can go wrong in a plot of the estimates against weight?</div>
     <div class="bet-opts" id="betOpts">
       <button class="bet-opt" data-ok="true">You risk fake or obscured covariate trends because everyone is pulled toward the population mean</button>
       <button class="bet-opt" data-ok="false">Shrinkage makes covariate discovery cleaner and more accurate</button>
     </div>
-    <div class="bet-reveal" id="betReveal">EBE-based diagnostics become unreliable once shrinkage passes ~20–30% (Savic &amp; Karlsson 2009). Always test covariates directly inside the NLME likelihood.</div>
+    <div class="bet-reveal" id="betReveal">I flag EBE plots above 25% in this example. The cutoff is a prompt to look closer (Savic &amp; Karlsson 2009). Test the covariate inside the population model.</div>
   </div>
   <details class="terms-card" open>
     <summary><span>Start here · Key terms &amp; plain-English walkthrough</span></summary>
@@ -144,11 +162,11 @@
       <div class="term-item"><strong>Fixed effect (θ_pop)</strong>The typical parameter value for the population (or for a given covariate group such as weight or renal function).</div>
       <div class="term-item"><strong>Random effect (ηᵢ) &amp; Ω (ω)</strong>ηᵢ is patient i's personal shift from θ_pop (often modeled as θᵢ = θ_pop · exp(ηᵢ)). ω is the population SD of those shifts—real biology, <em>not</em> estimation error.</div>
       <div class="term-item"><strong>EBE (Empirical Bayes Estimate, η̂ᵢ)</strong>The best individual estimate for patient i given both their own data and the population prior—how digital twins personalize dosing from a few samples.</div>
-      <div class="term-item"><strong>η-shrinkage</strong>1 − SD(η̂ᵢ) / ω. When a patient has sparse or noisy data, their EBE gets pulled back toward 0 (the population mean). Above ~20–30%, plots of EBEs vs. covariates mislead.</div>
+      <div class="term-item"><strong>η-shrinkage</strong>1 − SD(η̂ᵢ) / ω. When a patient has sparse or noisy data, their EBE gets pulled back toward 0 (the population mean). I flag the plot above 25% here. A negative estimate means the sample SD exceeds ω.</div>
       <div class="term-item"><strong>VPC (Visual Predictive Check)</strong>Simulates many trials from the fitted model and overlays observed percentiles (e.g., 5th, 50th, 95th) on the simulated ribbon to check both central trend and spread.</div>
     </div>
     <div class="plain-guide">
-      <div><strong>What you are looking at</strong>Switch from Dense (8 samples/patient) to Sparse (1 sample/patient at 13 h) to watch real Empirical Bayes optimization pull every orange dot toward the dashed typical line (η = 0). Click &#x27;New noise draw&#x27; to see individual estimates bounce while the shrinkage warning (&gt; 25%) persists. On the right, a narrow ω pushes observed dashed lines outside the shaded VPC ribbon—catching underestimated variability immediately.</div>
+      <div><strong>What you are looking at</strong>I held the same twelve true deviations fixed. A new draw changes their observation errors. The VPC compares their observed 5th, 50th and 95th percentiles with 500 simulated studies of twelve patients on the same schedule. Each patient keeps one η throughout the study. In the narrow model I multiply ω by 0.45. How many of the observed percentiles now fall outside the bars?</div>
       <div><strong>Why this matters in practice</strong>Shrinkage silently hides real covariate relationships or manufactures fake curves when someone plots shrunk EBEs against body weight or age instead of testing covariates directly inside the NLME likelihood.</div>
       <div><strong>Rule of thumb for beginners</strong>Always distinguish between-patient spread (ω) from uncertainty in the typical value (SE of θ_pop). Report η-shrinkage next to every EBE plot, and never ship a population model without a VPC (or prediction-corrected VPC across doses).</div>
     </div>
@@ -171,7 +189,7 @@
       <div class="err-item"><span class="err-badge">1</span><span>Pooling data from different patients as if from one individual.</span></div>
       <div class="err-item"><span class="err-badge">2</span><span>Confusing <code>ω</code> (between-patient variability) with uncertainty in <code>θ_pop</code>.</span></div>
       <div class="err-item"><span class="err-badge">3</span><span>Adding random effects to parameters sparse data cannot inform.</span></div>
-      <div class="err-item"><span class="err-badge">4</span><span>Relying on EBE plots when shrinkage exceeds ~20–30%.</span></div>
+      <div class="err-item"><span class="err-badge">4</span><span>Relying on EBE plots when shrinkage exceeds the 25% flag used here.</span></div>
       <div class="err-item"><span class="err-badge">5</span><span>Selecting covariates without biological rationale.</span></div>
       <div class="err-item"><span class="err-badge">6</span><span>Skipping VPCs or simulation-based diagnostics.</span></div>
     </article>
@@ -184,6 +202,7 @@
           <button type="button" class="btn" data-lang="py">Python</button>
         </div>
       </div>
+      <p class="bench-text">Code excerpt · supply the model, data and libraries used in the calculation.</p>
       <pre class="code-snip" id="codeSnip"></pre>
     </article>
   </section>
@@ -197,6 +216,13 @@
   </section>
 
 
+  <details class="terms-card apply-skill">
+    <summary>Try it on your model · error-and-shrinkage-check</summary>
+    <p><a href="https://github.com/chloelzebub/blog-code/blob/main/skills/error-and-shrinkage-check/SKILL.md">Open the skill file</a> · <a href="https://github.com/chloelzebub/blog-code/tree/main/skills/error-and-shrinkage-check/validation">Tests and examples</a></p>
+    <p>Give an assistant the file and the question. Give the estimated individual deviations, population SD and sampling schedule.</p>
+    <blockquote>The SD of my estimated deviations is 0.10 and ω is 0.25. How much shrinkage is there?</blockquote>
+    <p><strong>What I’d look for</strong> · 1 − 0.10/0.25 = 60% across the cohort. I would test a covariate in the population model before trusting a scatterplot of those estimates.</p>
+  </details>
   <nav class="mod-nav">
     <a href="m12-identifiability.html">← M12 · Identifiability</a>
     <span style="font-weight:700;">M13 · Population (NLME) models</span>
@@ -225,10 +251,7 @@
 
   // Real 1D Empirical Bayes (MAP) estimation of eta_i from each patient's simulated observations
   function estimateEBEs() {
-    const rng = IC.mulberry32(state.seed);
-    const times = state.sparse ? [13.0] : [1, 2, 3, 5, 7, 10, 14, 18];
-    return TRUE_ETA.map(trueEta => {
-      const obs = times.map(t => ({ t, y: bioEta(t, trueEta) + SIGMA * gauss(rng) }));
+    return observedStudy().map(obs => {
       const obj = eta => {
         let sse = 0;
         for (const o of obs) { const r = o.y - bioEta(o.t, eta); sse += r * r; }
@@ -256,10 +279,10 @@
 
   function drawShrink() {
     const ebes = estimateEBEs();
-    const shrink = Math.max(0, 1 - sd(ebes) / OMEGA);
+    const shrink = 1 - sd(ebes) / OMEGA;
     const pill = document.getElementById("shPill");
     pill.className = "pill" + (shrink > 0.25 ? " warn" : "");
-    pill.textContent = `η-shrinkage = ${shrink.toFixed(2)}` + (shrink > 0.25 ? " (high shrinkage (> 25%))" : " (low shrinkage)");
+    pill.textContent = `η-shrinkage = ${shrink.toFixed(2)}` + (shrink > 0.25 ? " (inspect EBE plots with care)" : shrink < 0 ? " (sample SD exceeds ω)" : "");
 
     const cv = setup(document.getElementById("shCanvas"), 265);
     const { ctx, w, h } = cv;
@@ -284,51 +307,73 @@
     });
   }
 
-  function drawVPC() {
-    const cv = setup(document.getElementById("vpcCanvas"), 265);
-    const { ctx, w, h } = cv;
-    ctx.fillStyle = P.paper; ctx.fillRect(0, 0, w, h);
-    const pad = { l: 42, r: 16, t: 18, b: 30 };
-    const pw = w - pad.l - pad.r, ph = h - pad.t - pad.b;
-    const tx = t => pad.l + (t / 24) * pw;
-    const ty = y => pad.t + ph - ((y - 6) / (23 - 6)) * ph;
-    const bio = (t, mult) => {
-      const ka = 0.30, ke = 1.20, c = 80 * (ka / (ke - ka)) * (Math.exp(-ka * t) - Math.exp(-ke * t));
-      return 20 * (1 - (0.55 * mult) * c / (c + 1.9));
-    };
-    const tg = Array.from({ length: 49 }, (_, i) => (24 * i) / 48);
-    const bandW = state.vpcBad ? 0.45 : 1.0;
-
-    ctx.fillStyle = "rgba(0,158,115,0.16)";
-    ctx.beginPath();
-    tg.forEach((t, i) => { const y = bio(t, Math.exp(-0.42 * bandW)); if (!i) ctx.moveTo(tx(t), ty(y)); else ctx.lineTo(tx(t), ty(y)); });
-    for (let i = tg.length - 1; i >= 0; i--) ctx.lineTo(tx(tg[i]), ty(bio(tg[i], Math.exp(0.42 * bandW))));
-    ctx.closePath(); ctx.fill();
-
-    IC.inkStroke(ctx, [[pad.l, pad.t], [pad.l, pad.t + ph], [pad.l + pw, pad.t + ph]], { color: P.ink, width: 1.4, passes: 1, seed: 7 });
-    ctx.fillStyle = P.inkSoft; ctx.font = '500 10px ui-monospace, Menlo, monospace'; ctx.textAlign = "right";
-    [8, 14, 20].forEach(v => ctx.fillText(String(v), pad.l - 6, ty(v) + 3));
-    ctx.textAlign = "center"; [0, 6, 12, 18, 24].forEach(t => ctx.fillText(t + " h", tx(t), pad.t + ph + 14));
-
-    // Observed percentiles (fixed truth)
-    [Math.exp(-0.40), 1.0, Math.exp(0.40)].forEach((m, idx) => {
-      ctx.save(); ctx.strokeStyle = state.vpcBad && idx !== 1 ? P.flux : P.ink;
-      ctx.lineWidth = idx === 1 ? 2.4 : 1.8;
-      if (idx !== 1) ctx.setLineDash([5, 4]);
-      ctx.beginPath(); tg.forEach((t, i) => i ? ctx.lineTo(tx(t), ty(bio(t, m))) : ctx.moveTo(tx(t), ty(bio(t, m))));
-      ctx.stroke(); ctx.restore();
-    });
-    if (state.vpcBad) {
-      ctx.fillStyle = P.flux; ctx.font = '700 10.5px Montserrat, sans-serif'; ctx.textAlign = "center";
-      ctx.fillText("observed percentiles outside ribbon", pad.l + pw / 2, pad.t + 14);
+  function schedule() {
+    return state.sparse ? [13] : [1, 2, 3, 5, 7, 10, 14, 18];
+  }
+  function study(etas, rng) {
+    const times = schedule();
+    return etas.map(eta => times.map(t => ({ t, y: bioEta(t,eta) + SIGMA*gauss(rng) })));
+  }
+  function observedStudy() {
+    return study(TRUE_ETA, IC.mulberry32(state.seed));
+  }
+  function quantile(sorted, p) {
+    const i = (sorted.length-1)*p, j = Math.floor(i);
+    return sorted[j] + (i-j)*(sorted[Math.ceil(i)]-sorted[j]);
+  }
+  function vpc() {
+    const times = schedule(), rng = IC.mulberry32(712);
+    const omega = OMEGA*(state.vpcBad ? 0.45 : 1);
+    const order = (a,b) => a-b;
+    function summarize(rows) {
+      return times.flatMap((t,i) => {
+        const data = rows.map(row => row[i].y).sort(order);
+        return [5,50,95].map(p => ({t,p,y:quantile(data,p/100)}));
+      });
     }
+    const sims = Array.from({length:500}, () => {
+      const etas = TRUE_ETA.map(() => omega*gauss(rng));
+      return summarize(study(etas,rng));
+    });
+    return summarize(observedStudy()).map((v,i) => {
+      const values = sims.map(sim => sim[i].y).sort(order);
+      return {...v,lo:quantile(values,0.05),hi:quantile(values,0.95)};
+    });
+  }
+  function drawVPC() {
+    const rows = vpc(), times = schedule();
+    const {ctx,w,h} = setup(document.getElementById("vpcCanvas"),265);
+    const bottom = h-32, left = 36, step = (w-left-8)/times.length;
+    const low = Math.floor(Math.min(...rows.map(r => Math.min(r.lo,r.y))))-1;
+    const high = Math.ceil(Math.max(...rows.map(r => Math.max(r.hi,r.y))))+1;
+    const ty = y => bottom-(bottom-20)*(y-low)/(high-low);
+    ctx.fillStyle=P.paper; ctx.fillRect(0,0,w,h);
+    IC.inkStroke(ctx,[[left,16],[left,bottom],[w-6,bottom]],{color:P.ink,width:1.4,passes:1,seed:7});
+    ctx.font="10px ui-monospace, monospace"; ctx.textAlign="center";
+    ctx.fillStyle=P.ink;
+    for(let v=low;v<=high;v+=2) ctx.fillText(v,left-15,ty(v)+3);
+    times.forEach((t,i) => ctx.fillText(t+" h",left+(i+.5)*step,bottom+16));
+    let misses=0;
+    document.getElementById("vpcRows").innerHTML = rows.map(({t,p,y,lo,hi},i) => {
+      const x=left+(Math.floor(i/3)+.5)*step+(i%3-1)*Math.min(32,step/4);
+      const outside = y<lo || y>hi;
+      if (outside) misses++;
+      ctx.strokeStyle=P.state; ctx.lineWidth=Math.min(6,step/6);
+      ctx.beginPath(); ctx.moveTo(x,ty(lo)); ctx.lineTo(x,ty(hi)); ctx.stroke();
+      ctx.fillStyle=outside ? P.flux : P.ink;
+      ctx.beginPath(); ctx.arc(x,ty(y),3,0,Math.PI*2); ctx.fill();
+      return "<tr><td>"+t+"</td><td>"+p+"%</td><td>"+y.toFixed(2)+(outside?" (outside)":"")+
+        "</td><td>"+lo.toFixed(2)+"–"+hi.toFixed(2)+"</td></tr>";
+    }).join("");
+    document.getElementById("vpcNote").textContent = "At each visit, left to right · 5th, 50th and 95th percentiles. "+
+      misses+" of "+rows.length+" outside the simulated ranges. A miss can occur by chance.";
   }
 
   const bDense = document.getElementById("bDense"), bSparse = document.getElementById("bSparse");
   const bVpcOk = document.getElementById("bVpcOk"), bVpcBad = document.getElementById("bVpcBad");
-  bDense.addEventListener("click", () => { state.sparse = false; bDense.classList.add("active"); bSparse.classList.remove("active"); drawShrink(); });
-  bSparse.addEventListener("click", () => { state.sparse = true; bSparse.classList.add("active"); bDense.classList.remove("active"); drawShrink(); });
-  document.getElementById("bRedraw").addEventListener("click", () => { state.seed += 17; drawShrink(); });
+  bDense.addEventListener("click", () => { state.sparse = false; bDense.classList.add("active"); bSparse.classList.remove("active"); drawShrink(); drawVPC(); });
+  bSparse.addEventListener("click", () => { state.sparse = true; bSparse.classList.add("active"); bDense.classList.remove("active"); drawShrink(); drawVPC(); });
+  document.getElementById("bRedraw").addEventListener("click", () => { state.seed += 17; drawShrink(); drawVPC(); });
   bVpcOk.addEventListener("click", () => { state.vpcBad = false; bVpcOk.classList.add("active"); bVpcBad.classList.remove("active"); drawVPC(); });
   bVpcBad.addEventListener("click", () => { state.vpcBad = true; bVpcBad.classList.add("active"); bVpcOk.classList.remove("active"); drawVPC(); });
   document.querySelectorAll("#betOpts button").forEach(btn => btn.addEventListener("click", () => {

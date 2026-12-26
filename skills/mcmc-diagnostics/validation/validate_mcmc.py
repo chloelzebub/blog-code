@@ -37,7 +37,7 @@ def rank_normalized_split_rhat(chains: np.ndarray) -> float:
 
 
 def ess_basic(chains: np.ndarray) -> float:
-    """Simple multi-chain lag-autocorrelation ESS (Geyer-truncated at first negative)."""
+    """Simple multi-chain lag-autocorrelation ESS (truncate at the first nonpositive lag)."""
     m, n = chains.shape
     chain_vars = np.var(chains, axis=1, ddof=1)
     w = float(np.mean(chain_vars))
@@ -101,7 +101,7 @@ def main() -> None:
     ess_ok = ess_basic(ch_ok)
     lo, hi = np.quantile(ch_ok, [0.025, 0.975])
     contr_dense = 1.0 - float(np.var(ch_ok)) / (0.8 ** 2)
-    pass1 = (rhat_ok <= 1.02) and (ess_ok >= 400) and (lo <= true_log_ka <= hi) and (0.15 <= acc_ok <= 0.55)
+    pass1 = (rhat_ok <= 1.01) and (ess_ok >= 400) and (lo <= true_log_ka <= hi) and (0.20 <= acc_ok <= 0.50)
 
     # 2. Sticky poorly tuned chain (step too huge)
     ch_bad, acc_bad = run_rwmh(t_dense, y_dense, sigma, prior_mu=-1.2, prior_sd=0.8, step=3.5, seed=2)

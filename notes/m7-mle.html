@@ -115,19 +115,33 @@
   .plain-guide{margin-top:11px;padding-top:10px;border-top:1px dashed var(--rule,rgba(43,38,32,0.16));display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px 16px;}
   .plain-guide div{font-size:0.82rem;line-height:1.48;color:var(--ink,#2B2620);}
   .plain-guide strong{display:block;font-size:0.72rem;text-transform:uppercase;letter-spacing:0.07em;color:var(--flux,#D55E00);margin-bottom:2px;}
+  .apply-skill, .bench-text {font-size:.83rem;line-height:1.55;color:var(--ink-soft);overflow-wrap:anywhere}
+  .apply-skill a {color:#005b42;text-underline-offset:3px}
+  .apply-skill blockquote {margin:1em 0;padding-left:1em;border-left:3px solid var(--flux);color:var(--ink)}
+  :focus-visible {outline:3px solid #0072B2;outline-offset:2px}
+  @media(max-width:660px) {
+    .wrap {padding:12px 12px 36px}
+    .top-nav,.pane-title,.time-strip,.code-tabs {flex-wrap:wrap}
+    .card,.pane,.notes-grid > * {min-width:0;overflow-wrap:anywhere}
+    .pane,.note-card,.terms-card {overflow-x:auto}
+    .pill,.refs-list a {white-space:normal;overflow-wrap:anywhere}
+    .terms-card summary {letter-spacing:.025em}
+    table.audit {min-width:520px}
+    canvas {max-width:100%}
+  }
 </style>
 </head>
 <body>
 <div class="wrap">
   <nav class="top-nav">
-    <div><a href="index.html">← Back to Notes</a><span style="margin:0 8px;opacity:0.4;">·</span><span>Part II · Calibration &amp; Uncertainty · Module 7 of 15</span></div>
+    <div><a href="index.html">← Back to Notes</a><span style="margin:0 8px;opacity:0.4;">·</span><span>Part II · Calibration &amp; Uncertainty · M7 · 8 of 15</span></div>
     <button type="button" class="font-btn" id="fontToggleBtn" aria-pressed="false">Dyslexia-friendly font</button>
   </nav>
   <header>
     <div>
       <div class="kicker">Modeling notes · Part II, Module 7</div>
       <h1>Maximum Likelihood Estimation</h1>
-      <p class="subtitle">Under normal errors, least squares is maximum likelihood. Drag your pin across the live log-likelihood terrain to watch the curve bend—then snap straight to the MLE ★ and see how noise SD σ reshapes the 95% joint confidence region.</p>
+      <p class="subtitle">With independent normal errors of common variance, least squares gives the maximum likelihood estimates of the curve parameters. Drag your pin across the live log-likelihood terrain to watch the curve bend—then snap straight to the MLE ★ and see how noise SD σ reshapes the 95% joint confidence region.</p>
     </div>
   </header>
 
@@ -142,16 +156,16 @@
     <div class="dual-grid">
       <div class="pane">
         <div class="pane-title"><span>Log-Likelihood Surface (drag pin)</span><span>red contour = 95% region (2ΔNLL = 5.99)</span></div>
-        <canvas id="surfCanvas"></canvas>
+        <canvas id="surfCanvas" tabindex="0" aria-label="Likelihood surface Use the arrow keys to move the point." aria-describedby="mMLE mPin mDev">Likelihood surface Use the arrow keys to move the point.</canvas><small class="bench-text">Use the arrow keys to move the point.</small>
       </div>
       <div class="pane">
         <div class="pane-title"><span>Biomarker Data &amp; Curve at Pin</span><span>dashed = MLE ★</span></div>
-        <canvas id="fitCanvas"></canvas>
+        <canvas id="fitCanvas" aria-label="Fitted biomarker response" aria-describedby="mMLE mPin mDev">Fitted biomarker response</canvas>
       </div>
     </div>
     <div class="knob-strip">
       <span style="font-size:0.78rem;font-weight:600;color:var(--ink-soft);">Fixed noise SD σ:</span>
-      <input type="range" id="sigSlider" min="0.25" max="1.25" step="0.05" value="0.65">
+      <input type="range" id="sigSlider" aria-label="Assumed noise SD" min="0.25" max="1.25" step="0.05" value="0.65">
       <span class="pill" id="sigVal">σ = 0.65</span>
       <span style="font-size:0.74rem;color:var(--ink-soft);">Compare σ = 0.25 against σ = 1.00.</span>
     </div>
@@ -220,12 +234,14 @@
 
     <article class="card note-card">
       <div class="code-tabs">
-        <h3 style="margin:0;"><span class="sec-num">§4</span>From scratch: MLE, Hessian SE &amp; AIC</h3>
+        <h3 style="margin:0;"><span class="sec-num">§4</span>Estimating σ and counting parameters</h3>
         <div class="btn-group">
           <button type="button" class="btn active" data-lang="r">R</button>
           <button type="button" class="btn" data-lang="py">Python</button>
         </div>
       </div>
+      <p>On the bench I fix σ and fit two parameters. Here I estimate σ as well, so the AIC penalty grows from 4 to 6.</p>
+      <p class="bench-text">Code excerpt · supply the model, data and libraries used in the calculation.</p>
       <pre class="code-snip" id="codeSnip"></pre>
     </article>
   </section>
@@ -239,6 +255,13 @@
   </section>
 
 
+  <details class="terms-card apply-skill">
+    <summary>Try it on your model · identifiability-audit</summary>
+    <p><a href="https://github.com/chloelzebub/blog-code/blob/main/skills/identifiability-audit/SKILL.md">Open the skill file</a> · <a href="https://github.com/chloelzebub/blog-code/tree/main/skills/identifiability-audit/validation">Tests and examples</a></p>
+    <p>Give an assistant the file and the question. Give the equations, measured outputs, design, fixed quantities and fit.</p>
+    <blockquote>My joint 95% contour is narrow and diagonal. Can I report each parameter precisely?</blockquote>
+    <p><strong>What I’d look for</strong> · Profile each parameter while refitting the others. The narrow direction may identify a combination of the two.</p>
+  </details>
   <nav class="mod-nav">
     <a href="m6-error-models.html">← M6 · Data &amp; error models</a>
     <span style="font-weight:700;">M7 · Maximum likelihood</span>
@@ -392,6 +415,13 @@
     state.pin = [Math.max(I_MIN, Math.min(I_MAX, i)), Math.max(K_MIN, Math.min(K_MAX, k))];
     draw();
   }
+  surfEl.addEventListener("keydown", e => {
+    const delta = {ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowDown:[0,-1],ArrowUp:[0,1]}[e.key];
+    if (!delta) return;
+    e.preventDefault();
+    const [dx,dy] = delta;
+    state.pin = [Math.min(I_MAX,Math.max(I_MIN,state.pin[0]+dx*.01)), Math.min(K_MAX,Math.max(K_MIN,state.pin[1]+dy*.01))]; draw();
+  });
   surfEl.addEventListener("pointerdown", e => { state.dragging = true; surfEl.setPointerCapture(e.pointerId); movePin(e); });
   surfEl.addEventListener("pointermove", e => { if (state.dragging) movePin(e); });
   surfEl.addEventListener("pointerup", () => { state.dragging = false; });
@@ -409,7 +439,7 @@
     document.getElementById("betReveal").classList.add("show");
   }));
   const SNIPPETS = {
-    r: `# MLE, Hessian SEs and AIC (adapted from M07_mle.R)
+    r: `# Estimate sigma too. Hessian SEs on the log scale and AIC
 nll <- function(lp) {
   Imax <- exp(lp[1]); ka <- exp(lp[2]); s <- exp(lp[3])
   -sum(dnorm(dat$y, bio_model(dat$t, Imax, ka), s, log = TRUE))
@@ -417,7 +447,7 @@ nll <- function(lp) {
 fit <- optim(log(c(0.5, 0.3, 0.6)), nll, hessian = TRUE)
 se_log <- sqrt(diag(solve(fit$hessian)))
 aic <- 2 * fit$value + 2 * 3`,
-    py: `# MLE, Hessian SEs and AIC (scipy.optimize)
+    py: `# Estimate sigma too, so AIC counts three parameters here
 def nll(lp):
     Imax, ka, s = np.exp(lp)
     r = y - bio_model(t, Imax, ka)

@@ -107,12 +107,26 @@
   .plain-guide{margin-top:11px;padding-top:10px;border-top:1px dashed var(--rule,rgba(43,38,32,0.16));display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px 16px;}
   .plain-guide div{font-size:0.82rem;line-height:1.48;color:var(--ink,#2B2620);}
   .plain-guide strong{display:block;font-size:0.72rem;text-transform:uppercase;letter-spacing:0.07em;color:var(--flux,#D55E00);margin-bottom:2px;}
+  .apply-skill, .bench-text {font-size:.83rem;line-height:1.55;color:var(--ink-soft);overflow-wrap:anywhere}
+  .apply-skill a {color:#005b42;text-underline-offset:3px}
+  .apply-skill blockquote {margin:1em 0;padding-left:1em;border-left:3px solid var(--flux);color:var(--ink)}
+  :focus-visible {outline:3px solid #0072B2;outline-offset:2px}
+  @media(max-width:660px) {
+    .wrap {padding:12px 12px 36px}
+    .top-nav,.pane-title,.time-strip,.code-tabs {flex-wrap:wrap}
+    .card,.pane,.notes-grid > * {min-width:0;overflow-wrap:anywhere}
+    .pane,.note-card,.terms-card {overflow-x:auto}
+    .pill,.refs-list a {white-space:normal;overflow-wrap:anywhere}
+    .terms-card summary {letter-spacing:.025em}
+    table.audit {min-width:520px}
+    canvas {max-width:100%}
+  }
 </style>
 </head>
 <body>
 <div class="wrap">
   <nav class="top-nav">
-    <div><a href="index.html">← Back to Notes</a><span style="margin:0 8px;opacity:0.4;">·</span><span>Part II · Calibration &amp; Uncertainty · Module 10 of 15</span></div>
+    <div><a href="index.html">← Back to Notes</a><span style="margin:0 8px;opacity:0.4;">·</span><span>Part II · Calibration &amp; Uncertainty · M10 · 11 of 15</span></div>
     <button type="button" class="font-btn" id="fontToggleBtn" aria-pressed="false">Dyslexia-friendly font</button>
   </nav>
   <header>
@@ -126,25 +140,26 @@
   <div class="card">
     <div class="toolbar">
       <div style="display:flex;gap:6px;flex-wrap:wrap;">
-        <button class="btn active" id="tCred">Credible band (mean)</button>
-        <button class="btn active" id="tPred">Prediction interval (+noise)</button>
-        <button class="btn warn active" id="tStruct">Structural multiverse</button>
+        <button class="btn active" id="tCred">Mean curve · schematic</button>
+        <button class="btn active" id="tPred">Add observation noise</button>
+        <button class="btn warn active" id="tStruct">One alternative structure</button>
       </div>
       <span class="pill" id="uqPill">N = 12 observations</span>
     </div>
     <div class="dual-grid">
       <div class="pane">
-        <div class="pane-title"><span>Three Intervals, One Forecast</span><span>dark = mean · light = +noise · dashed = alt structure</span></div>
-        <canvas id="bandCanvas"></canvas>
+        <div class="pane-title"><span>Two bands and a second model</span><span>dark = mean · light = +noise · dashed = alt structure</span></div>
+        <canvas id="bandCanvas" aria-label="Illustrative mean and prediction bands" aria-describedby="uqPill covNote">Illustrative mean and prediction bands</canvas>
+        <p class="bench-text">I chose the width of the dark band and made it proportional to 1/√N. The light band adds independent measurement noise (SD 0.9). The dots are simulated for illustration, up to 24 shown. Neither band is fitted to them. The dashed line changes the response law.</p>
       </div>
       <div class="pane">
-        <div class="pane-title"><span>20 Simulated 95% CIs (true μ = 10)</span><span id="covNote">coverage check</span></div>
-        <canvas id="covCanvas"></canvas>
+        <div class="pane-title"><span>20 simulated 95% CIs (μ = 10, n = 12 each)</span><span id="covNote">coverage check</span></div>
+        <canvas id="covCanvas" aria-label="Coverage in 20 repeated studies" aria-describedby="uqPill covNote">Coverage in 20 repeated studies</canvas>
       </div>
     </div>
     <div class="scrub-strip">
       <span style="font-size:0.78rem;font-weight:600;color:var(--ink-soft);">Sample size N (epistemic vs. aleatory):</span>
-      <input type="range" id="nSlider" min="6" max="120" step="6" value="12">
+      <input type="range" id="nSlider" aria-label="Sample size" min="6" max="120" step="6" value="12">
       <span class="pill" id="nRead">N = 12</span>
       <button class="btn" id="btnRecov">Redraw 20 experiments</button>
     </div>
@@ -158,7 +173,7 @@
       <button class="bet-opt" data-ok="false">All three shrink to zero as N grows</button>
       <button class="bet-opt" data-ok="false">Only the structural band shrinks</button>
     </div>
-    <div class="bet-reveal" id="betReveal">Aleatory variability (measurement noise, between-patient scatter) never disappears with larger <code>N</code>—only the epistemic parameter band shrinks. State which layers an interval includes (and remember Blog Post 04: a multiverse spread measures assumption disagreement, <em>not</em> noise).</div>
+    <div class="bet-reveal" id="betReveal">Aleatory variability (measurement noise, between-patient scatter) never disappears with larger <code>N</code>—only the epistemic parameter band shrinks. State which layers an interval includes (see Blog Post 03: a multiverse spread measures assumption disagreement, <em>not</em> noise).</div>
   </div>
   <details class="terms-card" open>
     <summary><span>Start here · Key terms &amp; plain-English walkthrough</span></summary>
@@ -171,8 +186,8 @@
       <div class="term-item"><strong>Model discrepancy (δ)</strong>The systematic gap between any simplified model and reality (Kennedy &amp; O'Hagan 2001).</div>
     </div>
     <div class="plain-guide">
-      <div><strong>What you are looking at</strong>Toggle the uncertainty layers from narrowest to widest. Parameter CIs hug the mean curve tightly and shrink with more data; prediction intervals stay wide because future patients still carry noise; structural uncertainty jumps open as soon as you extrapolate outside the tested range where alternative equations disagree.</div>
-      <div><strong>Why this matters in practice</strong>Most real-world forecasting failures come from quoting a tiny parameter CI as if it were the total uncertainty—ignoring both individual variation and alternative model structures.</div>
+      <div><strong>What you are looking at</strong>Follow one time point as N increases. The dark band narrows. How much width remains when I include the error in the next measurement? The separate coverage experiment holds its sample size at 12.</div>
+      <div><strong>Why this matters in practice</strong>A precise estimate of the mean curve can still leave a wide range for the next observation. Neither band tells me whether I chose the right equation.</div>
       <div><strong>Rule of thumb for beginners</strong>On every ribbon plot you share, label exactly which layers are included: parameter only, parameter + residual noise, between-patient variability, or multiple model structures. Never present a multiverse range as a statistical confidence interval.</div>
     </div>
   </details>
@@ -205,6 +220,7 @@
           <button type="button" class="btn" data-lang="py">Python</button>
         </div>
       </div>
+      <p class="bench-text">Code excerpt · supply the model, data and libraries used in the calculation.</p>
       <pre class="code-snip" id="codeSnip"></pre>
     </article>
   </section>
@@ -218,13 +234,20 @@
   </section>
 
 
+  <details class="terms-card apply-skill">
+    <summary>Try it on your model · uncertainty-propagation</summary>
+    <p><a href="https://github.com/chloelzebub/blog-code/blob/main/skills/uncertainty-propagation/SKILL.md">Open the skill file</a> · <a href="https://github.com/chloelzebub/blog-code/tree/main/skills/uncertainty-propagation/validation">Tests and examples</a></p>
+    <p>Give an assistant the file and the question. Give the joint draws, observable, time grid and noise model.</p>
+    <blockquote>My two equally likely trajectories are [1, 3] and [3, 1]. What is the expected peak?</blockquote>
+    <p><strong>What I’d look for</strong> · Each peak is 3. Averaging first gives [2, 2] and a peak of 2. Take the peak on each trajectory before averaging.</p>
+  </details>
   <nav class="mod-nav">
     <a href="m9-bayesian.html">← M9 · Bayesian estimation</a>
     <span style="font-weight:700;">M10 · Uncertainty quantification</span>
     <a href="m11-sensitivity.html">M11 · Sensitivity analysis →</a>
   </nav>
   <footer>
-    <span>Chloe George — bridges straight into Blog Post 04 (mechanistic multiverse spread).</span>
+    <span>Chloe George — see Blog Post 03 (mechanistic multiverse spread).</span>
     <span>State which uncertainty sources are included in every reported interval (M14).</span>
   </footer>
 </div>

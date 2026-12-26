@@ -5,7 +5,7 @@ description: Use before interpreting or reporting fitted parameters from a mecha
 
 # Identifiability audit
 
-Source: **Modeling notes** (`M7`, `M11`, `M12`) by Chloe George (https://chloelzebub.github.io/notes/),
+Source: **Modeling notes** by Chloe George, [M7](https://chloelzebub.github.io/notes/m7-mle.html), [M11](https://chloelzebub.github.io/notes/m11-sensitivity.html), [M12](https://chloelzebub.github.io/notes/m12-identifiability.html),
 built on Bellman & Åström (1970), Brun et al. (2001), Gutenkunst et al. (2007), Raue et al. (2009),
 and Castro & de Boer (2020). License: MIT.
 
@@ -35,13 +35,13 @@ so you could guess `(10, 15)` or `(12, 13)` and the scale reads `25` either way.
 
 ## Before starting
 
-0. Confirm `numerical-checks` quick tier passed (units, conservation, zero-drug flatness, simulate-and-recover).
-   A unit bug or mass leak can masquerade as unidentifiability.
+0. Check the quick tier in [numerical-checks](../numerical-checks/SKILL.md). If unavailable, list the
+   numerical evidence you have and what is missing. Do not assume a pass.
 1. Write down **what is actually observed** (which state, which time points, which doses, absolute vs. arbitrary
    units) and **what is fixed** from outside the fit. Identifiability is a property of *(equations + experiment)*,
    never of the equations alone.
 2. Set the **log-likelihood cutoff** for 95% profile confidence intervals before scanning:
-   Δ(−2ℓ) = `3.84` (equivalently Δ(−ℓ) = `1.92`, χ²₁ at α = 0.05) for a single parameter's pointwise interval.
+   Δ(−2ℓ) = `3.84` (equivalently Δ(−ℓ) = `1.92`, χ²₁ at α = 0.05) for a single parameter under regular large-sample conditions. Flag boundaries and nonregular cases.
 
 ## The audit steps (in order, cheapest first)
 
@@ -50,8 +50,11 @@ so you could guess `(10, 15)` or `(12, 13)` and the scale reads `25` either way.
   - Classic **scaling trap**: in an oral PK model where only plasma concentration `C(t)` is observed,
     bioavailability `F` and volume `V` only appear as `V/F`. You can never learn `F` and `V` separately
     from oral data alone.
-  - Classic **flip-flop trap**: in a 1-compartment oral model with equal or swapped `(k_a, k_e)`,
+  - Classic **flip-flop trap**: in a 1-compartment oral model with distinct rates and free concentration scale,
     swapping `k_a ↔ k_e` and rescaling `F/V` by `k_a/k_e` gives the exact same curve pixel-for-pixel.
+  - In M12 the concentration scale is fixed. Rescaling IC₅₀ instead preserves the biomarker but
+    changes the predicted plasma curve. One exact plasma observation where the two differ distinguishes
+    those candidates. If the scale is free, repeat the symmetry check before suggesting that sample.
   - Classic **arbitrary-unit trap**: measuring fluorescence in relative units adds an unknown scale factor `c`
     that absorbs baseline amplitudes.
 - If a symmetry exists, stop trying to optimize the individual parameters: reparameterize to the identifiable
@@ -62,7 +65,7 @@ so you could guess `(10, 15)` or `(12, 13)` and the scale reads `25` either way.
 - Build the normalized sensitivity matrix `S` at the nominal/fitted parameter vector:
   column `j` holds `(θ_j / σ_i) * ∂y(t_i)/∂θ_j` (or relative change on log-parameters `∂y / ∂log θ_j` so
   parameters spanning different orders of magnitude compare fairly).
-- Normalize each column to unit length (`s̃_j = s_j / ||s_j||`). For every parameter subset `K`, compute the
+- Report zero columns separately. Mark rank-deficient subsets, including more columns than rows, as having infinite γ. Normalize each nonzero column to unit length (`s̃_j = s_j / ||s_j||`). For every parameter subset `K`, compute the
   smallest singular value `σ_min` of `S̃_K` and report the collinearity index:
   `γ_K = 1 / σ_min(S̃_K)`.
 - Interpret plainly:
@@ -74,17 +77,18 @@ so you could guess `(10, 15)` or `(12, 13)` and the scale reads `25` either way.
 
 **3. Global sensitivity check (optional when > 5 parameters)**
 - Rank which parameters actually move the observed outputs across the full plausible box (Morris screening
-  or Sobol `S₁`, `S_T`). A parameter with near-zero `S_T` over the measured window cannot be identified from
-  those data—fix it to a stated nominal value rather than letting an optimizer wander.
+  or Sobol `S₁`, `S_T`). A small effect over this box calls for a check against measurement noise, the design and the range. A rank alone cannot decide identifiability.
 
 **4. Profile likelihood (Raue et al. 2009)**
 - For each fitted parameter `θ_j`, fix `θ_j` at a grid of values spanning both sides of `θ̂_j`, re-optimize
   *all other* parameters to minimize `-2 log L`, and plot the resulting curve against the `Δ(-2ℓ) = 3.84` line.
-- Classify every parameter strictly by the shape of its profile:
-  - **Identifiable:** U-shaped valley that crosses `3.84` cleanly on *both* left and right sides.
-  - **Practically unidentifiable:** curve curves slightly around `θ̂_j` but stays below `3.84` on one or both
-    sides (infinite or bound-limited interval).
-  - **Structurally unidentifiable:** completely flat horizontal line (identical `-2ℓ` across the whole scan).
+- Check optimizer success and repeat from dispersed starts at each point. If a constrained fit improves
+  on the supposed optimum, refit before reading the profile. Check for multiple separated minima and
+  report disjoint intervals separately. A discrete symmetry can give two equally good isolated minima.
+- Refine both threshold crossings. When a crossing is missing, extend the scan within physical limits.
+  Report “no crossing over [range]” or “bound reached” with the actual limits. A finite scan cannot
+  prove an infinite interval. A flat numerical profile calls for an independent symmetry or symbolic
+  argument before declaring structural non-identifiability.
 - Never trust symmetric Hessian/Wald `±1.96·SE` alone on nonlinear ODEs: a curved banana valley produces
   misleadingly tight symmetric intervals.
 
@@ -107,7 +111,7 @@ pin down, what they do *not* pin down, and which single measurement would unlock
 
 - **Stop** reporting the individual parameter as a physical estimate if it is structurally unidentifiable or
   its profile hits the scan bounds without crossing `3.84`. Report either the identifiable combination
-  (e.g., `CL/F`) or the interval with *"unbounded above/below"* written explicitly.
+  (e.g., `CL/F`) or the supported range with the unresolved side marked explicitly.
 - **Flag** parameters with `γ > 10` or asymmetric profiles (`upper/estimate` ≠ `estimate/lower`), and report
   the profile interval instead of `±1.96·SE`.
 - Never fix unidentifiability by tightening optimizer bounds until the warning disappears—that hides the
@@ -129,8 +133,8 @@ pin down, what they do *not* pin down, and which single measurement would unlock
   1. 1-compartment oral PK flip-flop symmetry (`k_a = 0.30, k_e = 1.20` swapped with rescaled dose factor) —
      verified max curve discrepancy `< 1e-12` (structural non-identifiability caught exactly).
   2. Unobserved indirect-response baseline (`k_in`, `k_out` scaling trap at `C = 0`) — verified collinearity
-     `γ > 1e6` and flat profile.
+     `γ > 1e6` and an unchanged baseline under fivefold rescaling.
   3. Oral PK → Biomarker `E_max` (low dose only peaking at `0.66× IC₅₀` vs. two doses peaking at `0.66×` and
      `6.6× IC₅₀`) — verified two-dose design collapses collinearity between `(I_max, IC₅₀)` and tightens
-     profile likelihoods cleanly.
+     the profile in that example. M12 starts with the high dose instead and also estimates absorption and noise.
 - Not yet tested on blind external real-world clinical data or non-Claude assistants.

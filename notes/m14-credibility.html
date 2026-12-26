@@ -97,12 +97,26 @@
   .plain-guide{margin-top:11px;padding-top:10px;border-top:1px dashed var(--rule,rgba(43,38,32,0.16));display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px 16px;}
   .plain-guide div{font-size:0.82rem;line-height:1.48;color:var(--ink,#2B2620);}
   .plain-guide strong{display:block;font-size:0.72rem;text-transform:uppercase;letter-spacing:0.07em;color:var(--flux,#D55E00);margin-bottom:2px;}
+  .apply-skill, .bench-text {font-size:.83rem;line-height:1.55;color:var(--ink-soft);overflow-wrap:anywhere}
+  .apply-skill a {color:#005b42;text-underline-offset:3px}
+  .apply-skill blockquote {margin:1em 0;padding-left:1em;border-left:3px solid var(--flux);color:var(--ink)}
+  :focus-visible {outline:3px solid #0072B2;outline-offset:2px}
+  @media(max-width:660px) {
+    .wrap {padding:12px 12px 36px}
+    .top-nav,.pane-title,.time-strip,.code-tabs {flex-wrap:wrap}
+    .card,.pane,.notes-grid > * {min-width:0;overflow-wrap:anywhere}
+    .pane,.note-card,.terms-card {overflow-x:auto}
+    .pill,.refs-list a {white-space:normal;overflow-wrap:anywhere}
+    .terms-card summary {letter-spacing:.025em}
+    table.audit {min-width:520px}
+    canvas {max-width:100%}
+  }
 </style>
 </head>
 <body>
 <div class="wrap">
   <nav class="top-nav">
-    <div><a href="index.html">← Back to Notes</a><span style="margin:0 8px;opacity:0.4;">·</span><span>Part III · Interrogation &amp; Scale · Module 14 of 15</span></div>
+    <div><a href="index.html">← Back to Notes</a><span style="margin:0 8px;opacity:0.4;">·</span><span>Part III · Interrogation &amp; Scale · M14 · 15 of 15</span></div>
     <button type="button" class="font-btn" id="fontToggleBtn" aria-pressed="false">Dyslexia-friendly font</button>
   </nav>
   <header>
@@ -115,7 +129,7 @@
 
   <div class="section-head">
     <h2><span class="sec-num">Bench A</span>Verification checks</h2>
-    <span style="font-size:0.82rem;color:var(--ink-soft);">Live JS twin of <code>M14_verification.R</code> + the <code>numerical-checks</code> blog skill</span>
+    <span style="font-size:0.82rem;color:var(--ink-soft);">Oral PK, an untreated turnover model and a clearance balance</span>
   </div>
   <div class="card">
     <div class="toolbar">
@@ -129,15 +143,16 @@
     </div>
     <div class="pane">
       <table class="audit">
-        <thead><tr><th>Verification check</th><th>What it verifies</th><th>Measured error</th><th>Status</th></tr></thead>
+        <thead><tr><th>Verification check</th><th>What it verifies</th><th>Measured value</th><th>Status</th></tr></thead>
         <tbody id="auditBody"></tbody>
       </table>
+      <p class="bench-text">I compare amounts in mg over 12 h. The example limits are 10⁻⁶ mg for mass balance, 0.01 mg against the exact solution and 0.001 mg on halving the step. For the placebo check I start at equilibrium and allow 10⁻⁸ response units of drift. A progressing untreated disease would need a different check. Passing these checks leaves validation open.</p>
       <div class="diff-box" id="diffBox" aria-label="Active model code diff"></div>
     </div>
   </div>
 
   <div class="section-head">
-    <h2><span class="sec-num">Bench B</span>Model Risk Matrix (ASME V&amp;V 40 &amp; ICH M15)</h2>
+    <h2><span class="sec-num">Bench B</span>One example of a model risk matrix</h2>
     <span style="font-size:0.82rem;color:var(--ink-soft);">Click any cell of <strong>Model Influence × Decision Consequence</strong> to scale credibility rigor</span>
   </div>
   <div class="card">
@@ -146,7 +161,8 @@
         <div style="font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--ink-soft);margin-bottom:6px;">Consequence (↑) × Influence (→)</div>
         <div class="rmat" id="rmat"></div>
       </div>
-      <div id="riskDetail"></div>
+      <div><div id="riskDetail"></div>
+        <p class="bench-text">I assigned these nine ratings for the exercise. For a real decision, explain the consequence, how much the model contributes alongside other evidence and why the two together warrant the chosen rating.</p></div>
     </div>
   </div>
   <details class="terms-card" open>
@@ -200,6 +216,7 @@
           <button type="button" class="btn" data-lang="py">Python</button>
         </div>
       </div>
+      <p class="bench-text">Code excerpt · supply the model, data and libraries used in the calculation.</p>
       <pre class="code-snip" id="codeSnip"></pre>
     </article>
   </section>
@@ -210,11 +227,18 @@
       <li>Musuamba, F. T. et al. (2021). <em>Scientific and regulatory evaluation of mechanistic in silico drug and disease models in drug development: building model credibility.</em> CPT: Pharmacometrics &amp; Systems Pharmacology, 10(8), 804–825. <a href="https://doi.org/10.1002/psp4.12669" target="_blank" rel="noopener noreferrer">doi:10.1002/psp4.12669</a></li>
       <li>ASME V&amp;V 40-2018. <em>Assessing Credibility of Computational Modeling through Verification and Validation: Application to Medical Devices.</em> American Society of Mechanical Engineers. <a href="https://www.asme.org/codes-standards/vvuq" target="_blank" rel="noopener noreferrer">asme.org/codes-standards/vvuq</a></li>
       <li>U.S. FDA (2023). <em>Assessing the Credibility of Computational Modeling and Simulation in Medical Device Submissions.</em> Guidance for Industry and FDA Staff. <a href="https://www.fda.gov/regulatory-information/search-fda-guidance-documents/assessing-credibility-computational-modeling-and-simulation-medical-device-submissions" target="_blank" rel="noopener noreferrer">fda.gov guidance</a></li>
-      <li>ICH M15. <em>General Principles for Model-Informed Drug Development.</em> International Council for Harmonisation. <a href="https://www.ich.org/page/m15-general-principles-model-informed-drug-development" target="_blank" rel="noopener noreferrer">ich.org/page/m15</a></li>
+      <li>ICH M15. <em>General Principles for Model-Informed Drug Development.</em> International Council for Harmonisation. <a href="https://www.ema.europa.eu/en/documents/scientific-guideline/ich-m15-guideline-general-principles-model-informed-drug-development-step-5_en.pdf" target="_blank" rel="noopener noreferrer">ICH M15 · sections 2.1.3–2.1.5</a></li>
     </ul>
   </section>
 
 
+  <details class="terms-card apply-skill">
+    <summary>Try it on your model · credibility-matrix</summary>
+    <p><a href="https://github.com/chloelzebub/blog-code/blob/main/skills/credibility-matrix/SKILL.md">Open the skill file</a> · <a href="https://github.com/chloelzebub/blog-code/tree/main/skills/credibility-matrix/validation">Tests and examples</a></p>
+    <p>Give an assistant the file and the question. Give the decision, model’s role and evidence available for each check.</p>
+    <blockquote>My untreated control grows by design. I have checked the solver but have no independent data. Which checks can I mark complete?</blockquote>
+    <p><strong>What I’d look for</strong> · Verify growth against the intended untreated trajectory. Record the solver evidence separately. Independent validation remains unassessed.</p>
+  </details>
   <nav class="mod-nav">
     <a href="m13-population.html">← M13 · Population (NLME)</a>
     <span style="font-weight:700;">M14 · Credibility, V&amp;V 40 &amp; ICH M15</span>
@@ -235,28 +259,39 @@
   function runAudit() {
     const D = 20, ka = 0.30, ke = 1.20;
     const dt = bugs.dt ? 1.5 : 0.02;
-    let Ag = D, Ap = 0, Ae = 0, maxMassErr = 0, maxCF = 0;
-    const steps = Math.round(12 / dt);
-    for (let i = 0; i <= steps; i++) {
-      const t = i * dt;
-      const exact = D * ka / (ke - ka) * (Math.exp(-ka * t) - Math.exp(-ke * t));
-      maxCF = Math.max(maxCF, Math.abs(Ap - exact));
-      maxMassErr = Math.max(maxMassErr, Math.abs(Ag + Ap + Ae - D));
-      // RK2/Euler step
-      const leak = bugs.mass ? 0.90 : 1.0;
-      const r1 = -ka * Ag, r2 = ka * Ag * leak - ke * Ap, r3 = ke * Ap;
-      const m1 = Ag + 0.5*dt*r1, m2 = Ap + 0.5*dt*r2;
-      const k1 = -ka * m1, k2 = ka * m1 * leak - ke * m2, k3 = ke * m2;
-      Ag += dt * k1; Ap += dt * k2; Ae += dt * k3;
+    const leak = bugs.mass ? 0.90 : 1;
+    function solve(h) {
+      let Ag=D, Ap=0, Ae=0, mass=0, error=0;
+      const plasma=[], steps=Math.round(12/h);
+      for (let i=0; i<=steps; i++) {
+        const t=i*h;
+        const exact=D*ka/(ke-ka)*(Math.exp(-ka*t)-Math.exp(-ke*t));
+        error=Math.max(error,Math.abs(Ap-exact));
+        mass=Math.max(mass,Math.abs(Ag+Ap+Ae-D));
+        plasma.push(Ap);
+        if (i===steps) break;
+        const midG=Ag-h*ka*Ag/2, midP=Ap+h*(ka*Ag*leak-ke*Ap)/2;
+        Ag-=h*ka*midG;
+        Ap+=h*(ka*midG*leak-ke*midP);
+        Ae+=h*ke*midP;
+      }
+      return {plasma,mass,error};
     }
-    const placeboErr = bugs.placebo ? 14.2 : 0.0;
-    const kOther = bugs.neg ? -0.012 : 0.010;
+    const coarse=solve(dt), fine=solve(dt/2);
+    const maxMassErr=coarse.mass, maxCF=coarse.error;
+    const delta=Math.max(...coarse.plasma.map((v,i)=>Math.abs(v-fine.plasma[2*i])));
+    const R0=20, kout=0.20, kin=bugs.placebo ? 3.0 : kout*R0;
+    let response=R0;
+    for (let i=0; i<600; i++) response+=0.02*(kin-kout*response);
+    const placeboErr=Math.abs(response-R0);
+    const kRen=bugs.neg ? 0.212 : 0.190;
+    const kOther=kout-kRen;
 
     const checks = [
       ["mass_balance", "No drug created or destroyed across compartments", maxMassErr.toExponential(2), maxMassErr < 1e-6],
       ["closed_form", "Numerical ODE matches exact analytical solution", maxCF.toExponential(2), maxCF < 0.01],
       ["placebo", "With no drug, untreated model stays flat at R₀", placeboErr.toExponential(2), placeboErr < 1e-8],
-      ["tolerance", "Answer stays stable when solver step dt is halved", (bugs.dt ? 1.84 : 2.1e-5).toExponential(2), !bugs.dt],
+      ["tolerance", "Answer stays stable when solver step dt is halved", delta.toExponential(2), delta < 1e-3],
       ["feasibility", "Inferred clearances / flows are non-negative", kOther.toFixed(3) + " /h", kOther >= 0],
     ];
     const passCount = checks.filter(c => c[3]).length;
@@ -281,7 +316,7 @@
         ? `<span class="diff-bad">- kin = 3.0            # BUG: unconstrained, drifts from R0</span>\n<span class="diff-ok">+ kin = kout * R0      # expected: baseline anchor</span>`
         : `<span class="diff-ok">  kin = kout * R0                  # baseline anchor</span>`,
       bugs.neg
-        ? `<span class="diff-bad">- k_other = kout - k_ren   # -0.012 /h  BUG: negative flow</span>\n<span class="diff-ok">+ assert k_other &gt;= 0      # expected: feasible clearance</span>`
+        ? `<span class="diff-bad">- k_other = kout - k_ren   # -0.012 /h  BUG: negative flow</span>\n<span class="diff-ok">+ review k_ren and k_out    # inconsistent rates</span>`
         : `<span class="diff-ok">  k_other = kout - k_ren   # +0.010 /h  feasible</span>`,
     ];
     document.getElementById("diffBox").innerHTML = lines.join("<br>").replace(/\n/g, "<br>");
@@ -300,9 +335,9 @@
     ["Low Conseq",  "low", "low",  "med"],
   ];
   const ADVICE = {
-    low: { title: "LOW Model Risk", txt: "Internal ranking or early exploration. Basic automated verification checks, clear documentation of assumptions, and simple sensitivity check suffice." },
-    med: { title: "MEDIUM Model Risk", txt: "Program decision supported by clinical/nonclinical data (e.g. Phase 2 regimen selection). Require full verification suite, external validation against independent dose/study, uncertainty propagation, and pre-set acceptance criteria." },
-    high: { title: "HIGH Model Risk", txt: "High-impact regulatory decision replacing clinical evidence or touching patient safety. Full V&V 40 / ICH M15 dossier: pre-specified analysis plan, independent code review, multi-study external validation, structural sensitivity (multiverse!), and full reproducibility archive." },
+    low: { title: "LOW Model Risk", txt: "Internal ranking or early exploration. Start with verification, documented assumptions and a sensitivity check." },
+    med: { title: "MEDIUM Model Risk", txt: "Program decision supported by clinical/nonclinical data (e.g. Phase 2 regimen selection). I would specify acceptance criteria, verify the code, propagate uncertainty and check predictions on an independent dose or study." },
+    high: { title: "HIGH Model Risk", txt: "High-impact regulatory decision replacing clinical evidence or touching patient safety. I would add independent code review, a prespecified plan, validation across studies, competing structures and a reproducibility archive." },
   };
   const rmat = document.getElementById("rmat");
   const cells = [];
@@ -314,6 +349,7 @@
       div.className = `rcell ${lvl}`;
       div.textContent = lvl.toUpperCase();
       div.title = `${row[0]} × ${colLab}`;
+      div.setAttribute("aria-label", div.title + ", " + ADVICE[lvl].title);
       div.addEventListener("click", () => {
         cells.forEach(x => x.classList.remove("sel")); div.classList.add("sel");
         document.getElementById("riskDetail").innerHTML =
@@ -338,6 +374,7 @@ stopifnot(all(checks))`,
 assert np.max(np.abs(out.sum(axis=1) - D)) < 1e-8, "mass balance STOP"
 assert np.max(np.abs(out[:, 1] - Ap_exact)) < 1e-6, "closed form STOP"
 assert abs(bio_model(5, Imax=0, ka=0.3) - R0) < 1e-10, "placebo drift STOP"
+assert np.max(np.abs(loose[:, 1] - out[:, 1])) < 1e-3, "step size STOP"
 assert k_other >= 0, "negative flow STOP"`,
   };
   const codeSnip = document.getElementById("codeSnip"); codeSnip.textContent = SNIPPETS.r;

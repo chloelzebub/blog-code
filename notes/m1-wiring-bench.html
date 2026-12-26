@@ -737,6 +737,20 @@
   .plain-guide{margin-top:11px;padding-top:10px;border-top:1px dashed var(--rule,rgba(43,38,32,0.16));display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px 16px;}
   .plain-guide div{font-size:0.82rem;line-height:1.48;color:var(--ink,#2B2620);}
   .plain-guide strong{display:block;font-size:0.72rem;text-transform:uppercase;letter-spacing:0.07em;color:var(--flux,#D55E00);margin-bottom:2px;}
+  .apply-skill, .bench-text {font-size:.83rem;line-height:1.55;color:var(--ink-soft);overflow-wrap:anywhere}
+  .apply-skill a {color:#005b42;text-underline-offset:3px}
+  .apply-skill blockquote {margin:1em 0;padding-left:1em;border-left:3px solid var(--flux);color:var(--ink)}
+  :focus-visible {outline:3px solid #0072B2;outline-offset:2px}
+  @media(max-width:660px) {
+    .wrap {padding:12px 12px 36px}
+    .top-nav,.pane-title,.time-strip,.code-tabs {flex-wrap:wrap}
+    .card,.pane,.notes-grid > * {min-width:0;overflow-wrap:anywhere}
+    .pane,.note-card,.terms-card {overflow-x:auto}
+    .pill,.refs-list a {white-space:normal;overflow-wrap:anywhere}
+    .terms-card summary {letter-spacing:.025em}
+    table.audit {min-width:520px}
+    canvas {max-width:100%}
+  }
 </style>
 </head>
 <body>
@@ -745,7 +759,7 @@
     <div>
       <a href="index.html">← Back to Notes</a>
       <span style="margin:0 8px;opacity:0.4;">·</span>
-      <span>Part I · Foundations · Module 1 of 15</span>
+      <span>Part I · Foundations · M1 · 2 of 15</span>
     </div>
     <button type="button" class="font-btn" id="fontToggleBtn" aria-pressed="false">Dyslexia-friendly font</button>
   </nav>
@@ -794,7 +808,7 @@
         </div>
 
         <div class="canvas-stage" id="canvasStage">
-          <canvas id="diagramCanvas"></canvas>
+          <canvas id="diagramCanvas" aria-label="States, fluxes and inhibitory influences" aria-describedby="massReadout eqList stateValues">States, fluxes and inhibitory influences</canvas>
           <div class="canvas-toast" id="toast">
             Tip: drag boxes to rearrange, or hover any <strong>vermillion arrow</strong> to link it to its equations and stoichiometry column.
           </div>
@@ -817,7 +831,19 @@
           <span class="panel-title">Live simulation trace (RK4)</span>
           <span class="panel-note" id="plotSubtitle">Total amount in each state over time</span>
         </div>
-        <canvas id="plotCanvas"></canvas>
+        <canvas id="plotCanvas" aria-label="State amounts over time" aria-describedby="massReadout eqList stateValues">State amounts over time</canvas>
+        <details class="terms-card">
+          <summary>Edit without dragging</summary>
+          <p id="stateValues"></p>
+          <button class="tool" id="keyBox">Add state</button>
+          <label>From <select id="wireFrom"></select></label>
+          <label>To <select id="wireTo"></select></label>
+          <button class="tool" id="keyFlux">Add flux</button>
+          <label>Target flux <select id="wireTarget"></select></label>
+          <button class="tool" id="keyInfluence">Inhibit from selected state</button>
+          <button class="tool" id="keyTrace">Trace selected flux</button>
+          <p id="wireFeedback" role="status"></p>
+        </details>
       </div>
     </div>
 
@@ -871,7 +897,7 @@
       <div class="term-item"><strong>Mass balance</strong>Total amount inside the system plus total amount that left equals total amount put in. Any nonzero residual means you dropped or duplicated a term.</div>
     </div>
     <div class="plain-guide">
-      <div><strong>What you are looking at</strong>Hover any arrow to trace it simultaneously on the diagram, in the ODEs, and in the stoichiometry matrix S. Notice how a solid arrow always touches two equations (with opposite signs), while a dashed arrow never creates a new equation term on its own.</div>
+      <div><strong>What you are looking at</strong>Hover any arrow to trace it simultaneously on the diagram, in the ODEs, and in the stoichiometry matrix S. Notice how a transfer touches two equations with opposite signs, a source or sink just one, while a dashed arrow never creates a new equation term on its own.</div>
       <div><strong>Rule of thumb for beginners</strong>Always draw the wiring diagram before writing code. Before trusting any simulation, switch off elimination and confirm total mass stays flat—if it drifts, fix the bookkeeping before adjusting a single parameter.</div>
     </div>
   </details>
@@ -916,6 +942,7 @@
         </div>
       </div>
       <p style="margin-top:6px;">Store each diagram once as an edge list (<code>flux, from, to, depends_on</code>); ODEs, stoichiometry <code>S</code>, and structural checks follow automatically. <em>Spot the 3 bugs in the debug block:</em></p>
+      <p class="bench-text">Code excerpt · supply the model, data and libraries used in the calculation.</p>
       <pre class="code-snip" id="codeSnip"></pre>
     </article>
   </section>
@@ -930,6 +957,13 @@
     </ul>
   </section>
 
+  <details class="terms-card apply-skill">
+    <summary>Try it on your model · model-formulation-audit</summary>
+    <p><a href="https://github.com/chloelzebub/blog-code/blob/main/skills/model-formulation-audit/SKILL.md">Open the skill file</a> · <a href="https://github.com/chloelzebub/blog-code/tree/main/skills/model-formulation-audit/validation">Tests and examples</a></p>
+    <p>Give an assistant the file and the question. Give the diagram, units and measured states.</p>
+    <blockquote>Two fixed volumes of 2 and 5 L exchange drug at 18 mg/h from the first to the second. What goes in each concentration equation?</blockquote>
+    <p><strong>What I’d look for</strong> · I get −9 and +3.6 mg/L/h. Multiply back by the two volumes and the transfer cancels.</p>
+  </details>
   <nav class="mod-nav" aria-label="Module sequence">
     <a href="m0-why-models.html" style="color:var(--ink);text-decoration:none;font-weight:600;">← M0 · Why mechanistic models?</a>
     <span style="font-weight:700;">M1 · Wiring diagrams to ODEs</span>
@@ -977,35 +1011,35 @@
   // ---------------------------------------------------------------------------
   const MODULES = [
     { id: "M0", part: 1, title: "Why mechanistic models?", toy: "Low-dose extrapolation",
-      desc: "Fit a flexible curve vs. a mechanistic model to early data, then scrub the time/dose curtain forward to see where extrapolation holds—and where it breaks." },
+      desc: "Compare two rising curves at four doses. Pull the curtain past 50 mg." },
     { id: "M1", part: 1, title: "From wiring diagram to ODEs", toy: "Diagram builder", live: true,
       desc: "This page! Draw states, fluxes, and dashed influences; watch particles obey RK4 mass balance while equations and S·v sync in real time." },
     { id: "M2", part: 1, title: "Choosing flux forms", toy: "Flux comparison",
       desc: "One pipe with sliders that morph across 0th-order, 1st-order, Michaelis–Menten, and Hill kinetics—comparing particle flow, rate curve, and time course." },
     { id: "M3", part: 1, title: "Steady states & intuition", toy: "Phase line & bifurcation",
-      desc: "Flick a marble on the dx/dt curve, shift fixed points, separate fast/slow timescales, and push a feedback loop across a jump." },
+      desc: "Flick a marble on the dx/dt curve, shift fixed points, separate fast/slow timescales, and check an untreated baseline." },
     { id: "M4", part: 1, title: "PD building blocks", toy: "Hysteresis loops",
-      desc: "Toggle Direct, Indirect Response (4 flavors), and Transit Chains (0–5 boxes); scrub time to watch concentration–effect hysteresis unroll live." },
+      desc: "Toggle Direct, Indirect Response (4 flavors), and Transit Chains; scrub time to watch concentration–effect hysteresis unroll live." },
     { id: "M5", part: 1, title: "Disease case files", toy: "Four disease models",
-      desc: "Interactive blueprint switcher across 4 canonical public models (cell kill, tumor growth, tolerance, biomarker) with box/arrow ablation toggles." },
+      desc: "Interactive blueprint switcher across four cases (tumor growth, infection, neurodegeneration and pain) with box/arrow ablation toggles." },
 
     { id: "M6", part: 2, title: "Data & error models", toy: "Residual diagnostics",
-      desc: "Generate data with additive, proportional, or combined noise; fit the wrong error model and check residual variance immediately." },
+      desc: "Compare two ways of weighting the same concentrations, then censor the tail." },
     { id: "M7", part: 2, title: "Maximum likelihood (MLE)", toy: "Likelihood surface",
       desc: "Drag a dot across a live 2D log-likelihood contour while the curve fits in real time; swap noise seeds to watch the MLE hop." },
     { id: "M8", part: 2, title: "Sampling parameter space", toy: "Space-filling designs",
-      desc: "Crank N from 8 to 256 side-by-side to watch gaps collapse, then launch a mini virtual population from the sampled cloud." },
+      desc: "Crank N from 8 to 128 side-by-side to watch gaps collapse, then launch a mini virtual population from the sampled cloud." },
     { id: "M9", part: 2, title: "Bayesian estimation", toy: "Random-walk Metropolis–Hastings",
       desc: "Watch an actual Markov chain step across a posterior (accept = ink dot, reject = faded X) while tuning step size and priors." },
     { id: "M10", part: 2, title: "Uncertainty quantification", toy: "Interval layers",
-      desc: "Overlay confidence interval, credible interval, and structural multiverse spread (bridging to Blog Post 04) on one forecast." },
+      desc: "Overlay confidence interval, credible interval, and structural multiverse spread (see Blog Post 03) on one forecast." },
     { id: "M13", part: 3, title: "Population (NLME)", toy: "Shrinkage & VPC",
-      desc: "Toggle sparse vs. dense sampling for one subject and physically watch their estimate shrink toward the population mean." },
+      desc: "Toggle sparse vs. dense sampling for twelve subjects and physically watch their estimate shrink toward the population mean." },
     { id: "M14", part: 3, title: "Model credibility", toy: "Verification checks",
-      desc: "Spot planted numerical artifacts (step-size error, mass leak, unit bug) in a live model to earn a passing credibility scorecard." },
+      desc: "Spot planted numerical artifacts (step-size error, mass leak, placebo drift) in a live model to earn a passing credibility scorecard." },
 
     { id: "M11", part: 3, title: "Sensitivity analysis", toy: "Local vs. global indices",
-      desc: "Slide the nominal point on a nonlinear model and watch Local/OAT bars flip while Morris and Sobol track curvature and interactions." },
+      desc: "Slide the nominal point on a nonlinear model and watch Local/OAT bars flip and compare them with Sobol indices." },
     { id: "M12", part: 3, title: "Identifiability", toy: "Flip-flop & profile likelihood",
       desc: "Drag (k_a, k_e) across the mirror line to see identical curves, then add a second dose to snap a flat profile canyon into a bowl." },
   ];
@@ -1274,13 +1308,9 @@
   function fluxRate(flux, y) {
     const p = state.model.params;
     const preset = PRESETS[state.presetKey];
-    if (!flux.isUser && preset && preset.customRate) {
-      let base = preset.customRate(flux, y, p, state.infusing && flux.to === preset.infuseTarget && flux.from === null);
-      if (flux.id === "v_in" && state.presetKey === "onebox") return Math.max(0, base);
-      return Math.max(0, base);
-    }
-    // User-added flux
-    const baseRate = flux.from ? 0.35 * Math.max(0, y[flux.from] || 0) : 4.0;
+    const baseRate = !flux.isUser && preset?.customRate
+      ? preset.customRate(flux, y, p, state.infusing && flux.to === preset.infuseTarget && flux.from === null)
+      : (flux.from ? 0.35 * Math.max(0, y[flux.from] || 0) : 4.0);
     // Apply any user-added dashed inhibitors
     let mod = 1.0;
     for (const inf of state.model.influences) {
@@ -1345,6 +1375,7 @@
   function loadPreset(key) {
     state.presetKey = key;
     const p = PRESETS[key];
+    feedback("");
     // Scale 720x380 design coordinates smoothly to fit the current canvas size
     const sx = Math.min(1.08, (state.logicalW - 24) / 696);
     const sy = Math.min(1.05, (state.logicalH - 20) / 370);
@@ -1890,7 +1921,18 @@
     }
   }
 
+  function wireOptions() {
+    const choices = [new Option("Outside", ""), ...state.model.states.map(b => new Option(b.label,b.id))];
+    const targets = state.model.fluxes.map(f => new Option(f.label,f.id));
+    for (const id of ["wireFrom", "wireTo", "wireTarget"]) {
+      const select = document.getElementById(id), old = select.value;
+      select.replaceChildren(...(id === "wireTarget" ? targets : choices).map(o => o.cloneNode(true)));
+      if ([...select.options].some(o => o.value === old)) select.value = old;
+    }
+  }
+
   function renderMatrix() {
+    wireOptions();
     const wrap = document.getElementById("matrixWrap");
     const active = state.hoverFlux || state.selectedFlux;
     const states = state.model.states;
@@ -1969,7 +2011,7 @@
       lbl.textContent = sl.label;
 
       const inp = document.createElement("input");
-      inp.type = "range";
+      inp.type = "range"; inp.setAttribute("aria-label", sl.label);
       inp.min = sl.min;
       inp.max = sl.max;
       inp.step = sl.step;
@@ -2006,6 +2048,70 @@
       opts.appendChild(b);
     });
   }
+
+  function addBox(px, py) {
+    const id = `U${state.nextUserId++}`;
+    const w = 112, h = 66;
+    state.model.states.push({
+      id,
+      label: `State ${id}`,
+      short: id,
+      x: Math.max(12, Math.min(state.logicalW - w - 12, px - w / 2)),
+      y: Math.max(12, Math.min(state.logicalH - h - 12, py - h / 2)),
+      w, h, init: 10, max: 40,
+    });
+    state.y[id] = 10;
+    state.initSum += 10;
+    renderEquations();
+    renderMatrix();
+    setToast(`Added <strong>State ${id}</strong> (+1 differential equation!). Now switch to <strong>+ Flux</strong> to connect it.`);
+  }
+
+  function addTransfer(fromId, toId, px, py, st) {
+    const fid = `v_${state.nextUserId++}`;
+    state.model.fluxes.push({
+      id: fid, label: fid, from: fromId, to: toId, kind: "lin", isUser: true,
+      curve: (fromId && toId) ? -18 : 0,
+      cloudPos: (!fromId || !toId) ? (fromId ? [px, py] : st.pos) : null,
+      seed: Math.floor(Math.random() * 900) + 10,
+    });
+    renderEquations();
+    renderMatrix();
+    setToast(`Added solid flux <strong>${fid}</strong> — particles, ODEs, and matrix <strong>S</strong> updated immediately!`);
+  }
+
+  function addInhibitor(st, targetFlux) {
+    state.model.influences.push({
+      id: `i_${state.nextUserId++}`, fromBox: st.id, targetFlux: targetFlux.id,
+      sign: -1, curve: -18, isUser: true, seed: Math.floor(Math.random() * 900) + 10,
+    });
+    setToast(`Added dashed inhibitor from <strong>${st.id}</strong> onto <strong>${targetFlux.label}</strong>. No material crosses it!`);
+  }
+
+  const chosen = id => document.getElementById(id).value || null;
+  const feedback = text => { document.getElementById("wireFeedback").textContent = text; };
+  document.getElementById("keyBox").onclick = () => {
+    addBox(state.logicalW/2, state.logicalH/2);
+    feedback("Added " + state.model.states.at(-1).label);
+  };
+  document.getElementById("keyFlux").onclick = () => {
+    const from = chosen("wireFrom"), to = chosen("wireTo");
+    if (from === to) return feedback("Choose different ends for the flux.");
+    addTransfer(from, to, state.logicalW-40, 60, {pos:[40,60]});
+    feedback("Added " + state.model.fluxes.at(-1).label);
+  };
+  document.getElementById("keyInfluence").onclick = () => {
+    const id = chosen("wireFrom"), flux = findFlux(chosen("wireTarget"));
+    if (!id || !flux) return feedback("Choose a state and a target flux.");
+    addInhibitor({id}, flux);
+    feedback(id + " inhibits " + flux.label);
+  };
+  document.getElementById("keyTrace").onclick = () => {
+    const flux = findFlux(chosen("wireTarget"));
+    if (!flux) return;
+    toggleSelectFlux(flux.id);
+    feedback((flux.from || "Outside") + " → " + (flux.to || "Outside") + ", current rate " + fluxRate(flux,state.y).toPrecision(4));
+  };
 
   function renderUI() {
     renderEquations();
@@ -2063,21 +2169,7 @@
     state.pointerPos = [px, py];
 
     if (state.mode === "add-state") {
-      const id = `U${state.nextUserId++}`;
-      const w = 112, h = 66;
-      state.model.states.push({
-        id,
-        label: `State ${id}`,
-        short: id,
-        x: Math.max(12, Math.min(state.logicalW - w - 12, px - w / 2)),
-        y: Math.max(12, Math.min(state.logicalH - h - 12, py - h / 2)),
-        w, h, init: 10, max: 40,
-      });
-      state.y[id] = 10;
-      state.initSum += 10;
-      renderEquations();
-      renderMatrix();
-      setToast(`Added <strong>State ${id}</strong> (+1 differential equation!). Now switch to <strong>+ Flux</strong> to connect it.`);
+      addBox(px, py);
       return;
     }
 
@@ -2157,24 +2249,11 @@
         const fromId = st.type === "box" ? st.id : null;
         const toId = endBox ? endBox.id : null;
         if (fromId === toId) return;
-        const fid = `v_${state.nextUserId++}`;
-        state.model.fluxes.push({
-          id: fid, label: fid, from: fromId, to: toId, kind: "lin", isUser: true,
-          curve: (fromId && toId) ? -18 : 0,
-          cloudPos: (!fromId || !toId) ? (fromId ? [px, py] : st.pos) : null,
-          seed: Math.floor(Math.random() * 900) + 10,
-        });
-        renderEquations();
-        renderMatrix();
-        setToast(`Added solid flux <strong>${fid}</strong> — particles, ODEs, and matrix <strong>S</strong> updated immediately!`);
+        addTransfer(fromId, toId, px, py, st);
       } else if (state.mode === "add-infl") {
         const targetFlux = hitFlux(px, py);
         if (st.type === "box" && targetFlux) {
-          state.model.influences.push({
-            id: `i_${state.nextUserId++}`, fromBox: st.id, targetFlux: targetFlux.id,
-            sign: -1, curve: -18, isUser: true, seed: Math.floor(Math.random() * 900) + 10,
-          });
-          setToast(`Added dashed inhibitor from <strong>${st.id}</strong> onto <strong>${targetFlux.label}</strong>. No material crosses it!`);
+          addInhibitor(st, targetFlux);
         } else {
           setToast("To add an influence, drag from a <strong>State box</strong> directly onto a <strong>solid Flux arrow</strong>.");
         }
@@ -2301,6 +2380,12 @@
       }
     }
 
+    const stateValues = document.getElementById("stateValues");
+    if (stateValues.parentElement.open || !stateValues.textContent || !state.playing || ts - (state.lastRead || 0) > 500) {
+      state.lastRead = ts;
+      const text = state.model.states.map(b => b.label+" = "+state.y[b.id].toFixed(3)).join(" · ");
+      if (stateValues.textContent !== text) stateValues.textContent = text;
+    }
     drawDiagram();
     drawPlot();
     requestAnimationFrame(tick);
@@ -2317,18 +2402,19 @@
     };
     const preview = document.getElementById("visionPreview");
 
+    const pages = ['m0-why-models.html', 'm1-wiring-bench.html', 'm2-flux-forms.html', 'm3-steady-states.html', 'm4-pd-blocks.html', 'm5-disease-cases.html', 'm6-error-models.html', 'm7-mle.html', 'm8-sampling.html', 'm9-bayesian.html', 'm10-uncertainty.html', 'm11-sensitivity.html', 'm12-identifiability.html', 'm13-population.html', 'm14-credibility.html'];
     function showMod(m) {
       document.querySelectorAll(".mod-pill").forEach(p => p.classList.toggle("selected", p.dataset.mod === m.id));
       preview.innerHTML = `
         <div>
-          <strong>${m.id} · ${m.title}</strong> — <em>${m.toy}</em><br>
+          <a href="${pages[Number(m.id.slice(1))]}"><strong>${m.id} · ${m.title} →</strong></a> — <em>${m.toy}</em><br>
           <span style="color:var(--ink-soft);font-size:0.82rem;">${m.desc}</span>
         </div>
         <span class="tag ${m.live ? "live" : ""}">${m.live ? "Current" : "Module"}</span>
       `;
     }
 
-    MODULES.forEach(m => {
+    MODULES.sort((a,b) => Number(a.id.slice(1)) - Number(b.id.slice(1))).forEach(m => {
       const btn = document.createElement("button");
       btn.className = "mod-pill" + (m.live ? " live" : "");
       btn.dataset.mod = m.id;
@@ -2405,6 +2491,7 @@ debug_arrows = [
   resizeCanvases();
   initVisionMap();
   loadPreset("oral");
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches && state.playing) document.getElementById("btnPlayPause").click();
   requestAnimationFrame(tick);
 })();
 </script>

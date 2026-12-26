@@ -40,7 +40,7 @@ into your notes and tell the author. Never let an abstract pass as a full read.
 
 | How it was read | What you may write |
 |---|---|
-| Full text, quote and page recorded | a specific claim about what the paper did or found |
+| Full text, quote and page or section recorded | a specific claim about what the paper did or found |
 | Abstract only | a pointer: the paper is about this topic |
 | A tool's summary, of the abstract or of the full text | a pointer only; no number or finding until it is seen in the paper's own text |
 | Title or snippet only | nothing; read more or leave it out |
@@ -54,7 +54,7 @@ A pointer sentence names the line of work and cites it ("libraries of alternativ
 
 ## 5. Cards for claims
 
-For every claim sentence, keep a card: the claim, the exact supporting quote, the page, and the file it
+For every claim sentence, keep a card: the claim, the exact supporting quote, the page (or section and paragraph for unpaginated HTML), and the file it
 was checked against. If the file is a preprint and the citation is the published version, say so.
 
 ## 6. Decide what the write-up may say about novelty
@@ -71,6 +71,20 @@ and on the author's own field, where a missed neighbor costs the most.
 
 List papers cited but not read in full, identifiers that did not resolve, and searches not run
 (citation graph, preprint servers, a field's own journals).
+
+### Filled card for an unpaginated source
+
+- Claim. RStan computes bulk effective sample size from rank-normalized draws.
+- Evidence. “using rank normalized draws”
+- Location. [RStan 2.32.7, Rhat](https://mc-stan.org/rstan/reference/Rhat.html), **Value**,
+  paragraph beginning “The `ess_bulk` function”. Full documentation page.
+- Limit. This supports the description of that function. It cannot establish convergence of my chains.
+
+**Identifier check.** Suppose a draft cites Bergstrand and Karlsson’s 2009 paper on handling
+below-limit data as `10.1208/s12248-011-9255-z`. The [record](https://pmc.ncbi.nlm.nih.gov/articles/PMC3085712/)
+is a 2011 paper on prediction-corrected visual predictive checks. Reject the pairing even though the
+identifier resolves. The [2009 record](https://pubmed.ncbi.nlm.nih.gov/19452283/) gives
+`10.1208/s12248-009-9112-5`. Checking the identity of a paper still leaves the claim to verify.
 
 ## Where this breaks
 

@@ -104,19 +104,33 @@
   .plain-guide{margin-top:11px;padding-top:10px;border-top:1px dashed var(--rule,rgba(43,38,32,0.16));display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px 16px;}
   .plain-guide div{font-size:0.82rem;line-height:1.48;color:var(--ink,#2B2620);}
   .plain-guide strong{display:block;font-size:0.72rem;text-transform:uppercase;letter-spacing:0.07em;color:var(--flux,#D55E00);margin-bottom:2px;}
+  .apply-skill, .bench-text {font-size:.83rem;line-height:1.55;color:var(--ink-soft);overflow-wrap:anywhere}
+  .apply-skill a {color:#005b42;text-underline-offset:3px}
+  .apply-skill blockquote {margin:1em 0;padding-left:1em;border-left:3px solid var(--flux);color:var(--ink)}
+  :focus-visible {outline:3px solid #0072B2;outline-offset:2px}
+  @media(max-width:660px) {
+    .wrap {padding:12px 12px 36px}
+    .top-nav,.pane-title,.time-strip,.code-tabs {flex-wrap:wrap}
+    .card,.pane,.notes-grid > * {min-width:0;overflow-wrap:anywhere}
+    .pane,.note-card,.terms-card {overflow-x:auto}
+    .pill,.refs-list a {white-space:normal;overflow-wrap:anywhere}
+    .terms-card summary {letter-spacing:.025em}
+    table.audit {min-width:520px}
+    canvas {max-width:100%}
+  }
 </style>
 </head>
 <body>
 <div class="wrap">
   <nav class="top-nav">
-    <div><a href="index.html">← Back to Notes</a><span style="margin:0 8px;opacity:0.4;">·</span><span>Part II · Calibration &amp; Uncertainty · Module 8 of 15</span></div>
+    <div><a href="index.html">← Back to Notes</a><span style="margin:0 8px;opacity:0.4;">·</span><span>Part II · Calibration &amp; Uncertainty · M8 · 9 of 15</span></div>
     <button type="button" class="font-btn" id="fontToggleBtn" aria-pressed="false">Dyslexia-friendly font</button>
   </nav>
   <header>
     <div>
       <div class="kicker">Modeling notes · Part II, Module 8</div>
       <h1>Sampling Parameter Space</h1>
-      <p class="subtitle">A 10-parameter grid with 10 points each takes 10 billion runs (~300 years). Compare Monte Carlo, Latin Hypercube Sampling (LHS), and low-discrepancy quasi-random sequences side by side—then launch a virtual cohort.</p>
+      <p class="subtitle">A 10-parameter grid with 10 points each takes 10 billion runs (about 317 years at one second per run). Compare Monte Carlo, Latin Hypercube Sampling (LHS), and low-discrepancy quasi-random sequences side by side—then launch a virtual cohort.</p>
     </div>
   </header>
 
@@ -124,29 +138,29 @@
     <div class="toolbar">
       <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
         <span style="font-size:0.78rem;font-weight:600;color:var(--ink-soft);">Samples N:</span>
-        <input type="range" id="nSlider" min="8" max="128" step="8" value="16" style="accent-color:var(--flux);cursor:pointer;">
+        <input type="range" id="nSlider" aria-label="Sample size" min="8" max="128" step="8" value="16" style="accent-color:var(--flux);cursor:pointer;">
         <span class="pill" id="nPill">N = 16</span>
         <button class="btn" id="btnRedraw">New random seed</button>
       </div>
       <span style="font-size:0.76rem;color:var(--ink-soft);">tick marks on axes = 1D projections</span>
     </div>
     <div class="tri-grid">
-      <div class="pane"><div class="pane-title"><span>Monte Carlo</span><span id="mcGap">gaps &amp; clusters</span></div><canvas id="mcCanvas"></canvas></div>
-      <div class="pane"><div class="pane-title"><span>Latin Hypercube (LHS)</span><span>1 per row &amp; column</span></div><canvas id="lhsCanvas"></canvas></div>
-      <div class="pane"><div class="pane-title"><span>Quasi-Random (Halton)</span><span>low-discrepancy</span></div><canvas id="qrCanvas"></canvas></div>
+      <div class="pane"><div class="pane-title"><span>Monte Carlo</span><span id="mcGap">gaps &amp; clusters</span></div><canvas id="mcCanvas" aria-label="Monte Carlo points" aria-describedby="nadirPill">Monte Carlo points</canvas></div>
+      <div class="pane"><div class="pane-title"><span>Latin Hypercube (LHS)</span><span>1 per row &amp; column</span></div><canvas id="lhsCanvas" aria-label="Latin hypercube points" aria-describedby="nadirPill">Latin hypercube points</canvas></div>
+      <div class="pane"><div class="pane-title"><span>Quasi-Random (Halton)</span><span>low-discrepancy</span></div><canvas id="qrCanvas" aria-label="Halton points" aria-describedby="nadirPill">Halton points</canvas></div>
     </div>
   </div>
 
   <div class="section-head">
-    <h2><span class="sec-num">Bench B</span>Virtual Cohort from the Sampled Cloud (LHS)</h2>
-    <span style="font-size:0.82rem;color:var(--ink-soft);">Each sampled <code>(I_max, k_a)</code> becomes one virtual patient curve — <code>I_max ~ U(0.30, 0.70)</code>, <code>k_a ~ U(0.15, 0.60)</code></span>
+    <h2><span class="sec-num">Bench B</span>Candidate Cohort from the Sampled Cloud (LHS)</h2>
+    <span style="font-size:0.82rem;color:var(--ink-soft);">Each sampled <code>(I_max, k_a)</code> becomes one candidate curve — <code>I_max ~ U(0.30, 0.70)</code>, <code>k_a ~ U(0.15, 0.60)</code></span>
   </div>
   <div class="card">
     <div class="toolbar">
       <span class="pill" id="nadirPill">mean biomarker nadir: —</span>
       <span style="font-size:0.76rem;color:var(--ink-soft);">uniform ranges are a starting point, not yet a population model (see M13)</span>
     </div>
-    <div class="pane"><canvas id="vpopCanvas"></canvas></div>
+    <div class="pane"><canvas id="vpopCanvas" aria-label="Candidate response curves" aria-describedby="nadirPill">Candidate response curves</canvas></div>
   </div>
 
   <div class="bet-card">
@@ -157,22 +171,22 @@
       <button class="bet-opt" data-ok="true">4× more runs (error shrinks as 1 / √N, independent of dimension)</button>
       <button class="bet-opt" data-ok="false">2¹⁰ = 1,024× more runs</button>
     </div>
-    <div class="bet-reveal" id="betReveal">Monte Carlo error is <code>SD(Q) / √N</code>—no curse of dimensionality, yet quadrupling <code>N</code> is needed to halve the error. LHS and quasi-random (Sobol/Halton) designs spread points evenly to converge faster.</div>
+    <div class="bet-reveal" id="betReveal">Monte Carlo error is <code>SD(Q) / √N</code> for a sample mean with independent draws and finite variance. Halving that standard error costs four times as many runs. How much LHS or Halton helps depends on the output.</div>
   </div>
   <details class="terms-card" open>
     <summary><span>Start here · Key terms &amp; plain-English walkthrough</span></summary>
     <div class="terms-grid">
       <div class="term-item"><strong>Parameter space</strong>The multi-dimensional box (or distribution) containing all plausible combinations of model parameters you want to explore.</div>
-      <div class="term-item"><strong>Simple Monte Carlo (MC)</strong>Drawing each parameter independently at random. Easy to code, but random draws clump in some regions and leave big empty gaps in others.</div>
+      <div class="term-item"><strong>Simple Monte Carlo (MC)</strong>Drawing independent vectors from a specified joint distribution. Easy to code, but random draws clump in some regions and leave big empty gaps in others.</div>
       <div class="term-item"><strong>Latin Hypercube Sampling (LHS)</strong>Slices every parameter's range into N equal-probability strips and puts exactly one sample in each strip—guaranteeing even coverage of every axis.</div>
-      <div class="term-item"><strong>Quasi-random (Sobol) sequence</strong>Deterministic low-discrepancy points engineered to fill multi-dimensional space more evenly than random draws, speeding up convergence.</div>
+      <div class="term-item"><strong>Quasi-random sequence (Halton here)</strong>Deterministic low-discrepancy points engineered to fill multi-dimensional space more evenly than random draws, which can improve precision.</div>
       <div class="term-item"><strong>Virtual patient / cohort (VPop)</strong>A collection of parameter vectors whose simulated outputs match real observed clinical means, spreads, or inclusion criteria.</div>
       <div class="term-item"><strong>Plausibility filter</strong>Keeping only sampled virtual patients whose simulated trajectories fall inside realistic biological bounds (Allen et al. 2016).</div>
     </div>
     <div class="plain-guide">
-      <div><strong>What you are looking at</strong>Switch between Monte Carlo, LHS, and Sobol at the same sample size N. Notice how pure random MC leaves visible blank holes and accidental clusters, while LHS spreads samples evenly across both horizontal and vertical bands. In Bench B, each point in the cloud becomes one simulated patient curve.</div>
+      <div><strong>What you are looking at</strong>Compare Monte Carlo, LHS and Halton at the same N. Redraw the points. The Halton panel stays put because I use the first N terms in bases 2 and 3 each time. Each LHS point below gives a candidate curve. I have yet to compare that cohort with any population data.</div>
       <div><strong>Why this matters in practice</strong>When running an expensive QSP or ODE model, you might only afford 100–500 runs. Better space-filling coverage reduces sampling noise in predicted averages, quantiles, and sensitivity indices without needing extra simulations.</div>
-      <div><strong>Rule of thumb for beginners</strong>Default to LHS or Sobol (not raw MC) whenever generating virtual cohorts or scanning parameter bounds. Always check that your filtered cohort still reflects realistic correlations between parameters—not just marginal boxes.</div>
+      <div><strong>Rule of thumb for beginners</strong>Check the joint distribution again after selection. Two cohorts can have the same marginal distributions and quite different patients.</div>
     </div>
   </details>
 
@@ -185,7 +199,7 @@
         <tbody>
           <tr><td>2</td><td>10² = 100</td><td>&lt; 2 minutes</td></tr>
           <tr><td>5</td><td>10⁵ = 100,000</td><td>~1 day</td></tr>
-          <tr><td>10</td><td>10¹⁰</td><td>~300 years</td></tr>
+          <tr><td>10</td><td>10¹⁰</td><td>~317 years</td></tr>
         </tbody>
       </table>
       <p style="margin-top:8px;"><strong>Rule:</strong> sample parameters spanning orders of magnitude (rate constants, <code>IC₅₀</code>) uniformly on the <strong>log scale</strong>, and discard physiologically infeasible draws.</p>
@@ -208,6 +222,7 @@
           <button type="button" class="btn" data-lang="py">Python</button>
         </div>
       </div>
+      <p class="bench-text">Code excerpt · supply the model, data and libraries used in the calculation.</p>
       <pre class="code-snip" id="codeSnip"></pre>
     </article>
   </section>
@@ -221,6 +236,13 @@
   </section>
 
 
+  <details class="terms-card apply-skill">
+    <summary>Try it on your model · virtual-cohort-design</summary>
+    <p><a href="https://github.com/chloelzebub/blog-code/blob/main/skills/virtual-cohort-design/SKILL.md">Open the skill file</a> · <a href="https://github.com/chloelzebub/blog-code/tree/main/skills/virtual-cohort-design/validation">Tests and examples</a></p>
+    <p>Give an assistant the file and the question. Give the target summaries, constraints and sampling recipe.</p>
+    <blockquote>I sampled clearance and volume independently and fixed kₑ for everyone. Which identity should I check?</blockquote>
+    <p><strong>What I’d look for</strong> · With kₑ = CL/V, fixed kₑ requires CL to vary in proportion to V. Check each draw before comparing population summaries.</p>
+  </details>
   <nav class="mod-nav">
     <a href="m7-mle.html">← M7 · Maximum likelihood</a>
     <span style="font-weight:700;">M8 · Sampling parameter space</span>

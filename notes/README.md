@@ -35,6 +35,25 @@ Every module runs directly in the browser on simulated data with no build step, 
 | [`m13-population.html`](m13-population.html) | Population (NLME) models |
 | [`m14-credibility.html`](m14-credibility.html) | Model credibility |
 
+## Try it on your model
+
+Each module ends with a question for one of the [skills](../skills/README.md), the inputs to give it and
+an answer to compare with yours. For a complete example, open [M9](m9-bayesian.html) and try the
+four-chain question. To reproduce the numbers, run `python skills/mcmc-diagnostics/validation/validate_mcmc.py`
+from the repository root with NumPy and SciPy installed.
+
+## Checking the notes
+
+Edit the modules here. From the repository root, run `python3 tools/check_notes.py` to check the sequence,
+links to the skills and answer keys. Run `node tools/check_notes.cjs` for the browser checks at two
+screen widths. This needs Playwright and Chromium. Set `CHROME_PATH` to use a local Chrome executable.
+The browser checks block external requests, including web fonts.
+
+With the Quarto site alongside this repository, `python3 tools/check_notes.py --site ../site` compares
+the two copies. Use `python3 tools/check_notes.py --sync ../site` to overwrite the site's copies of the
+15 modules, drawing engine and banner with the files here. The index stays in `site/notes/index.qmd`.
+Publish any new skill files before publishing the notes that link to them.
+
 ## Shared drawing engine
 
 [`inkcanvas.js`](inkcanvas.js) renders the light sage-white archival paper texture, hand-inked lines, stippled shadows, and Okabe–Ito color tokens shared across all 15 modules.

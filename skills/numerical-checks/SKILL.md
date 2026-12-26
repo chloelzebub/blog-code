@@ -21,7 +21,9 @@ Decide the smallest difference you will interpret (a tolerance between two model
 a fit cutoff). Numerical error must be at least 100 times smaller than that. State both numbers.
 If the modeler has not said, ask. If nobody can answer, use 1% of each reported value, and any cutoff the code
 itself applies (a chi-square threshold), and say that this default was used. Numerical error then has to be
-below 0.01% of each value. (For example, a reported volume of 1930 gives a difference of 19.3 and an allowed
+below 0.01% of each nonzero value. At zero, set an absolute error budget in the output’s
+units from the smallest meaningful change. If that change is unknown, report the absolute discrepancy
+and leave the precision judgment open. (For example, a reported volume of 1930 gives a difference of 19.3 and an allowed
 error of 0.19. A chi-square cutoff of 4 is itself the difference being interpreted, so numerical error in
 chi-square must stay below 0.04.) Flag any number printed to more digits than its numerical error supports; that is a
 flag about the printout, not a stop.
@@ -168,6 +170,13 @@ check pass.
   reaction fronts are not covered.
 - Stochastic simulations, delay equations and agent-based models need their own checks.
 - A model can pass all of these and still be the wrong model.
+
+## Repeating the planted cases
+
+[Replay the nine cases](validation/fixtures/replay.py) with a new output directory as the argument.
+The replay uses `np.trapezoid` on NumPy 2. It keeps the deliberately coarse integration grid.
+On replay the exposure case ran to completion and reported 3.9118 mg·day/L against 12.4993
+for the clean case. Keep the original trial score. This rerun checks the fixture, not a new assistant.
 
 ## Trials
 

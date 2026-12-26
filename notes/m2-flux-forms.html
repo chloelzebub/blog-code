@@ -258,6 +258,20 @@
   .plain-guide{margin-top:11px;padding-top:10px;border-top:1px dashed var(--rule,rgba(43,38,32,0.16));display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px 16px;}
   .plain-guide div{font-size:0.82rem;line-height:1.48;color:var(--ink,#2B2620);}
   .plain-guide strong{display:block;font-size:0.72rem;text-transform:uppercase;letter-spacing:0.07em;color:var(--flux,#D55E00);margin-bottom:2px;}
+  .apply-skill, .bench-text {font-size:.83rem;line-height:1.55;color:var(--ink-soft);overflow-wrap:anywhere}
+  .apply-skill a {color:#005b42;text-underline-offset:3px}
+  .apply-skill blockquote {margin:1em 0;padding-left:1em;border-left:3px solid var(--flux);color:var(--ink)}
+  :focus-visible {outline:3px solid #0072B2;outline-offset:2px}
+  @media(max-width:660px) {
+    .wrap {padding:12px 12px 36px}
+    .top-nav,.pane-title,.time-strip,.code-tabs {flex-wrap:wrap}
+    .card,.pane,.notes-grid > * {min-width:0;overflow-wrap:anywhere}
+    .pane,.note-card,.terms-card {overflow-x:auto}
+    .pill,.refs-list a {white-space:normal;overflow-wrap:anywhere}
+    .terms-card summary {letter-spacing:.025em}
+    table.audit {min-width:520px}
+    canvas {max-width:100%}
+  }
 </style>
 </head>
 <body>
@@ -266,7 +280,7 @@
     <div>
       <a href="index.html">← Back to Notes</a>
       <span style="margin:0 8px;opacity:0.4;">·</span>
-      <span>Part I · Foundations · Module 2 of 15</span>
+      <span>Part I · Foundations · M2 · 3 of 15</span>
     </div>
     <button type="button" class="font-btn" id="fontToggleBtn" aria-pressed="false">Dyslexia-friendly font</button>
   </nav>
@@ -304,7 +318,8 @@
     </div>
 
     <div class="pipe-wrap">
-      <canvas id="pipeCanvas"></canvas>
+      <canvas id="pipeCanvas" aria-label="Material passing through the selected flux" aria-describedby="formulaPill timeNote drugFormula">Material passing through the selected flux</canvas>
+      <button class="btn" id="motion">Pause particles</button>
     </div>
 
     <div class="dual-grid">
@@ -313,14 +328,14 @@
           <span>Rate Curve v(S)</span>
           <span id="rateNote">dashed = low-dose linear slope V_max / K_m</span>
         </div>
-        <canvas id="rateCanvas"></canvas>
+        <canvas id="rateCanvas" aria-label="Rate against substrate" aria-describedby="formulaPill timeNote drugFormula">Rate against substrate</canvas>
       </div>
       <div class="pane">
         <div class="pane-title">
           <span>Drainage Trace A(t) from A₀ = 100 mg</span>
           <span id="timeNote">compare with first-order straight line on log axis</span>
         </div>
-        <canvas id="timeCanvas"></canvas>
+        <canvas id="timeCanvas" aria-label="Time course" aria-describedby="formulaPill timeNote drugFormula">Time course</canvas>
       </div>
     </div>
 
@@ -376,7 +391,7 @@
       <span class="formula-pill" id="drugFormula">v = v₀ · (1 − I_max · C / (IC₅₀ + C))</span>
     </div>
     <div class="pane">
-      <canvas id="drugCanvas"></canvas>
+      <canvas id="drugCanvas" aria-label="Drug modulation of the input rate" aria-describedby="formulaPill timeNote drugFormula">Drug modulation of the input rate</canvas>
     </div>
   </div>
 
@@ -458,6 +473,7 @@
           <button type="button" class="btn" data-lang="py">Python</button>
         </div>
       </div>
+      <p class="bench-text">Code excerpt · supply the model, data and libraries used in the calculation.</p>
       <pre class="code-snip" id="codeSnip"></pre>
     </article>
   </section>
@@ -471,6 +487,13 @@
   </section>
 
 
+  <details class="terms-card apply-skill">
+    <summary>Try it on your model · model-formulation-audit</summary>
+    <p><a href="https://github.com/chloelzebub/blog-code/blob/main/skills/model-formulation-audit/SKILL.md">Open the skill file</a> · <a href="https://github.com/chloelzebub/blog-code/tree/main/skills/model-formulation-audit/validation">Tests and examples</a></p>
+    <p>Give an assistant the file and the question. Give the rate law, units and range of concentrations.</p>
+    <blockquote>My removal flux is 10 mg/h and the pool contains 15 mg. What happens after two hours?</blockquote>
+    <p><strong>What I’d look for</strong> · The pool empties at 1.5 h. Continuing at the same rate gives −5 mg. State how removal stops at depletion.</p>
+  </details>
   <nav class="mod-nav" aria-label="Module sequence">
     <a href="m1-wiring-bench.html">← M1 · Wiring diagrams</a>
     <span style="font-weight:700;">M2 · Choosing flux forms</span>
@@ -607,7 +630,7 @@
       lbl.appendChild(valS);
 
       const inp = document.createElement("input");
-      inp.type = "range";
+      inp.type = "range"; inp.setAttribute("aria-label", k.label);
       inp.min = k.min; inp.max = k.max; inp.step = k.step;
       inp.value = state.params[k.key];
       inp.addEventListener("input", () => {
@@ -804,17 +827,21 @@
     ctx.fillStyle = P.ink; ctx.font = '600 11px Montserrat, system-ui, sans-serif';
     ctx.fillText("Time (h)", pad.l + pw / 2, h - 6);
     ctx.save(); ctx.translate(12, pad.t + ph / 2); ctx.rotate(-Math.PI / 2);
-    ctx.fillText(state.logAxis ? "log₁₀ A(t) (mg)" : "A(t) (mg)", 0, 0); ctx.restore();
+    ctx.fillText(state.logAxis ? "A(t) (mg, log scale)" : "A(t) (mg)", 0, 0); ctx.restore();
 
     // Reference first-order curve
-    const refPts = simDrain("first");
+    document.getElementById("timeNote").textContent = state.logAxis
+      ? "Log scale · curves stop at the 1 mg plotting limit"
+      : "Dashed curve · first-order removal";
+    const visible = p => !state.logAxis || p.A >= 1;
+    const refPts = simDrain("first").filter(visible);
     ctx.save(); ctx.strokeStyle = P.infl; ctx.lineWidth = 1.5; ctx.setLineDash([6, 4]);
     ctx.beginPath();
     refPts.forEach((p, i) => i ? ctx.lineTo(tx(p.t), ty(p.A)) : ctx.moveTo(tx(p.t), ty(p.A)));
     ctx.stroke(); ctx.restore();
 
     // Active form curve (allow negative on zero-order linear to visually reveal the bug!)
-    const pts = simDrain(state.form, state.form === "zero" && !state.logAxis);
+    const pts = simDrain(state.form, state.form === "zero" && !state.logAxis).filter(visible);
     ctx.strokeStyle = P.state; ctx.lineWidth = 2.6;
     ctx.beginPath();
     pts.forEach((p, i) => i ? ctx.lineTo(tx(p.t), ty(p.A)) : ctx.moveTo(tx(p.t), ty(p.A)));
@@ -971,10 +998,15 @@ def model(t, y, p):
   });
   syncFontBtn();
 
+  let moving = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const motion = document.getElementById("motion");
+  function showMotion() { motion.textContent = (moving ? "Pause" : "Resume") + " particles"; }
+  motion.onclick = () => { moving = !moving; showMotion(); };
+  showMotion();
   let lastTs = 0;
   function tick(ts) {
     if (!lastTs) lastTs = ts;
-    const dt = Math.min(0.05, (ts - lastTs) / 1000);
+    const dt = moving ? Math.min(0.05, (ts - lastTs) / 1000) : 0;
     lastTs = ts;
     const v = evalFlux(state.params.S_probe);
     state.emitAcc += v * dt * 0.65;

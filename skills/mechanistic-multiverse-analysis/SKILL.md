@@ -179,12 +179,19 @@ available; a comparison between configurations is only as good as each configura
 - This is a threshold set without weights. If you need probabilities for hypotheses, use Bayesian
   multimodel inference instead.
 
+## Repeating the comparison
+
+[Repeat the three draws](validation/reproduce.py) or pass `1` for just the first. The
+[trial notes](validation/TRIAL1.md) separate the original table from the replay. Check each
+prediction under both the full board and the screened board. A split missed by screening is a
+reason to reopen the board. Report the ratios even when the labels agree.
+
 ## Trials
 
 - The post (48 configurations of a tumor growth and treatment model, simulated data, one cutoff).
 - Trial 1 (2026-12-24, validation/TRIAL1.md; the validation folder sits beside this file in the same
   repository): 24 configurations of a published tumor growth structure with an
-  assumed PK, planted truth, three noise draws. The true configuration was in the set every time, all 15 shared
+  assumed PK, planted truth, three noise draws. On the full board the true configuration was in the set every time, all 15 shared
   verdicts were true within the band, and the best-fitting model alone was 61% low on one prediction in one draw.
   One model, simulated data, coarse profiles. The trial used raw chi-square differences, did not record k,
   and did not flag parameters on bounds or count local minima.

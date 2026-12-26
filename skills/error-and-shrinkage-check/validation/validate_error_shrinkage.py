@@ -12,7 +12,7 @@ from __future__ import annotations
 
 import numpy as np
 from scipy.optimize import minimize, minimize_scalar
-from scipy.special import ndtr
+from scipy.special import log_ndtr
 from scipy.stats import spearmanr
 
 
@@ -49,6 +49,7 @@ def check2_blq_m1_vs_m3() -> dict:
         return float(0.5 * np.sum((r / sig) ** 2 + 2.0 * np.log(sig)))
 
     res_m1 = minimize(nll_m1, np.log([8.0, 0.25, 0.5]), method="Nelder-Mead")
+    assert res_m1.success, res_m1.message
     ke_m1 = float(np.exp(res_m1.x[1]))
 
     # M3: include exact P(y < LLOQ) = Phi((LLOQ - y_pred)/sigma)
@@ -57,11 +58,11 @@ def check2_blq_m1_vs_m3() -> dict:
         c0, ke, sig = np.exp(p)
         r = y_obs - c0 * np.exp(-ke * t_obs)
         ll_obs = -0.5 * np.sum((r / sig) ** 2 + 2.0 * np.log(sig))
-        prob_blq = np.clip(ndtr((lloq - c0 * np.exp(-ke * t_blq)) / sig), 1e-15, 1.0)
-        ll_blq = np.sum(np.log(prob_blq))
+        ll_blq = np.sum(log_ndtr((lloq - c0 * np.exp(-ke * t_blq)) / sig))
         return float(-(ll_obs + ll_blq))
 
     res_m3 = minimize(nll_m3, np.log([8.0, 0.25, 0.5]), method="Nelder-Mead")
+    assert res_m3.success, res_m3.message
     ke_m3 = float(np.exp(res_m3.x[1]))
 
     err_m1 = abs(ke_m1 - ke_true) / ke_true
@@ -96,8 +97,9 @@ def check3_ebe_shrinkage() -> dict:
                 r = y_obs - np.array([bio(ti, e) for ti in times])
                 return float(0.5 * np.sum((r / sigma) ** 2) + 0.5 * (e / omega) ** 2)
             res = minimize_scalar(obj, bounds=(-1.0, 1.0), method="bounded")
+            assert res.success, res.message
             ebes.append(float(res.x))
-        return max(0.0, 1.0 - float(np.std(ebes, ddof=1)) / omega)
+        return 1.0 - float(np.std(ebes, ddof=1)) / omega
 
     sh_dense = run_design(np.array([1.0, 2.0, 3.0, 5.0, 7.0, 10.0, 14.0, 18.0]), seed=42)
     sh_sparse = run_design(np.array([13.0]), seed=42)

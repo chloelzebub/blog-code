@@ -23,8 +23,8 @@ ALL VALIDATION CHECKS PASSED.
 ## What this proves and what it does not
 
 - Confirms the residual fan check distinguishes additive vs. proportional weighting cleanly.
-- Confirms dropping 45% BLQ samples (M1) biases `k_e` downward (`14.5%` error), while exact M3 censored
-  likelihood cuts that error more than in half (`6.1%`).
+- In this draw, deletion gave 14.5% error and censoring gave 6.1%. This comparison alone cannot
+  estimate bias over repeated studies. The repeated experiment in M6 uses a different observation model.
 - Confirms real 1D Empirical Bayes estimation produces low shrinkage on dense sampling (`0.03`) and crosses
   the warning threshold on sparse single-sample data (`0.48`).
 - Does **not** test full multivariate NLME fits, pcVPC binning edge cases, or real clinical datasets.

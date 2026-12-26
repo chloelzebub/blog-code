@@ -54,7 +54,7 @@ that garden learns goes back to the fine model (see "Sending results back").
    tumor-growth test, an 8-compartment PK model judged on tumor weight went to 1 compartment (tumor within
    3%, plasma 180% off), and judged on plasma it kept 5 or 6. A garden made for one output is not valid for another.
 5. Fix the error measures and limits before looking at results, and state them. Always compute both:
-   - pointwise: the largest relative error over every output at every time the question or the data use
+   - pointwise: the largest absolute relative error over every output at every time the question or the data use
    - integrated: the area of the absolute difference between reduced and fine curves, over the area under the
      fine curve, both taken on the continuous curves from the first to the last sampling time. State the window;
      one model scored 0.078 from the first sample and 0.106 from time zero, either side of the 0.09 that
@@ -63,9 +63,12 @@ that garden learns goes back to the fine model (see "Sending results back").
    0.09 integrated passed a 2-compartment model that was 30% off at single times, and in a planted test it
    passed a model 105% off at one sample. The pointwise limit is the one a garden must pass.
    Default limit: one fifth of the data's proportional residual error (CV) where one is reported, otherwise 3%.
-   Relative error is (reduced - fine) / fine. Score only the times the data or the question use, and say which
+   Use |reduced − fine| / |fine| for the pointwise score. Keep signed errors to show direction.
+   At a zero reference report the absolute error in the output’s units against a prespecified absolute
+   tolerance. If no tolerance is available, leave that comparison unassessed. Never divide by a floor.
+   If the fine curve has zero area, report the absolute integrated error and flag the ratio as undefined. Score only the times the data or the question use, and say which
    samples drive the result; they can be the late ones, where concentrations are small. Score only samples above
-   the assay's quantification limit. If none is given, score every sample and name the smallest one, so the
+   the assay's quantification limit. If none is given, retain every sample, separate exact zeros as above and name the smallest one, so the
    modeler can see whether it decided the result.
 
 ## The six verbs (these apply to any compartmental model, linear or not)
@@ -221,6 +224,12 @@ numerical items here; use it when it is available.
 - Planted tests can only show the procedure is consistent with itself. The fine models were built with the
   same code that gardens them.
 - Parameters in the post are illustrative round numbers. Do not reuse them as physiology.
+
+## One reduction, two answers
+
+In the [planted tumor example](validation/planted_tgi_simeoni2004.py) the eight-compartment PK model
+could lose seven compartments if I judged it by tumor weight alone. The largest error in tumor weight
+was under 3%. The plasma error reached 180%. If plasma matters too, keep it on the scorecard from the start.
 
 ## Trials
 

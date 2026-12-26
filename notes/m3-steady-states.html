@@ -205,6 +205,20 @@
   .plain-guide{margin-top:11px;padding-top:10px;border-top:1px dashed var(--rule,rgba(43,38,32,0.16));display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px 16px;}
   .plain-guide div{font-size:0.82rem;line-height:1.48;color:var(--ink,#2B2620);}
   .plain-guide strong{display:block;font-size:0.72rem;text-transform:uppercase;letter-spacing:0.07em;color:var(--flux,#D55E00);margin-bottom:2px;}
+  .apply-skill, .bench-text {font-size:.83rem;line-height:1.55;color:var(--ink-soft);overflow-wrap:anywhere}
+  .apply-skill a {color:#005b42;text-underline-offset:3px}
+  .apply-skill blockquote {margin:1em 0;padding-left:1em;border-left:3px solid var(--flux);color:var(--ink)}
+  :focus-visible {outline:3px solid #0072B2;outline-offset:2px}
+  @media(max-width:660px) {
+    .wrap {padding:12px 12px 36px}
+    .top-nav,.pane-title,.time-strip,.code-tabs {flex-wrap:wrap}
+    .card,.pane,.notes-grid > * {min-width:0;overflow-wrap:anywhere}
+    .pane,.note-card,.terms-card {overflow-x:auto}
+    .pill,.refs-list a {white-space:normal;overflow-wrap:anywhere}
+    .terms-card summary {letter-spacing:.025em}
+    table.audit {min-width:520px}
+    canvas {max-width:100%}
+  }
 </style>
 </head>
 <body>
@@ -213,7 +227,7 @@
     <div>
       <a href="index.html">← Back to Notes</a>
       <span style="margin:0 8px;opacity:0.4;">·</span>
-      <span>Part I · Foundations · Module 3 of 15</span>
+      <span>Part I · Foundations · M3 · 4 of 15</span>
     </div>
     <button type="button" class="font-btn" id="fontToggleBtn" aria-pressed="false">Dyslexia-friendly font</button>
   </nav>
@@ -250,18 +264,19 @@
     <div class="dual-grid">
       <div class="pane">
         <div class="pane-title"><span>Phase Curve &amp; Rolling Marble</span><span>click axis to place</span></div>
-        <canvas id="phaseCanvas"></canvas>
+        <canvas id="phaseCanvas" tabindex="0" aria-label="Phase line and moving state Use the arrow keys to move the point." aria-describedby="stabPill driftPill halfLifeNote">Phase line and moving state Use the arrow keys to move the point.</canvas><small class="bench-text">Use the arrow keys to move the point.</small>
+      <button class="btn" id="motion">Pause marble</button>
       </div>
       <div class="pane">
         <div class="pane-title"><span>Bifurcation Diagram (u* vs. α)</span><span>solid = stable · dashed = unstable</span></div>
-        <canvas id="bifCanvas"></canvas>
+        <canvas id="bifCanvas" aria-label="Equilibria by kill-to-growth ratio" aria-describedby="stabPill driftPill halfLifeNote">Equilibria by kill-to-growth ratio</canvas>
       </div>
     </div>
 
     <div class="knob-strip">
       <div class="knob" style="grid-column: 1 / -1;">
         <label><span>Kill-to-growth ratio α = μ / λ</span><span class="val" id="alphaVal">0.40</span></label>
-        <input type="range" id="alphaSlider" min="0.0" max="1.6" step="0.02" value="0.40">
+        <input type="range" id="alphaSlider" aria-label="Kill to growth ratio" min="0.0" max="1.6" step="0.02" value="0.40">
         <div class="ksub">Drag across α = 1.00 to watch the two steady states collide and exchange stability (transcritical bifurcation)</div>
       </div>
     </div>
@@ -302,25 +317,25 @@
     <div class="dual-grid">
       <div class="pane">
         <div class="pane-title"><span>Approach to Steady State R* = k_in / k_out</span><span id="halfLifeNote">t½ = 13.9 h</span></div>
-        <canvas id="approachCanvas"></canvas>
+        <canvas id="approachCanvas" aria-label="Approach to steady state" aria-describedby="stabPill driftPill halfLifeNote">Approach to steady state</canvas>
       </div>
       <div class="pane">
         <div class="pane-title"><span>Placebo Simulation (dose = 0, R₀ = 100)</span><span>drift poisons drug-effect fits</span></div>
-        <canvas id="driftCanvas"></canvas>
+        <canvas id="driftCanvas" aria-label="Untreated response" aria-describedby="stabPill driftPill halfLifeNote">Untreated response</canvas>
       </div>
     </div>
     <div class="knob-strip">
       <div class="knob">
         <label><span>Baseline R₀</span><span class="val" id="r0Val">100</span></label>
-        <input type="range" id="r0Slider" min="50" max="150" step="5" value="100">
+        <input type="range" id="r0Slider" aria-label="Initial response" min="50" max="150" step="5" value="100">
       </div>
       <div class="knob">
         <label><span>Turnover k_out (1/h)</span><span class="val" id="koutVal">0.05</span></label>
-        <input type="range" id="koutSlider" min="0.02" max="0.20" step="0.01" value="0.05">
+        <input type="range" id="koutSlider" aria-label="Removal rate per hour" min="0.02" max="0.20" step="0.01" value="0.05">
       </div>
       <div class="knob">
         <label><span>Assumed renal clearance k_ren</span><span class="val" id="krenVal">0.040</span></label>
-        <input type="range" id="krenSlider" min="0.01" max="0.07" step="0.002" value="0.040">
+        <input type="range" id="krenSlider" aria-label="Renal rate per hour" min="0.01" max="0.07" step="0.002" value="0.040">
         <div class="ksub" id="inferredSub">Inferred k_other = 0.010 /h (feasible)</div>
       </div>
     </div>
@@ -387,6 +402,7 @@
           <button type="button" class="btn" data-lang="py">Python</button>
         </div>
       </div>
+      <p class="bench-text">Code excerpt · supply the model, data and libraries used in the calculation.</p>
       <pre class="code-snip" id="codeSnip"></pre>
     </article>
   </section>
@@ -400,6 +416,13 @@
   </section>
 
 
+  <details class="terms-card apply-skill">
+    <summary>Try it on your model · model-formulation-audit</summary>
+    <p><a href="https://github.com/chloelzebub/blog-code/blob/main/skills/model-formulation-audit/SKILL.md">Open the skill file</a> · <a href="https://github.com/chloelzebub/blog-code/tree/main/skills/model-formulation-audit/validation">Tests and examples</a></p>
+    <p>Give an assistant the file and the question. Give the untreated trajectory, initial condition and turnover rates.</p>
+    <blockquote>I started at equilibrium with R₀ = 100. I doubled k_out from 0.05 to 0.10 /h. Can I keep k_in = 5?</blockquote>
+    <p><strong>What I’d look for</strong> · That choice changes the untreated equilibrium to 50. Preserving 100 requires k_in = 10 response units/h.</p>
+  </details>
   <nav class="mod-nav" aria-label="Module sequence">
     <a href="m2-flux-forms.html">← M2 · Choosing flux forms</a>
     <span style="font-weight:700;">M3 · Steady states &amp; intuition</span>
@@ -569,12 +592,22 @@
     if (state.alpha < 1) {
       pill.className = "pill";
       pill.textContent = `α = ${state.alpha.toFixed(2)} · u* = ${(1 - state.alpha).toFixed(2)} stable (tumor persists)`;
+    } else if (state.alpha === 1) {
+      pill.className = "pill warn";
+      pill.textContent = "α = 1 · u′ = −u² · u(τ) = u₀/(1 + u₀τ) approaches zero slowly";
     } else {
       pill.className = "pill warn";
-      pill.textContent = `α = ${state.alpha.toFixed(2)} · u* = 0 stable (eradicated)`;
+      pill.textContent = `α = ${state.alpha.toFixed(2)} · u approaches 0 exponentially near equilibrium`;
     }
   }
 
+  phaseEl.addEventListener("keydown", e => {
+    const delta = {ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowDown:[0,-1],ArrowUp:[0,1]}[e.key];
+    if (!delta) return;
+    e.preventDefault();
+    const [dx,dy] = delta;
+    state.marbleU=Math.min(1.12,Math.max(.02,state.marbleU+.02*(dx+dy)));
+  });
   phaseEl.addEventListener("pointerdown", e => {
     const r = phaseEl.getBoundingClientRect();
     const pad = { l: 46, r: 18 };
@@ -742,10 +775,15 @@ drift = np.max(np.abs(sol.y[0] - R0))  # -> ~0`,
   });
   syncFontBtn();
 
+  let moving = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const motion = document.getElementById("motion");
+  function showMotion() { motion.textContent = (moving ? "Pause" : "Resume") + " marble"; }
+  motion.onclick = () => { moving = !moving; showMotion(); };
+  showMotion();
   let lastTs = 0;
   function tick(ts) {
     if (!lastTs) lastTs = ts;
-    const dt = Math.min(0.05, (ts - lastTs) / 1000);
+    const dt = moving ? Math.min(0.05, (ts - lastTs) / 1000) : 0;
     lastTs = ts;
     // Gently advance marble along du/dtau = u(1-u) - alpha*u
     const v = fPhase(state.marbleU);

@@ -1,4 +1,4 @@
-# Skills that go with the posts
+# Skills for the posts and Modeling notes
 
 Each folder holds one `SKILL.md`: instructions an AI model can follow to apply a method from
 [Math at the bench](https://chloelzebub.github.io) to someone else's model, with the checks that kept the posts
@@ -9,37 +9,57 @@ These are working aids, not products. Each proposes and shows its evidence; the 
 what it was tested on and where it stops, under "Where this breaks" and "Trials". Keep those sections when
 editing.
 
+## Try one
+
+Open the linked file, give the full text to an assistant that can read instructions and add the question.
+For instance, with [MCMC diagnostics](mcmc-diagnostics/SKILL.md) and the [four-chain example](mcmc-diagnostics/validation/REPORT.md),
+
+> My random walks accepted 3% of proposals. Split R̂ was 1.0062 and basic effective size was 226.
+> Can I report a 95% interval? What would you check next?
+
+I would hold the interval. The chains agree on one summary but move rarely. Inspect the traces, retune,
+run again and check the effective sizes in the bulk and tails and the precision of the endpoints.
+A single effective size cannot answer all three questions. [M9](https://chloelzebub.github.io/notes/m9-bayesian.html)
+lets you change the step size on a simpler, two-chain example.
+
+## Choose a skill
+
 The summaries below are for people choosing a skill. They are kept out of the skill files on purpose, so an
 assistant reads the full instructions and not a shortened version of them.
 
 | Folder | From | What it is for | Tested on |
 |---|---|---|---|
-| `compartmental-gardening/` | post 02 | reduce a compartmental model for one question | 2 published reductions, 4 planted models, 1 wording test |
-| `mechanistic-multiverse-analysis/` | post 03 | keep assumptions on a switchboard and report which predictions depend on them | 1 planted-truth trial, 1 wording test of Part 1 |
-| `numerical-checks/` | posts 01 to 03 | separate a result from a numerical artifact before reporting it | 1 planted-bug test, 1 comparison with and without the file |
-| `prior-work-check/` | how the posts were written | find the relatives of an idea before a write-up says "I propose" | 1 known-answer test |
-| `identifiability-audit/` | notes M7, M11, M12 | check whether equations and data can separate fitted parameters | 3 planted-truth cases (flip-flop, turnover scaling, 1- vs. 2-dose E<sub>max</sub>) |
-| `error-and-shrinkage-check/` | notes M6, M13 | audit residual weighting, BLQ censoring (M1 vs. M3), and `η`-shrinkage | 3 planted-truth cases (fan test, BLQ bias, dense vs. sparse EBEs) |
-| `mcmc-diagnostics/` | notes M9, M10 | check split-`R̂`, `n_eff`, acceptance, contraction, and interval labels | 3 synthetic 4-chain RWMH cases |
-| `credibility-matrix/` | notes M14 | frame Context of Use, 3×3 risk tier (V&amp;V 40 / ICH M15), and STOP/PASS gates | 5 risk-matrix cases + 4 planted verification bugs |
+| [`compartmental-gardening`](compartmental-gardening/SKILL.md) | post 02 | reduce a compartmental model for one question | 2 published reductions, 4 planted models, 1 wording test |
+| [`mechanistic-multiverse-analysis`](mechanistic-multiverse-analysis/SKILL.md) | post 03 | keep assumptions on a switchboard and report which predictions depend on them | 1 planted-truth trial, 1 wording test of Part 1 |
+| [`numerical-checks`](numerical-checks/SKILL.md) | posts 01 to 03 | separate a result from a numerical artifact before reporting it | 1 planted-bug test, 1 comparison with and without the file |
+| [`prior-work-check`](prior-work-check/SKILL.md) | how the posts were written | find the relatives of an idea before a write-up says "I propose" | 1 known-answer test |
+| [`identifiability-audit`](identifiability-audit/SKILL.md) | notes M7, M11, M12 | check whether equations and data can separate fitted parameters | 3 planted-truth cases (flip-flop, turnover scaling, 1- vs. 2-dose E<sub>max</sub>) |
+| [`error-and-shrinkage-check`](error-and-shrinkage-check/SKILL.md) | notes M6, M13 | audit residual weighting, BLQ censoring (M1 vs. M3), and `η`-shrinkage | 3 planted-truth cases (fan test, BLQ bias, dense vs. sparse EBEs) |
+| [`mcmc-diagnostics`](mcmc-diagnostics/SKILL.md) | notes M9, M10 | check split-`R̂`, `n_eff`, acceptance, contraction, and interval labels | 3 synthetic 4-chain RWMH cases |
+| [`credibility-matrix`](credibility-matrix/SKILL.md) | notes M14 | record the decision, explain risk and separate evidence from planned checks | 9 matrix cells and 5 planted failures |
+| [`model-formulation-audit`](model-formulation-audit/SKILL.md) | notes M1–3 | turn a diagram into rates, ODEs and a balance sheet | two volumes and a baseline |
+| [`pd-mechanism-selection`](pd-mechanism-selection/SKILL.md) | notes M4–5 | compare explanations for delayed response | two doses and a reversed axis |
+| [`virtual-cohort-design`](virtual-cohort-design/SKILL.md) | notes M8, M13 | check sampling, joint constraints and selection | 64 strata, shuffled pairs and weights |
+| [`sensitivity-design`](sensitivity-design/SKILL.md) | notes M11–12 | choose an output, design and interpretation | exact interaction and unused input |
+| [`uncertainty-propagation`](uncertainty-propagation/SKILL.md) | notes M9–10, M13 | decide what belongs in a forecast band | paired draws, peaks and noise |
 
-The tests and what each one failed to show are written up in the `validation/` folder inside each skill, with the
-scripts that produced the numbers and the scripts that build the test cases. The check scripts written by the
-test assistants themselves were not kept.
+Open the `validation/` folder next to a file for its examples. The original blog trials include write-ups
+of what the assistants missed. Their own check scripts were not kept.
 
 ## Running the scripts
 
-The scripts use relative paths and find their neighbors from their own location, so they run from a fresh clone
-from any working directory: `python skills/compartmental-gardening/validation/lidocaine_pilari2010.py`, and so
-on. They need Python with numpy, scipy and pandas (with uv: `uv run --group skills python ...`). Each was run this way
-from a clean copy on 2026-12-24.
-Three exceptions:
-- `trial1_illustrative_model.py` writes one CSV into the directory it is run from.
-- `mechanistic-multiverse-analysis/validation/trial1_tgi_multiverse.py` holds the model, the fit and the scoring
-  functions but no main block; the loop over noise draws that produced `trial1_results.csv` was run from a
-  session and is described in `TRIAL1.md`.
-- `numerical-checks/validation/fixtures/make_planted_bug_cases.py` is kept as it was run and has a known crash
-  in one case; its header says why. `make_comparison_cases.py` beside it runs cleanly.
+From the repository root use `uv run --group skills python` followed by the script path. For example,
+
+```sh
+uv run --group skills python skills/identifiability-audit/validation/validate_identifiability.py
+uv run --group skills python skills/mechanistic-multiverse-analysis/validation/reproduce.py 1 > replay.csv
+uv run --group skills python skills/numerical-checks/validation/fixtures/replay.py new-cases
+```
+
+For all three multiverse draws omit the 1. See [the replay comparison](mechanistic-multiverse-analysis/validation/TRIAL1.md)
+for the differences from the archive. The numerical replay needs a fresh directory. It preserves the original
+broken generator for the record. The gardening script `trial1_illustrative_model.py` writes a CSV in the current
+directory. The five new `validation/check.py` examples need only Python’s standard library.
 
 ## Compartmental gardening
 
@@ -81,14 +101,19 @@ list what was not read or not searched.
 
 ## How they fit together
 
-Numerical checks sits under the other two: both ask for mass balance, an independent solution and exact handling
-of fast inputs, and it is the fuller statement of those. Gardening hands off to the multiverse skill when the
-fine model itself misses the data, since that is a question about assumptions and not about reduction.
+- **Before fitting** I name the decision with the credibility matrix. Formulation checks what moves.
+  PD mechanism selection asks where a delay might enter. I run the numerical checks on the implementation.
+- **At the fit** I check the observation model, then ask which parameters the design can separate. With
+  posterior draws I also check the chains before using their quantiles.
+- **For a forecast** I specify the cohort, rank inputs for that output and propagate the uncertainty.
+  The multiverse keeps competing assumptions visible. Gardening asks how much detail the prediction needs.
+- **Before writing** I return to the decision with the evidence and check what the literature supports.
 
 ## How these were made
 
-Built on 2026-12-24 by Chloe George with drafting assistance from Claude (Anthropic), from the Math at the bench
-posts and their code, and revised over a day of tests Chloe directed and judged: published models reproduced before
-use, planted answers, and fresh assistants given only the file. Every rule that cites a number traces to a post or to
-a write-up in a `validation/` folder. The tests are small: most used one model, simulated data, and assistants from
-the same model family that helped draft the files; none used real data, and none used a model from another company.
+I started with four skills from the posts and the work around them. The notes added four diagnostic
+skills and five more on formulation, PD mechanisms, cohorts, sensitivity and uncertainty. I use an LLM
+to help draft the files. Each of the five new skills has a small synthetic check. I also wanted to see
+what a separate assistant would do with just the instructions and one question per file. The
+[trial record](TRIALS.md) shows what it got right and what needed clarifying. These examples say
+little about how the files will fare on unfamiliar clinical data.

@@ -1,11 +1,11 @@
 ---
 name: credibility-matrix
-description: Use when planning or reviewing model evidence for a decision (internal ranking, study design, or regulatory submission). Frames a Context of Use, classifies Model Risk (Consequence x Influence) per ASME V&V 40 / ICH M15, and compiles an automated verification/validation pass-flag-stop evidence table for both modelers and non-modelers.
+description: Use when planning or reviewing model evidence for a decision (internal ranking, study design, or regulatory submission). Frames the decision and assembles a risk-based evidence table with measured or outstanding checks.
 ---
 
 # Model credibility matrix
 
-Source: **Modeling notes** (`M14`) by Chloe George (https://chloelzebub.github.io/notes/),
+Source: **Modeling notes** by Chloe George, [M14](https://chloelzebub.github.io/notes/m14-credibility.html),
 aligned with ASME V&V 40-2018, U.S. FDA (2023), Kuemmel et al. (2020), Musuamba et al. (2021),
 and ICH M15. License: MIT.
 
@@ -31,23 +31,33 @@ skills (`numerical-checks`, `identifiability-audit`, `error-and-shrinkage-check`
 - Write one sentence each: *Question of Interest*, *Context of Use*, *Data used for fitting*, and *Data held
   out for validation*. Never label a model "validated in general"—credibility belongs strictly to one CoU.
 
-**2. Place the decision on the 3×3 Model Risk Matrix**
+**2. Explain how the two ratings combine**
+
+This is the M14 teaching example. Document the reasons for both ratings, how they combine and where
+the decision team would depart from this table. See [ICH M15 sections 2.1.3–2.1.5](https://www.ema.europa.eu/en/documents/scientific-guideline/ich-m15-guideline-general-principles-model-informed-drug-development-step-5_en.pdf#page=8).
+
 | Consequence \ Influence | Low influence | Medium influence | High influence |
 |---|---|---|---|
 | **High consequence** | Medium risk | High risk | High risk |
-| **Medium consequence** | Low–Medium | Medium risk | High risk |
-| **Low consequence** | Low risk | Low–Medium | Medium risk |
+| **Medium consequence** | Low risk | Medium risk | High risk |
+| **Low consequence** | Low risk | Low risk | Medium risk |
 
 **3. Match rigor to Model Risk (do not over- or under-engineer)**
-- **Low risk** (internal ranking, early exploration): run `numerical-checks` quick tier (units, mass balance,
-  positivity, zero-drug flatness), document assumptions clearly, and run a basic sensitivity check.
+- **Low risk** (internal ranking, early exploration): start with the [numerical-checks quick tier](../numerical-checks/SKILL.md), document assumptions clearly, and run a basic sensitivity check.
 - **Medium risk** (trial design, dose prioritization): run full `numerical-checks`, `identifiability-audit`,
   `error-and-shrinkage-check` or `mcmc-diagnostics`, plus out-of-sample checks against held-out doses/arms.
 - **High risk** (pivotal dose selection, replacing clinical data, safety decisions): all of the above, plus
   independent code verification, multi-structure uncertainty (`mechanistic-multiverse-analysis`), formal
   uncertainty quantification (`M10`), full validation against external clinical data, and peer/regulatory review.
 
-**4. Gate every technical check with PASS / FLAG / STOP**
+**4. Separate evidence from the plan**
+
+Before a baseline check state the intended untreated trajectory. Require flatness only for an
+equilibrium start without other drivers. Test a progressing disease against its expected course.
+For step size compare two solutions at common times with the tolerance set before looking.
+- **PASS** requires a completed check, a criterion and recorded evidence.
+- **NOT ASSESSED** covers missing results or proposed checks. An unresolved essential check prevents a positive recommendation.
+- **NOT APPLICABLE** requires a reason tied to this model and question.
 - **STOP** blocks reporting *every number the failure can touch* (examples: unit mismatch, mass leak, coarse
   solver step moving the answer, negative state hidden by a clip, broken baseline at zero drug).
 - **FLAG** allows reporting with the caveat stated first (examples: parameter on a bound, high shrinkage,
@@ -57,9 +67,9 @@ skills (`numerical-checks`, `identifiability-audit`, `error-and-shrinkage-check`
 ## What to hand back
 
 1. A 3-line **Decision & Risk header** (`CoU`, `Consequence × Influence → Risk tier`, `required rigor`).
-2. The unified **Credibility evidence table** (`Factor · Check · Metric · Status · Notes`).
+2. The unified **Credibility evidence table** (`Factor · Check · Criterion · Observed result · Evidence source · Status`).
 3. A **plain-English go/no-go sentence** explaining whether the package is ready for *this specific decision*
-   and what single gap remains if not.
+   and which gaps remain and which matters most.
 
 ## Where this breaks
 
@@ -71,7 +81,7 @@ skills (`numerical-checks`, `identifiability-audit`, `error-and-shrinkage-check`
 ## Trials
 
 - **Planted verification harness (`validation/validate_credibility.py`, 2026-12-26):**
-  - Verifies the 3×3 risk tier classifier across Low, Medium, and High scenarios.
-  - Verifies automated STOP gates catch four planted model bugs (`coarse_dt`, `mass_leak`,
-    `broken_placebo_baseline`, `negative_state`) while passing the clean reference model.
+  - Verifies the 3×3 risk tier classifier on all nine cells.
+  - Verifies automated STOP gates catch five planted failures (`coarse_dt`, `mass_leak`,
+    `placebo_drift`, `negative_flow`, `negative_state`) while passing the clean reference model.
 - Not yet tested on a real regulatory submission briefing package.

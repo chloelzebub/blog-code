@@ -113,12 +113,26 @@
   .plain-guide{margin-top:11px;padding-top:10px;border-top:1px dashed var(--rule,rgba(43,38,32,0.16));display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px 16px;}
   .plain-guide div{font-size:0.82rem;line-height:1.48;color:var(--ink,#2B2620);}
   .plain-guide strong{display:block;font-size:0.72rem;text-transform:uppercase;letter-spacing:0.07em;color:var(--flux,#D55E00);margin-bottom:2px;}
+  .apply-skill, .bench-text {font-size:.83rem;line-height:1.55;color:var(--ink-soft);overflow-wrap:anywhere}
+  .apply-skill a {color:#005b42;text-underline-offset:3px}
+  .apply-skill blockquote {margin:1em 0;padding-left:1em;border-left:3px solid var(--flux);color:var(--ink)}
+  :focus-visible {outline:3px solid #0072B2;outline-offset:2px}
+  @media(max-width:660px) {
+    .wrap {padding:12px 12px 36px}
+    .top-nav,.pane-title,.time-strip,.code-tabs {flex-wrap:wrap}
+    .card,.pane,.notes-grid > * {min-width:0;overflow-wrap:anywhere}
+    .pane,.note-card,.terms-card {overflow-x:auto}
+    .pill,.refs-list a {white-space:normal;overflow-wrap:anywhere}
+    .terms-card summary {letter-spacing:.025em}
+    table.audit {min-width:520px}
+    canvas {max-width:100%}
+  }
 </style>
 </head>
 <body>
 <div class="wrap">
   <nav class="top-nav">
-    <div><a href="index.html">← Back to Notes</a><span style="margin:0 8px;opacity:0.4;">·</span><span>Part II · Calibration &amp; Uncertainty · Module 6 of 15</span></div>
+    <div><a href="index.html">← Back to Notes</a><span style="margin:0 8px;opacity:0.4;">·</span><span>Part II · Calibration &amp; Uncertainty · M6 · 7 of 15</span></div>
     <button type="button" class="font-btn" id="fontToggleBtn" aria-pressed="false">Dyslexia-friendly font</button>
   </nav>
   <header>
@@ -146,11 +160,11 @@
     <div class="dual-grid">
       <div class="pane">
         <div class="pane-title"><span>Concentrations, Fit &amp; ±2σ Band</span><span id="pkSub">true t½ = 2.31 h</span></div>
-        <canvas id="pkCanvas"></canvas>
+        <canvas id="pkCanvas" aria-label="Concentrations and fit" aria-describedby="fitPill blqPill resTitle">Concentrations and fit</canvas>
       </div>
       <div class="pane">
         <div class="pane-title"><span id="resTitle">Raw Residuals (z − ŷ) vs. Prediction</span><span>variance should stay flat</span></div>
-        <canvas id="resCanvas"></canvas>
+        <canvas id="resCanvas" aria-label="Residuals against predictions" aria-describedby="fitPill blqPill resTitle">Residuals against predictions</canvas>
       </div>
     </div>
   </div>
@@ -168,7 +182,7 @@
 
   <div class="section-head">
     <h2><span class="sec-num">Bench B</span>Below the Limit of Quantification (BLQ)</h2>
-    <span class="hint">See how discarding BLQ points or replacing them with <code>LLOQ/2</code> biases the estimated terminal elimination slope</span>
+    <span class="hint">What changes if I drop the last three points?</span>
   </div>
   <div class="card">
     <div class="toolbar">
@@ -179,7 +193,15 @@
       </div>
       <span class="pill" id="blqPill">terminal k_e: —</span>
     </div>
-    <div class="pane"><canvas id="blqCanvas"></canvas></div>
+    <div class="pane"><canvas id="blqCanvas" aria-label="Terminal slope and quantification limit" aria-describedby="fitPill blqPill resTitle">Terminal slope and quantification limit</canvas>
+      <details class="terms-card" open>
+        <summary>Repeat with noise</summary>
+        <p>One draw gives me an error. To look for bias I repeated the experiment 200 times. Here I know the intercept log(28), the SD on the log scale (0.35) and the limit (2). I estimate just kₑ. The first row uses even the concentrations an assay would have missed.</p>
+        <button class="btn" id="repeatBLQ">Another 200 experiments</button>
+        <table class="mini"><caption>Estimated kₑ (/h) · truth 0.250 · middle 90% across experiments</caption>
+        <thead><tr><th>Data</th><th>Mean</th><th>Mean error</th><th>5th to 95th</th></tr></thead><tbody id="repeatRows"></tbody></table>
+        <p>At a late time the larger readings are the ones most likely to survive the cut. M3 uses the probability of falling below the limit for every missing value.</p>
+      </details></div>
   </div>
   <details class="terms-card" open>
     <summary><span>Start here · Key terms &amp; plain-English walkthrough</span></summary>
@@ -189,12 +211,12 @@
       <div class="term-item"><strong>Heteroscedastic (proportional) error</strong>Measurement noise scales with the predicted value—like a constant percent CV (e.g., ±15% is tiny at concentration 1 and huge at 100).</div>
       <div class="term-item"><strong>Weighted residual</strong>The residual divided by its expected noise SD (e.g., (y_obs − y_pred) / σ_pred). A healthy error model produces a flat, random cloud centered at 0.</div>
       <div class="term-item"><strong>BLQ / LLOQ</strong>Below Limit of Quantification / Lower Limit of Quantification: samples too faint for the lab instrument to measure reliably.</div>
-      <div class="term-item"><strong>M1 vs. M3 censoring</strong>M1 drops BLQ samples (biasing late curves too high). M3 keeps them inside the likelihood using the exact probability P(y < LLOQ).</div>
+      <div class="term-item"><strong>M1 vs. M3 censoring</strong>M1 drops BLQ samples. The values still measurable at a late time can be unusually high. M3 keeps them inside the likelihood using the exact probability P(y < LLOQ).</div>
     </div>
     <div class="plain-guide">
-      <div><strong>What you are looking at</strong>In Bench A, look for a megaphone (fan) shape in the residuals: narrow on the left at low concentrations, wide on the right at high concentrations. That fan means your additive fit is letting noisy high points dominate while ignoring accurate low points (like troughs). Switching to proportional weighting flattens the fan. In Bench B, dropping BLQ points (M1) makes elimination look artificially slower because only unusually high noisy readings survive above the LLOQ line.</div>
-      <div><strong>Why this matters in practice</strong>Wrong error weighting silently biases your parameter estimates and makes your confidence intervals lie—usually far too narrow at high values or biased at low concentrations.</div>
-      <div><strong>Rule of thumb for beginners</strong>Always plot weighted residuals vs. predicted value and vs. time. If you see a fan, switch to proportional or combined (additive + proportional) error; never blindly drop BLQ points or replace them all with zero.</div>
+      <div><strong>What you are looking at</strong>In Bench A, look for a megaphone (fan) shape in the residuals: narrow on the left at low concentrations, wide on the right at high concentrations. Here the scatter grows with concentration. Weighting by the prediction gives the low concentrations more say in the fit. In Bench B, discarding the last three points barely moves the slope. All nine points lie almost exactly on one line on the log scale. Add noise and repeat the experiment below.</div>
+      <div><strong>Why this matters in practice</strong>A fan gives me a reason to check the error model. I would also check the mean curve and the sampling times. The weighted sum of squares here omits the log SD term in the likelihood in M7.</div>
+      <div><strong>Rule of thumb for beginners</strong>Always plot weighted residuals vs. predicted value and vs. time. If you see a fan, compare proportional and combined (additive + proportional) error; never blindly drop BLQ points or replace them all with zero.</div>
     </div>
   </details>
 
@@ -232,6 +254,7 @@
           <button type="button" class="btn" data-lang="py">Python</button>
         </div>
       </div>
+      <p class="bench-text">Code excerpt · supply the model, data and libraries used in the calculation.</p>
       <pre class="code-snip" id="codeSnip"></pre>
     </article>
   </section>
@@ -245,6 +268,13 @@
   </section>
 
 
+  <details class="terms-card apply-skill">
+    <summary>Try it on your model · error-and-shrinkage-check</summary>
+    <p><a href="https://github.com/chloelzebub/blog-code/blob/main/skills/error-and-shrinkage-check/SKILL.md">Open the skill file</a> · <a href="https://github.com/chloelzebub/blog-code/tree/main/skills/error-and-shrinkage-check/validation">Tests and examples</a></p>
+    <p>Give an assistant the file and the question. Give sampling times, assay limits, BLQ indicators and the fitted error model.</p>
+    <blockquote>Only 4% of my observations are BLQ. They are all in the terminal phase. Can I drop them?</blockquote>
+    <p><strong>What I’d look for</strong> · Count them within the terminal window and compare elimination estimates under deletion and censoring. The overall percentage leaves that question open.</p>
+  </details>
   <nav class="mod-nav">
     <a href="m5-disease-cases.html">← M5 · Disease case files</a>
     <span style="font-weight:700;">M6 · Data &amp; error models</span>
@@ -439,6 +469,51 @@
     bp.className = "pill" + (state.blqMode === "true" ? "" : " warn");
     bp.textContent = `est k_e = ${keEst.toFixed(3)} /h (true = ${keTrue.toFixed(3)})`;
   }
+
+  // Normal CDF via the five-term normal tail approximation. Reflect for z < 0.
+  function normalCDF(z) {
+    const t = 1/(1 + 0.2316419*Math.abs(z));
+    const tail = Math.exp(-z*z/2)/Math.sqrt(2*Math.PI)*t*
+      (0.319381530+t*(-0.356563782+t*(1.781477937+t*(-1.821255978+t*1.330274429))));
+    return z < 0 ? tail : 1-tail;
+  }
+
+  function repeatBLQ(seed) {
+    const rng = IC.mulberry32(seed), sd = 0.35, limit = Math.log(2), intercept = Math.log(28);
+    const samples = [[], [], []];
+    for (let i=0; i<200; i++) {
+      const data = [1,2,4,6,8,10,12,14,16].map(t => ({t,y:intercept-0.25*t+sd*gauss(rng)}));
+      const seen = data.filter(d => d.y >= limit);
+      const slope = rows => rows.reduce((s,d) => s+d.t*(intercept-d.y),0) /
+        rows.reduce((s,d) => s+d.t*d.t,0);
+      samples[0].push(slope(data));
+      if (seen.length) samples[1].push(slope(seen));
+      // Minimize censored negative log likelihood on a fixed, positive range.
+      const loss = k => data.reduce((s,{t,y}) => {
+        const mu = intercept-k*t;
+        return s + (y < limit ? -Math.log(normalCDF((limit-mu)/sd)) : 0.5*((y-mu)/sd)**2);
+      },0);
+      let lo=0, hi=1;
+      for (let j=0;j<40;j++) {
+        const a=(2*lo+hi)/3, b=(lo+2*hi)/3;
+        if (loss(a)<loss(b)) hi=b; else lo=a;
+      }
+      samples[2].push((lo+hi)/2);
+    }
+    return samples;
+  }
+  let repeatSeed = 31;
+  function showRepeats() {
+    document.getElementById("repeatRows").innerHTML = repeatBLQ(repeatSeed++).map((v,i) => {
+      v.sort((a,b)=>a-b);
+      const mean = v.reduce((a,b)=>a+b,0)/v.length;
+      const q = p => v[Math.floor(p*v.length)].toFixed(3);
+      return "<tr><td>"+["Complete","M1 · drop","M3 · censor"][i]+"</td><td>"+mean.toFixed(3)+
+        "</td><td>"+(mean-0.25).toFixed(3)+"</td><td>"+q(.05)+" to "+q(.95)+"</td></tr>";
+    }).join("");
+  }
+  document.getElementById("repeatBLQ").onclick = showRepeats;
+  showRepeats();
 
   const btnUnw = document.getElementById("btnUnw"), btnW = document.getElementById("btnW");
   btnUnw.addEventListener("click", () => { state.weighted = false; btnUnw.classList.add("active"); btnW.classList.remove("active"); drawBenchA(); });

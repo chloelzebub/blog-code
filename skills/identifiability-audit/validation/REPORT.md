@@ -16,18 +16,22 @@ gamma = inf, diff_5x = 0.000e+00   PASS=True
 
 === Case 3: Oral PK -> Biomarker E_max (1 dose vs 2 doses) ===
 peak/IC50: low=0.66x, high=6.63x
-Low dose only : Imax=0.308, IC50=0.597, gamma=13.35, 95% CI=[0.30, 2.74], hit_upper=False
-Two doses     : Imax=0.519, IC50=1.618, gamma=2.42, 95% CI=[1.28, 2.08], hit_upper=False
-PASS=True
+Low dose only : Imax=0.308, IC50=0.597, gamma=13.35, 95% grid=[0.30, 2.74], hit_lower=True, hit_upper=False
+Two doses     : Imax=0.519, IC50=1.618, gamma=2.42, 95% grid=[1.28, 2.08], hit_lower=False, hit_upper=False
+Original grid regression PASS=True
+Refined 95% crossings: one dose [0.1750, 2.9049], two doses [1.1959, 2.2023]
+Width ratio 2.712. More than threefold after refinement? False
 
-ALL VALIDATION CHECKS PASSED.
+Symmetry checks and original grid regression passed. See the refined width ratio above.
 ```
 
 ## What this proves and what it does not
 
-- Confirms exact algebraic flip-flop invariance and turnover scaling invariance are detected automatically.
-- Confirms adding a high dose spanning past `IC50` drops local collinearity from `13.35` to `2.42` and narrows
-  the profile 95% CI width for `IC50` from `2.44` to `0.80` while recovering planted values (`Imax = 0.55`,
-  `IC50 = 1.9`).
-- Does **not** test symbolic identifiability on large QSP models, real clinical noise, or blind assistant
-  wording trials.
+- The script checks two specified transformations. It does not discover symmetries on its own.
+- The original grid gave a low-dose lower limit of 0.30 because the scan started there. At the actual
+  threshold crossings the interval runs from 0.1750 to 2.9049 for the low dose and 1.1959 to 2.2023
+  for both doses. The width ratio is 2.712. The original threefold criterion passes on the coarse
+  grid and fails after refinement. The gain in precision remains. The collinearity index falls from
+  13.35 to 2.42. Here absorption and noise are fixed and the low dose comes first. In M12 I estimate
+  both and add a low dose to the high one.
+- This example does not test a high-dimensional system or an independent clinical dataset.

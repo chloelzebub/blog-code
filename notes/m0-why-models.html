@@ -128,6 +128,20 @@
   .plain-guide{margin-top:11px;padding-top:10px;border-top:1px dashed var(--rule,rgba(43,38,32,0.16));display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px 16px;}
   .plain-guide div{font-size:0.82rem;line-height:1.48;color:var(--ink,#2B2620);}
   .plain-guide strong{display:block;font-size:0.72rem;text-transform:uppercase;letter-spacing:0.07em;color:var(--flux,#D55E00);margin-bottom:2px;}
+  .apply-skill, .bench-text {font-size:.83rem;line-height:1.55;color:var(--ink-soft);overflow-wrap:anywhere}
+  .apply-skill a {color:#005b42;text-underline-offset:3px}
+  .apply-skill blockquote {margin:1em 0;padding-left:1em;border-left:3px solid var(--flux);color:var(--ink)}
+  :focus-visible {outline:3px solid #0072B2;outline-offset:2px}
+  @media(max-width:660px) {
+    .wrap {padding:12px 12px 36px}
+    .top-nav,.pane-title,.time-strip,.code-tabs {flex-wrap:wrap}
+    .card,.pane,.notes-grid > * {min-width:0;overflow-wrap:anywhere}
+    .pane,.note-card,.terms-card {overflow-x:auto}
+    .pill,.refs-list a {white-space:normal;overflow-wrap:anywhere}
+    .terms-card summary {letter-spacing:.025em}
+    table.audit {min-width:520px}
+    canvas {max-width:100%}
+  }
 </style>
 </head>
 <body>
@@ -136,7 +150,7 @@
     <div>
       <a href="index.html">← Back to Notes</a>
       <span style="margin:0 8px;opacity:0.4;">·</span>
-      <span>Part I · Foundations · Module 0 of 15</span>
+      <span>Part I · Foundations · M0 · 1 of 15</span>
     </div>
     <button type="button" class="font-btn" id="fontToggleBtn" aria-pressed="false">Dyslexia-friendly font</button>
   </nav>
@@ -146,7 +160,7 @@
       <div class="kicker">Modeling notes · Part I, Module 0</div>
       <h1>Why Mechanistic Models?</h1>
       <p class="subtitle">
-        A model begins with a question—never with data or equations. Four low doses can be fit just as well by a straight line as by a saturating receptor curve. Scrub the curtain past the data to see why the underlying hypothesis matters.
+        A model begins with a question—never with data or equations. At four low doses, a straight line and a saturating receptor curve both follow the rise in response. Scrub the curtain past the data to see why the underlying hypothesis matters.
       </p>
     </div>
     <div class="legend">
@@ -162,14 +176,14 @@
         <button class="btn active" id="btnTrueSat">True biology: saturating (E<sub>max</sub>)</button>
         <button class="btn warn" id="btnTrueBiphasic">True biology: biphasic</button>
       </div>
-      <span class="pill" id="extrapPill">at 200 mg: linear = 235% · E_max = 75%</span>
+      <span class="pill" id="extrapPill">at 200 mg · linear = 235% · E_max ≈ 75%</span>
     </div>
     <div class="pane">
-      <canvas id="extrapCanvas"></canvas>
+      <canvas id="extrapCanvas" aria-label="Dose extrapolation" aria-describedby="extrapPill">Dose extrapolation</canvas>
     </div>
     <div class="scrub-strip">
       <span style="font-size:0.78rem;font-weight:600;color:var(--ink-soft);">Reveal dose curtain:</span>
-      <input type="range" id="doseSlider" min="50" max="200" step="5" value="50">
+      <input type="range" id="doseSlider" aria-label="Dose in mg" min="50" max="200" step="5" value="50">
       <span class="scrub-read" id="doseRead">up to 50 mg</span>
       <button class="btn" id="btnRevealAll">Slide to 200 mg →</button>
     </div>
@@ -182,7 +196,7 @@
       <span></span>
     </div>
     <div class="bet-q">
-      Between <code>0</code> and <code>50 mg</code>, both the straight line and the saturating <code>E_max</code> curve fit the four observed doses almost identically. Slide to <strong>200 mg</strong>—which fails, and what if the true biology turns out to be biphasic?
+      Between <code>0</code> and <code>50 mg</code>, both the straight line and the saturating <code>E_max</code> curve rise with dose. Slide to <strong>200 mg</strong>—which fails, and what if the true biology turns out to be biphasic?
     </div>
     <div class="bet-opts" id="betOpts">
       <button class="bet-opt" data-ok="true">Linear predicts impossible effects (&gt;100%); E_max wins if saturating, yet still misses if the hypothesis is wrong</button>
@@ -206,7 +220,7 @@
       <div class="term-item"><strong>PBPK &amp; QSP</strong>Physiologically Based PK uses real organ volumes and blood flows. Quantitative Systems Pharmacology links drug exposure to pathway and disease biology.</div>
     </div>
     <div class="plain-guide">
-      <div><strong>What you are looking at</strong>The curve compares an empirical fit (good only inside the measured points) against a mechanistic saturating curve (built from binding/response physics). Inside the tested doses both hug the data equally well—which is why a high R² alone never proves a model is safe to extrapolate.</div>
+      <div><strong>What you are looking at</strong>I chose two curves that rise over the first 50 mg. The straight line misses the four points by 4.75 percentage points on average (root mean square), the saturating curve by 1.01. That gives me a reason to prefer one of them here. What have I measured at 200 mg?</div>
       <div><strong>Rule of thumb for beginners</strong>If your question stays strictly inside the measured doses and schedule, a simple empirical summary is often enough. The moment you ask &#x27;what happens at 1/10 the dose, twice a day, or in a different species?&#x27;, you need mechanism—or you must explicitly flag the extrapolation.</div>
     </div>
   </details>
@@ -268,6 +282,13 @@
   </section>
 
 
+  <details class="terms-card apply-skill">
+    <summary>Try it on your model · mechanistic-multiverse-analysis</summary>
+    <p><a href="https://github.com/chloelzebub/blog-code/blob/main/skills/mechanistic-multiverse-analysis/SKILL.md">Open the skill file</a> · <a href="https://github.com/chloelzebub/blog-code/tree/main/skills/mechanistic-multiverse-analysis/validation">Tests and examples</a></p>
+    <p>Give an assistant the file and the question. Give the curves, observations and the prediction of interest.</p>
+    <blockquote>My two curves rise over 5–50 mg. At 200 mg they predict 235% and 75% inhibition. Which observation would separate them?</blockquote>
+    <p><strong>What I’d look for</strong> · A response bounded by 100% already rules out the linear extrapolation. A high-dose measurement can test whether the second curve levels off or turns down.</p>
+  </details>
   <nav class="mod-nav" aria-label="Module sequence">
     <span class="muted">Start of Modeling notes</span>
     <span style="font-weight:700;">M0 · Why mechanistic models?</span>

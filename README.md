@@ -20,7 +20,7 @@ Later posts are added here as they are published. All data are simulated.
 
 ## Skills for AI models
 
-[`skills/`](skills) holds instruction files an AI model can follow to apply these methods to another model.
+[`skills/`](skills) holds four skills from the posts and writing process and nine from the notes.
 Each says what it was tested on and where it stops. Start with [`skills/README.md`](skills/README.md).
 
 ## Setup

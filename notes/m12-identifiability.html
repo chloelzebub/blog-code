@@ -278,6 +278,20 @@
   .plain-guide{margin-top:11px;padding-top:10px;border-top:1px dashed var(--rule,rgba(43,38,32,0.16));display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px 16px;}
   .plain-guide div{font-size:0.82rem;line-height:1.48;color:var(--ink,#2B2620);}
   .plain-guide strong{display:block;font-size:0.72rem;text-transform:uppercase;letter-spacing:0.07em;color:var(--flux,#D55E00);margin-bottom:2px;}
+  .apply-skill, .bench-text {font-size:.83rem;line-height:1.55;color:var(--ink-soft);overflow-wrap:anywhere}
+  .apply-skill a {color:#005b42;text-underline-offset:3px}
+  .apply-skill blockquote {margin:1em 0;padding-left:1em;border-left:3px solid var(--flux);color:var(--ink)}
+  :focus-visible {outline:3px solid #0072B2;outline-offset:2px}
+  @media(max-width:660px) {
+    .wrap {padding:12px 12px 36px}
+    .top-nav,.pane-title,.time-strip,.code-tabs {flex-wrap:wrap}
+    .card,.pane,.notes-grid > * {min-width:0;overflow-wrap:anywhere}
+    .pane,.note-card,.terms-card {overflow-x:auto}
+    .pill,.refs-list a {white-space:normal;overflow-wrap:anywhere}
+    .terms-card summary {letter-spacing:.025em}
+    table.audit {min-width:520px}
+    canvas {max-width:100%}
+  }
 </style>
 </head>
 <body>
@@ -286,7 +300,7 @@
     <div>
       <a href="index.html">← Back to Notes</a>
       <span style="margin:0 8px;opacity:0.4;">·</span>
-      <span>Part III · Model Interrogation · Module 12 of 15</span>
+      <span>Part III · Model Interrogation · M12 · 13 of 15</span>
     </div>
     <button type="button" class="font-btn" id="fontToggleBtn" aria-pressed="false">Dyslexia-friendly font</button>
   </nav>
@@ -326,20 +340,20 @@
           <span>(k<sub>a</sub>, k<sub>e</sub>) Parameter Plane</span>
           <span>drag A</span>
         </div>
-        <canvas id="planeCanvas"></canvas>
+        <canvas id="planeCanvas" tabindex="0" aria-label="Rate pairs and their reflections Use the arrow keys to move the point." aria-describedby="pkNote mirrorDiffPill mCI mGamma">Rate pairs and their reflections Use the arrow keys to move the point.</canvas><small class="bench-text">Use the arrow keys to move the point.</small>
       </div>
       <div class="pane">
         <div class="pane-title">
           <span>Biomarker R(t) — Observed Output</span>
           <span id="bioNote">A and B overlap to machine precision</span>
         </div>
-        <canvas id="bioMirrorCanvas"></canvas>
+        <canvas id="bioMirrorCanvas" aria-label="Overlapping biomarker responses" aria-describedby="pkNote mirrorDiffPill mCI mGamma">Overlapping biomarker responses</canvas>
 
         <div class="pane-title" style="margin-top:12px;">
           <span>Plasma C(t) — Unobserved Unless Measured</span>
           <span id="pkNote">differs by k<sub>e</sub> / k<sub>a</sub></span>
         </div>
-        <canvas id="pkMirrorCanvas"></canvas>
+        <canvas id="pkMirrorCanvas" aria-label="Plasma concentrations of the two candidates" aria-describedby="pkNote mirrorDiffPill mCI mGamma">Plasma concentrations of the two candidates</canvas>
       </div>
     </div>
 
@@ -368,14 +382,14 @@
           <span>Profile Likelihood of IC<sub>50</sub></span>
           <span>95% threshold: χ²₁ = 3.84</span>
         </div>
-        <canvas id="profileCanvas"></canvas>
+        <canvas id="profileCanvas" aria-label="Profile likelihood for IC₅₀" aria-describedby="pkNote mirrorDiffPill mCI mGamma">Profile likelihood for IC₅₀</canvas>
       </div>
       <div class="pane">
         <div class="pane-title">
           <span>Simulated Biomarker Data &amp; Fit</span>
           <span id="occNote">peak C / IC₅₀</span>
         </div>
-        <canvas id="dataCanvas"></canvas>
+        <canvas id="dataCanvas" aria-label="Dose groups and fitted curves" aria-describedby="pkNote mirrorDiffPill mCI mGamma">Dose groups and fitted curves</canvas>
       </div>
     </div>
 
@@ -410,15 +424,15 @@
       <span></span>
     </div>
     <div class="bet-q">
-      From sensitivity analysis (M11), <code>k_in</code>, <code>k_out</code>, and <code>I_max</code> are the three <em>most influential</em> parameters on the biomarker drop. Must they be identifiable from biomarker data alone?
+      In M11 I varied R₀. Here I write R₀ = k_in/k_out. If I double both rates and leave everything else alone, what happens to the biomarker curve in this model?
     </div>
     <div class="bet-opts" id="betOpts">
-      <button class="bet-opt" data-ok="false">Yes — high sensitivity means the data pin them down</button>
-      <button class="bet-opt" data-ok="true">No — they only enter through combinations (R₀ = k_in/k_out and I_max)</button>
-      <button class="bet-opt" data-ok="false">Only if we use a Bayesian prior</button>
+      <button class="bet-opt" data-ok="false">It reaches the minimum twice as fast</button>
+      <button class="bet-opt" data-ok="true">It stays put. The two rates enter only through their ratio.</button>
+      <button class="bet-opt" data-ok="false">The drop doubles</button>
     </div>
     <div class="bet-reveal" id="betReveal">
-      Large sensitivity is necessary, <em>independent</em> sensitivity is also necessary. Look at the bottom-right metric card above: freeing <code>k_in</code> and <code>k_out</code> alongside <code>I_max</code> sends the collinearity index γ exploding past <code>10⁶</code>—and a prior only reproduces itself along a non-identifiable direction without adding information from the data.
+      The two factors of 2 cancel. I can change either rate on its own and move the entire curve, yet I cannot recover both from this curve. In a turnover experiment the time course can carry information about k_out as well.
     </div>
   </div>
 
@@ -426,7 +440,7 @@
   <details class="terms-card" open>
     <summary><span>Start here · Key terms &amp; plain-English walkthrough</span></summary>
     <div class="terms-grid">
-      <div class="term-item"><strong>Structural identifiability</strong>A math property of the equations alone (assuming infinite, noise-free data): can two different parameter sets produce the exact same output curve?</div>
+      <div class="term-item"><strong>Structural identifiability</strong>A property of the equations, inputs and observed outputs (assuming infinite, noise-free data): can two different parameter sets produce the exact same output curve?</div>
       <div class="term-item"><strong>Practical identifiability</strong>A real-data property: with finite, noisy samples at the times you measured, are the confidence intervals actually bounded and useful?</div>
       <div class="term-item"><strong>Flip-flop symmetry</strong>In a 1-compartment oral PK model, swapping k_a and k_e (and rescaling F/V) yields the exact same plasma concentration curve—without IV data or prior info you can't tell which is absorption vs. elimination.</div>
       <div class="term-item"><strong>Scaling invariant</strong>A ratio or product of parameters (like k_in / k_out or V / F) that stays pinned down by the data even when the individual parameters drift together arbitrarily.</div>
@@ -434,7 +448,7 @@
       <div class="term-item"><strong>Sloppiness</strong>In many systems biology models, the data tightly constrain a few combinations of parameters while leaving individual directions vastly uncertain (Gutenkunst et al. 2007).</div>
     </div>
     <div class="plain-guide">
-      <div><strong>What you are looking at</strong>Bench A shows structural symmetry: two distinct (k_a, k_e) pairs overlay pixel-for-pixel. No amount of extra plasma samples fixes it—only changing the experiment (e.g., adding an IV dose or fixing F) breaks it. Bench B shows practical identifiability: profile likelihoods flatten out when doses sit too far below IC₅₀, and widen/narrow as experimental design improves.</div>
+      <div><strong>What you are looking at</strong>I fixed V, swapped the rates and rescaled IC₅₀. The two biomarker curves coincide. At the starting values, B predicts four times as much drug in plasma at 2 h as A does. One exact sample there separates these two candidates. Allow F/V to change as well and a different swap can preserve the entire oral plasma curve. That case needs independent information.</div>
       <div><strong>Rule of thumb for beginners</strong>Check structural identifiability <em>before</em> fitting, and profile likelihoods <em>after</em>. When a parameter is unidentifiable, don&#x27;t force it onto a hidden bound—either reparameterize to the identifiable combination (e.g., CL/F), fix it from independent data, or propose the measurement that breaks the trade-off.</div>
     </div>
   </details>
@@ -457,7 +471,7 @@
     <article class="card note-card">
       <h3><span class="sec-num">§2</span>Why the second dose snaps the canyon shut</h3>
       <p>At <strong>20 mg</strong> alone, peak plasma concentration is roughly <code>6.6 × IC₅₀</code> (occupancy ≈ 0.87, near saturation). Lowering <code>IC₅₀</code> while shrinking <code>I_max</code> yields nearly the exact same curve—hence <code>corr = 0.98</code>, <code>γ = 8.0</code>, and a wide (often one-sided open) confidence interval.</p>
-      <p>Adding a <strong>2 mg</strong> dose puts peak concentration near <code>0.66 × IC₅₀</code> (on the steep slope of the <code>E_max</code> curve), dropping correlation to <code>0.84</code>, cutting <code>γ</code> to <code>2.5</code>, and snapping the profile tightly around the truth.</p>
+      <p>Adding a <strong>2 mg</strong> dose puts peak concentration near <code>0.66 × IC₅₀</code> (on the steep slope of the <code>E_max</code> curve), dropping correlation to <code>0.84</code>, cutting <code>γ</code> to <code>2.5</code>, and tightening the profile for the starting draw. The reported limits refine the crossings between grid points.</p>
       <table class="mini">
         <thead><tr><th>Check method</th><th>What it catches</th><th>Key tool</th></tr></thead>
         <tbody>
@@ -503,6 +517,7 @@
           <button type="button" class="btn" data-lang="py">Python</button>
         </div>
       </div>
+      <p class="bench-text">Code excerpt · supply the model, data and libraries used in the calculation.</p>
       <pre class="code-snip" id="codeSnip"></pre>
     </article>
   </section>
@@ -518,6 +533,13 @@
   </section>
 
 
+  <details class="terms-card apply-skill">
+    <summary>Try it on your model · identifiability-audit</summary>
+    <p><a href="https://github.com/chloelzebub/blog-code/blob/main/skills/identifiability-audit/SKILL.md">Open the skill file</a> · <a href="https://github.com/chloelzebub/blog-code/tree/main/skills/identifiability-audit/validation">Tests and examples</a></p>
+    <p>Give an assistant the file and the question. Give the input, observations, parameter bounds and what is fixed.</p>
+    <blockquote>Two biomarker curves coincide after swapping the rates and rescaling IC₅₀. Volume and bioavailability are fixed. What else could I measure?</blockquote>
+    <p><strong>What I’d look for</strong> · Compare predicted plasma concentrations at 2 h. If I also let F/V vary, I need to check whether a second symmetry preserves the plasma measurements.</p>
+  </details>
   <nav class="mod-nav" aria-label="Module sequence">
     <a href="m11-sensitivity.html">← M11 · Sensitivity analysis</a>
     <span style="font-weight:700;">M12 · Identifiability</span>
@@ -660,25 +682,26 @@
       color: "rgba(43,38,32,0.28)", width: 1.4, dash: [3, 4], passes: 1, seed: 21,
     });
 
+    const separated = mirror.pkMeasured && Math.abs(mirror.ka - mirror.ke) > 1e-6;
     // Twin B dot
     ctx.beginPath();
     ctx.arc(bx, by, 8, 0, Math.PI * 2);
-    ctx.fillStyle = mirror.pkMeasured ? "rgba(140,133,121,0.35)" : P.flux;
+    ctx.fillStyle = separated ? "rgba(140,133,121,0.35)" : P.flux;
     ctx.fill();
     ctx.strokeStyle = P.ink;
     ctx.lineWidth = 1.6;
     ctx.stroke();
-    if (mirror.pkMeasured) {
+    if (separated) {
       ctx.strokeStyle = P.flux; ctx.lineWidth = 2.5;
       ctx.beginPath();
       ctx.moveTo(bx - 10, by - 10); ctx.lineTo(bx + 10, by + 10);
       ctx.moveTo(bx + 10, by - 10); ctx.lineTo(bx - 10, by + 10);
       ctx.stroke();
     }
-    ctx.fillStyle = mirror.pkMeasured ? P.inkSoft : P.flux;
+    ctx.fillStyle = separated ? P.inkSoft : P.flux;
     ctx.font = '700 11px Montserrat, system-ui, sans-serif';
     ctx.textAlign = bx > pad.l + pw - 50 ? "right" : "left";
-    ctx.fillText(mirror.pkMeasured ? "B ruled out" : `B (${mirror.ke.toFixed(2)}, ${mirror.ka.toFixed(2)})`, bx + (bx > pad.l + pw - 50 ? -12 : 12), by + 4);
+    ctx.fillText(separated ? "B ruled out" : `B (${mirror.ke.toFixed(2)}, ${mirror.ka.toFixed(2)})`, bx + (bx > pad.l + pw - 50 ? -12 : 12), by + 4);
 
     // Point A dot
     ctx.beginPath();
@@ -694,6 +717,7 @@
     ctx.restore();
 
     // 2. Curves A vs B
+    planeEl.setAttribute("aria-label","Twin A, absorption "+mirror.ka.toFixed(2)+", elimination "+mirror.ke.toFixed(2)+". Use arrow keys.");
     const ratio = mirror.ke / mirror.ka;
     const pA = { R0: TRUE.R0, V: TRUE.V, Imax: TRUE.Imax, IC50: mirror.IC50 * mirror.scale, ka: mirror.ka, ke: mirror.ke };
     const pB = { R0: TRUE.R0, V: TRUE.V, Imax: TRUE.Imax, IC50: mirror.IC50 * mirror.scale * ratio, ka: mirror.ke, ke: mirror.ka };
@@ -712,6 +736,8 @@
     drawCurvePair(pkEl, 155, tg, cA, cB, 0, Math.max(...cA, ...cB, 4) * 1.15, "Plasma C(t)", mirror.pkMeasured, pA);
 
     document.getElementById("mirrorDiffPill").textContent = `max |R_A − R_B| = ${maxDiff.toExponential(2)}`;
+    document.getElementById("pkNote").textContent = Math.abs(ratio-1)<1e-6 ? "Same rates · twins coincide" :
+      "At 2 h · A " + concPK(2,D,pA.V,pA.ka,pA.ke).toFixed(3) + ", B " + concPK(2,D,pB.V,pB.ka,pB.ke).toFixed(3) + " mg/L";
     document.getElementById("mirrorStatus").innerHTML =
       `<span><strong>Twin B:</strong> k_a=${pB.ka.toFixed(2)}, k_e=${pB.ke.toFixed(2)}, IC₅₀=${pB.IC50.toFixed(2)} (scaled by <strong>k_e/k_a = ${ratio.toFixed(2)}×</strong>)</span>` +
       `<span><strong>Scaling check:</strong> D=${D.toFixed(0)} mg, V=${pA.V}, IC₅₀=${pA.IC50.toFixed(2)} → <code>D/(V·IC₅₀) = ${(D / (pA.V * pA.IC50)).toFixed(2)}</code></span>`;
@@ -764,7 +790,7 @@
       ctx.fillStyle = P.ink;
       ctx.font = '700 10px Montserrat, system-ui, sans-serif';
       ctx.textAlign = "left";
-      ctx.fillText("1 plasma sample separates A and B", tx(tMeas) + 10, ty(cMeas) - 6);
+      ctx.fillText(Math.abs(mirror.ka-mirror.ke) <= 1e-6 ? "A and B coincide" : "Exact sample at 2 h", tx(tMeas) + 10, ty(cMeas) - 6);
     }
 
     ctx.fillStyle = P.inkSoft;
@@ -786,6 +812,14 @@
     mirror.ke = Math.max(0.12, Math.min(1.55, ke));
     drawMirror();
   }
+  planeEl.addEventListener("keydown", e => {
+    const delta = {ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowDown:[0,-1],ArrowUp:[0,1]}[e.key];
+    if (!delta) return;
+    e.preventDefault();
+    const [dx,dy] = delta;
+    const adjust=(v,d)=>Math.min(1.55,Math.max(.12,Math.round((v+.01*d)*100)/100));
+    mirror.ka=adjust(mirror.ka,dx); mirror.ke=adjust(mirror.ke,dy); drawMirror();
+  });
   planeEl.addEventListener("pointerdown", e => { mirror.dragging = true; planeEl.setPointerCapture(e.pointerId); updatePlaneFromEvent(e); });
   planeEl.addEventListener("pointermove", e => { if (mirror.dragging) updatePlaneFromEvent(e); });
   planeEl.addEventListener("pointerup", () => { mirror.dragging = false; });
@@ -900,7 +934,7 @@
       }
     }
     simplex.sort((a, b) => a.f - b.f);
-    return simplex[0];
+    return {...simplex[0], converged: simplex[n].f - simplex[0].f < 1e-7};
   }
 
   // Symmetric Jacobi eigenvalues (small matrices 3x3 to 5x5)
@@ -1004,12 +1038,18 @@
     const logTrue = Math.log(TRUE.IC50);
     const grid = [];
     const prof = [];
-    const nGrid = 28;
+    const nGrid = 45;
+    let reliable = full.converged;
+    function profileAt(lg) {
+      const fit = nelderMead(q => nll(q[0],lg,q[1],q[2]), [full.x[0],full.x[2],full.x[3]], 320);
+      const delta = 2*(fit.f-full.f);
+      if (!fit.converged || !Number.isFinite(delta) || delta < -1e-4) reliable=false;
+      return delta;
+    }
     for (let i = 0; i < nGrid; i++) {
       const lg = logTrue + (-3.4 + (5.8 * i) / (nGrid - 1));
       grid.push(Math.exp(lg));
-      const res = nelderMead(q => nll(q[0], lg, q[1], q[2]), [full.x[0], full.x[2], full.x[3]], 170);
-      prof.push(Math.max(0, 2 * (res.f - full.f)));
+      prof.push(profileAt(lg));
     }
     profState.grid = grid;
     profState.prof = prof;
@@ -1018,10 +1058,25 @@
     const thr = 3.841;
     const inside = [];
     for (let i = 0; i < nGrid; i++) if (prof[i] <= thr) inside.push(i);
+    if (!inside.length) {
+      document.getElementById("profileStatusPill").textContent = "No accepted grid point. Refine the scan.";
+      for (const id of ["mCI","mGamma","mCorr","mCombo"]) document.querySelector("#"+id+" .m-val").textContent = "—";
+      drawProfile(); drawDataPlot(); return;
+    }
     const openLow = inside.length && inside[0] === 0;
     const openHigh = inside.length && inside[inside.length - 1] === nGrid - 1;
-    const loStr = openLow ? "open" : grid[inside[0]].toFixed(2);
-    const hiStr = openHigh ? "open" : grid[inside[inside.length - 1]].toFixed(2);
+    function crossing(inner, outer) {
+      let a = Math.log(grid[inner]), b = Math.log(grid[outer]);
+      for (let i=0; i<14; i++) {
+        const m = (a+b)/2;
+        if (profileAt(m) <= thr) a=m; else b=m;
+      }
+      return Math.exp((a+b)/2).toFixed(2);
+    }
+    const last = inside.at(-1);
+    const disjoint = last - inside[0] + 1 !== inside.length;
+    const loStr = openLow ? "below scan" : crossing(inside[0],inside[0]-1);
+    const hiStr = openHigh ? "above scan" : crossing(last,last+1);
 
     const m3 = computeFIMMetrics(["Imax", "IC50", "ka"]);
     const m5 = computeFIMMetrics(["Imax", "IC50", "ka", "kin", "kout"]);
@@ -1042,12 +1097,17 @@
       m5.gamma > 1e5 ? "~" + m5.gamma.toExponential(0) : m5.gamma.toExponential(1);
 
     const statusPill = document.getElementById("profileStatusPill");
-    if (openLow || openHigh) {
+    if (!reliable || disjoint) {
       statusPill.className = "pill warn";
-      statusPill.textContent = "practically non-identifiable (open CI)";
+      statusPill.textContent = disjoint ? "Separate regions · inspect the profile" : "Check the optimizer before quoting an interval";
+      mCI.className = "metric bad";
+      mCI.querySelector(".m-val").textContent = "—";
+    } else if (openLow || openHigh) {
+      statusPill.className = "pill warn";
+      statusPill.textContent = "no crossing on one side · extend the scan";
     } else {
       statusPill.className = "pill";
-      statusPill.textContent = "identifiable (finite 95% CI)";
+      statusPill.textContent = "both crossings refined within scan";
     }
 
     drawProfile();

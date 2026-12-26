@@ -209,6 +209,20 @@
   .plain-guide{margin-top:11px;padding-top:10px;border-top:1px dashed var(--rule,rgba(43,38,32,0.16));display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px 16px;}
   .plain-guide div{font-size:0.82rem;line-height:1.48;color:var(--ink,#2B2620);}
   .plain-guide strong{display:block;font-size:0.72rem;text-transform:uppercase;letter-spacing:0.07em;color:var(--flux,#D55E00);margin-bottom:2px;}
+  .apply-skill, .bench-text {font-size:.83rem;line-height:1.55;color:var(--ink-soft);overflow-wrap:anywhere}
+  .apply-skill a {color:#005b42;text-underline-offset:3px}
+  .apply-skill blockquote {margin:1em 0;padding-left:1em;border-left:3px solid var(--flux);color:var(--ink)}
+  :focus-visible {outline:3px solid #0072B2;outline-offset:2px}
+  @media(max-width:660px) {
+    .wrap {padding:12px 12px 36px}
+    .top-nav,.pane-title,.time-strip,.code-tabs {flex-wrap:wrap}
+    .card,.pane,.notes-grid > * {min-width:0;overflow-wrap:anywhere}
+    .pane,.note-card,.terms-card {overflow-x:auto}
+    .pill,.refs-list a {white-space:normal;overflow-wrap:anywhere}
+    .terms-card summary {letter-spacing:.025em}
+    table.audit {min-width:520px}
+    canvas {max-width:100%}
+  }
 </style>
 </head>
 <body>
@@ -217,7 +231,7 @@
     <div>
       <a href="index.html">← Back to Notes</a>
       <span style="margin:0 8px;opacity:0.4;">·</span>
-      <span>Part I · Foundations · Module 4 of 15</span>
+      <span>Part I · Foundations · M4 · 5 of 15</span>
     </div>
     <button type="button" class="font-btn" id="fontToggleBtn" aria-pressed="false">Dyslexia-friendly font</button>
   </nav>
@@ -263,20 +277,20 @@
           <span>Concentration &amp; Response Over Time</span>
           <span id="timeNote">vertical dashed = response peak(s)</span>
         </div>
-        <canvas id="timeCanvas"></canvas>
+        <canvas id="timeCanvas" aria-label="Time course" aria-describedby="loopNote peakPill nPill">Time course</canvas>
       </div>
       <div class="pane">
         <div class="pane-title">
           <span>Hysteresis Loop (Effect vs. Plasma C)</span>
-          <span id="loopNote">counterclockwise = delay</span>
+          <span id="loopNote">follow the arrows in time</span>
         </div>
-        <canvas id="hystCanvas"></canvas>
+        <canvas id="hystCanvas" aria-label="Response versus plasma concentration in time order" aria-describedby="loopNote peakPill nPill">Response versus plasma concentration in time order</canvas>
       </div>
     </div>
 
     <div class="scrub-strip">
       <span style="font-size:0.78rem;font-weight:600;color:var(--ink-soft);">Scrub time:</span>
-      <input type="range" id="timeSlider" min="0" max="72" step="0.5" value="72">
+      <input type="range" id="timeSlider" aria-label="Time in hours" min="0" max="72" step="0.5" value="72">
       <span class="scrub-read" id="timeRead">t = 72.0 h</span>
     </div>
   </div>
@@ -288,7 +302,7 @@
       <span></span>
     </div>
     <div class="bet-q">
-      At a single dose, both an <strong>effect compartment</strong> and an <strong>indirect response (IDR)</strong> model produce a counterclockwise hysteresis loop. If you raise the dose <strong>5×</strong> and the time of peak effect moves <strong>later</strong>, which block fits?
+      At a single dose, both an <strong>effect compartment</strong> and an <strong>indirect response (IDR)</strong> model can produce a hysteresis loop. If you raise the dose <strong>5×</strong> and the time of peak effect moves <strong>later</strong>, which block fits?
     </div>
     <div class="bet-opts" id="betOpts">
       <button class="bet-opt" data-ok="true">Indirect response (turnover delay scales with dose)</button>
@@ -309,13 +323,13 @@
     <div class="toolbar">
       <div class="btn-group">
         <span style="font-size:0.78rem;font-weight:600;color:var(--ink-soft);">Boxes n:</span>
-        <input type="range" id="nSlider" min="1" max="8" step="1" value="4" style="accent-color:var(--flux);cursor:pointer;">
+        <input type="range" id="nSlider" aria-label="Number of transit stages" min="1" max="8" step="1" value="4" style="accent-color:var(--flux);cursor:pointer;">
         <span class="pill" id="nPill">n = 4 · k_tr = 0.33 /h</span>
       </div>
       <span style="font-size:0.78rem;color:var(--ink-soft);">dashed = n = 1 reference</span>
     </div>
     <div class="pane">
-      <canvas id="transitCanvas"></canvas>
+      <canvas id="transitCanvas" aria-label="Distribution of transit times" aria-describedby="loopNote peakPill nPill">Distribution of transit times</canvas>
     </div>
   </div>
 
@@ -331,7 +345,7 @@
       <div class="term-item"><strong>TMDD (Target-Mediated Drug Disposition)</strong>Occurs when high-affinity binding to the biological target pulls down drug concentration itself—common with monoclonal antibodies.</div>
     </div>
     <div class="plain-guide">
-      <div><strong>What you are looking at</strong>Compare the time course on the left with the Effect-vs-Concentration plot on the right. A flat back-and-forth line means response tracks blood immediately; an open loop (counter-clockwise for delays) tells you the response needs a lag mechanism like C_e, IDR, or transit boxes.</div>
+      <div><strong>What you are looking at</strong>Compare the time course on the left with the Effect-vs-Concentration plot on the right. A direct response retraces its steps. With IDR I, the response R falls after the concentration rises. Plot the drop R₀ − R instead and the same loop runs the other way.</div>
       <div><strong>Rule of thumb for beginners</strong>Always plot Effect vs. Concentration before choosing a PD block. Note that a peak shift from an IDR model increases at higher doses, whereas a pure C_e delay peak stays roughly constant across doses.</div>
     </div>
   </details>
@@ -386,6 +400,7 @@
           <button type="button" class="btn" data-lang="py">Python</button>
         </div>
       </div>
+      <p class="bench-text">Code excerpt · supply the model, data and libraries used in the calculation.</p>
       <pre class="code-snip" id="codeSnip"></pre>
     </article>
   </section>
@@ -400,6 +415,13 @@
   </section>
 
 
+  <details class="terms-card apply-skill">
+    <summary>Try it on your model · pd-mechanism-selection</summary>
+    <p><a href="https://github.com/chloelzebub/blog-code/blob/main/skills/pd-mechanism-selection/SKILL.md">Open the skill file</a> · <a href="https://github.com/chloelzebub/blog-code/tree/main/skills/pd-mechanism-selection/validation">Tests and examples</a></p>
+    <p>Give an assistant the file and the question. Give the dose, plasma and response time courses, including the untreated arm.</p>
+    <blockquote>The plasma curve scales fivefold with dose but the response nadir moves later. Compare a linear effect compartment with inhibition of production.</blockquote>
+    <p><strong>What I’d look for</strong> · Starting at zero, the effect compartment scales fivefold too. A strictly monotone response keeps its peak time. Compare turnover predictions against the observed recovery.</p>
+  </details>
   <nav class="mod-nav" aria-label="Module sequence">
     <a href="m3-steady-states.html">← M3 · Steady states &amp; intuition</a>
     <span style="font-weight:700;">M4 · PD building blocks</span>
@@ -506,11 +528,11 @@
       pill.textContent = `t_peak: 1× = ${tp1.toFixed(1)} h · 5× = ${tp5.toFixed(1)} h` + (shift >= 1.5 ? " · shifts later" : " · fixed");
     } else {
       pill.className = "pill";
-      pill.textContent = `t_peak (1×) = ${tp1.toFixed(1)} h · PK peak ≈ 2.2 h`;
+      pill.textContent = `t_peak (1×) = ${tp1.toFixed(1)} h · PK peak ≈ 2.6 h`;
     }
 
     document.getElementById("loopNote").textContent =
-      state.block === "direct" ? "collapses to a single curve (no delay)" : "counterclockwise loop = delay";
+      state.block === "direct" ? "collapses to a single curve (no delay)" : (isDrop ? "R falls · clockwise" : "Response rises · counterclockwise");
 
     const vis1 = s1.filter(d => d.t <= state.tMaxDraw);
     const vis5 = s5.filter(d => d.t <= state.tMaxDraw);
@@ -604,6 +626,18 @@
     ctxH.beginPath(); vis1.forEach((d, i) => i ? ctxH.lineTo(hx(d.C), hy(d.E)) : ctxH.moveTo(hx(d.C), hy(d.E)));
     ctxH.stroke();
 
+    // Follow time along the raw response, including a falling biomarker.
+    for (const t of [1, 8, 18]) {
+      const j = vis1.findIndex(d => d.t >= t);
+      if (j < 1) continue;
+      const a = vis1[j-1], b = vis1[j];
+      ctxH.save();
+      ctxH.translate(hx(b.C), hy(b.E));
+      ctxH.rotate(Math.atan2(hy(b.E)-hy(a.E), hx(b.C)-hx(a.C)));
+      ctxH.fillStyle = P.ink;
+      ctxH.beginPath(); ctxH.moveTo(5,0); ctxH.lineTo(-4,-4); ctxH.lineTo(-4,4); ctxH.fill();
+      ctxH.restore();
+    }
     if (vis1.length) {
       const last = vis1[vis1.length - 1];
       ctxH.beginPath(); ctxH.arc(hx(last.C), hy(last.E), 6.5, 0, Math.PI * 2);

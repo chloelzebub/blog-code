@@ -258,6 +258,20 @@
   .plain-guide{margin-top:11px;padding-top:10px;border-top:1px dashed var(--rule,rgba(43,38,32,0.16));display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px 16px;}
   .plain-guide div{font-size:0.82rem;line-height:1.48;color:var(--ink,#2B2620);}
   .plain-guide strong{display:block;font-size:0.72rem;text-transform:uppercase;letter-spacing:0.07em;color:var(--flux,#D55E00);margin-bottom:2px;}
+  .apply-skill, .bench-text {font-size:.83rem;line-height:1.55;color:var(--ink-soft);overflow-wrap:anywhere}
+  .apply-skill a {color:#005b42;text-underline-offset:3px}
+  .apply-skill blockquote {margin:1em 0;padding-left:1em;border-left:3px solid var(--flux);color:var(--ink)}
+  :focus-visible {outline:3px solid #0072B2;outline-offset:2px}
+  @media(max-width:660px) {
+    .wrap {padding:12px 12px 36px}
+    .top-nav,.pane-title,.time-strip,.code-tabs {flex-wrap:wrap}
+    .card,.pane,.notes-grid > * {min-width:0;overflow-wrap:anywhere}
+    .pane,.note-card,.terms-card {overflow-x:auto}
+    .pill,.refs-list a {white-space:normal;overflow-wrap:anywhere}
+    .terms-card summary {letter-spacing:.025em}
+    table.audit {min-width:520px}
+    canvas {max-width:100%}
+  }
 </style>
 </head>
 <body>
@@ -266,7 +280,7 @@
     <div>
       <a href="index.html">← Back to Notes</a>
       <span style="margin:0 8px;opacity:0.4;">·</span>
-      <span>Part II · Calibration &amp; Uncertainty · Module 9 of 15</span>
+      <span>Part II · Calibration &amp; Uncertainty · M9 · 10 of 15</span>
     </div>
     <button type="button" class="font-btn" id="fontToggleBtn" aria-pressed="false">Dyslexia-friendly font</button>
   </nav>
@@ -308,37 +322,37 @@
           <span>2D Log-Posterior Contours (I<sub>max</sub>, k<sub>a</sub>)</span>
           <span>chain 1 = teal · chain 2 = ink</span>
         </div>
-        <canvas id="postCanvas"></canvas>
+        <canvas id="postCanvas" aria-label="Posterior density and random walks" aria-describedby="mAcc mKa mNeff mRhat conjEq">Posterior density and random walks</canvas>
       </div>
       <div class="pane">
         <div class="pane-title">
           <span>Trace Plots (burn-in shaded)</span>
           <span>k<sub>a</sub> (1/h) &amp; I<sub>max</sub></span>
         </div>
-        <canvas id="traceCanvas"></canvas>
+        <canvas id="traceCanvas" aria-label="Absorption rate traces" aria-describedby="mAcc mKa mNeff mRhat conjEq">Absorption rate traces</canvas>
 
         <div class="pane-title" style="margin-top:12px;">
           <span>Data &amp; Posterior Draws</span>
           <span>gray = sampled curves</span>
         </div>
-        <canvas id="fitCanvas"></canvas>
+        <canvas id="fitCanvas" aria-label="Fitted biomarker response" aria-describedby="mAcc mKa mNeff mRhat conjEq">Fitted biomarker response</canvas>
       </div>
     </div>
 
     <div class="knob-strip">
       <div class="knob">
         <label>Proposal step scale <span id="stepVal">1.0×</span></label>
-        <input type="range" id="stepSlider" min="0.1" max="5.0" step="0.1" value="1.0">
+        <input type="range" id="stepSlider" aria-label="Proposal step scale" min="0.1" max="5.0" step="0.1" value="1.0">
         <div class="ksub">Compare 0.1× (high autocorrelation) vs. 5.0× (frequent rejections).</div>
       </div>
       <div class="knob">
         <label><span>Prior SD on log(k<sub>a</sub>)</span><span id="priorSdVal">0.70</span></label>
-        <input type="range" id="priorSdSlider" min="0.15" max="2.20" step="0.05" value="0.70">
+        <input type="range" id="priorSdSlider" aria-label="Prior SD on log absorption rate" min="0.15" max="2.20" step="0.05" value="0.70">
         <div class="ksub">Compare 0.20 (tight) vs. 2.00 (wide)</div>
       </div>
       <div class="knob">
         <label>Burn-in discarded <span id="burnVal">120</span></label>
-        <input type="range" id="burnSlider" min="0" max="500" step="20" value="120">
+        <input type="range" id="burnSlider" aria-label="Burn-in steps" min="0" max="500" step="20" value="120">
         <div class="ksub">Early steps before the chains reach the high-probability ridge</div>
       </div>
     </div>
@@ -347,7 +361,7 @@
       <div class="metric" id="mAcc">
         <div class="m-lbl">Acceptance rate</div>
         <div class="m-val">—</div>
-        <div class="m-sub">sweet spot: 0.20–0.50</div>
+        <div class="m-sub">chain 1 · random walk</div>
       </div>
       <div class="metric" id="mImax">
         <div class="m-lbl">I<sub>max</sub> median [95%]</div>
@@ -367,11 +381,12 @@
       <div class="metric" id="mRhat">
         <div class="m-lbl">R̂ (2 chains)</div>
         <div class="m-val">—</div>
-        <div class="m-sub">target &lt; 1.01–1.05</div>
+        <div class="m-sub">classical R̂ for kₐ</div>
       </div>
     </div>
   </div>
 
+  <p class="bench-text">Changing either prior control starts both chains over. The medians, central intervals and rough autocorrelation estimate of effective size use chain 1. Only classical R̂ uses both chains here. For reporting I would run four dispersed chains and look at rank-normalized split R̂ and both bulk and tail effective sizes.</p>
   <!-- PREDICT FIRST -->
   <div class="bet-card">
     <div class="pane-title" style="color:#7d5f0b;margin-bottom:2px;">
@@ -387,7 +402,7 @@
       <button class="bet-opt" data-ok="false">Acceptance rate doesn't affect MCMC efficiency</button>
     </div>
     <div class="bet-reveal" id="betReveal">
-      Drag <em>Proposal step scale</em> down to <code>0.1×</code> and click <code>+500 steps</code>: acceptance soars above 85%, yet the trace plot looks like a slow wandering caterpillar and <code>n_eff</code> collapses. Typical random-walk targets sit around <code>0.20–0.50</code>.
+      Drag <em>Proposal step scale</em> down to <code>0.1×</code> and click <code>+500 steps</code>: acceptance can rise, yet the trace plot looks like a slow wandering caterpillar and <code>n_eff</code> collapses. Typical random-walk targets sit around <code>0.20–0.50</code>.
     </div>
   </div>
 
@@ -403,7 +418,7 @@
           <span>Density Comparison</span>
           <span>gray = prior · orange = likelihood · teal = posterior</span>
         </div>
-        <canvas id="conjCanvas"></canvas>
+        <canvas id="conjCanvas" aria-label="Prior, likelihood and posterior" aria-describedby="mAcc mKa mNeff mRhat conjEq">Prior, likelihood and posterior</canvas>
         <div class="math-eq" id="conjEq"></div>
       </div>
       <div class="pane">
@@ -411,19 +426,19 @@
         <div class="conj-knobs">
           <div class="knob">
             <label><span>Prior mean μ<sub>0</sub></span><span id="cMu0V">1.0</span></label>
-            <input type="range" id="cMu0" min="-1" max="4" step="0.1" value="1.0">
+            <input type="range" id="cMu0" aria-label="Prior mean" min="-1" max="4" step="0.1" value="1.0">
           </div>
           <div class="knob">
             <label><span>Prior SD σ<sub>0</sub></span><span id="cSd0V">0.8</span></label>
-            <input type="range" id="cSd0" min="0.2" max="2.5" step="0.05" value="0.8">
+            <input type="range" id="cSd0" aria-label="Prior SD" min="0.2" max="2.5" step="0.05" value="0.8">
           </div>
           <div class="knob">
             <label><span>Data estimate θ̂</span><span id="cThV">3.0</span></label>
-            <input type="range" id="cTh" min="-1" max="5" step="0.1" value="3.0">
+            <input type="range" id="cTh" aria-label="Data estimate" min="-1" max="5" step="0.1" value="3.0">
           </div>
           <div class="knob">
             <label><span>Data SE s</span><span id="cSV">0.6</span></label>
-            <input type="range" id="cS" min="0.15" max="2.0" step="0.05" value="0.6">
+            <input type="range" id="cS" aria-label="Standard error" min="0.15" max="2.0" step="0.05" value="0.6">
           </div>
         </div>
       </div>
@@ -491,6 +506,7 @@
           <button type="button" class="btn" data-lang="stan">Stan</button>
         </div>
       </div>
+      <p class="bench-text">Code excerpt · supply the model, data and libraries used in the calculation.</p>
       <pre class="code-snip" id="codeSnip"></pre>
     </article>
   </section>
@@ -506,6 +522,13 @@
   </section>
 
 
+  <details class="terms-card apply-skill">
+    <summary>Try it on your model · mcmc-diagnostics</summary>
+    <p><a href="https://github.com/chloelzebub/blog-code/blob/main/skills/mcmc-diagnostics/SKILL.md">Open the skill file</a> · <a href="https://github.com/chloelzebub/blog-code/tree/main/skills/mcmc-diagnostics/validation">Tests and examples</a></p>
+    <p>Give an assistant the file and the question. Give the sampler, chain summaries and quantity to report.</p>
+    <blockquote>Four random walks gave 3% acceptance, split R̂ = 1.0062 and basic effective size 226. Can I report a 95% interval?</blockquote>
+    <p><strong>What I’d look for</strong> · Hold the interval. The chains agree on one summary but move rarely. Inspect the traces, retune and rerun. Check bulk and tail effective sizes and the precision of the endpoints.</p>
+  </details>
   <nav class="mod-nav" aria-label="Module sequence">
     <a href="m8-sampling.html" style="color:var(--ink);text-decoration:none;font-weight:600;">← M8 · Sampling</a>
     <span style="font-weight:700;">M9 · Bayesian estimation</span>
@@ -581,6 +604,7 @@
 
   function resetChains() {
     state.rng = IC.mulberry32(42);
+    if (!state.playing) document.getElementById("btnPlay").textContent = "Resume";
     const starts = [[0.32, 0.72], [0.76, 0.12]]; // dispersed start points
     state.chains = starts.map(([i0, k0]) => ({
       cur: [i0, k0],
@@ -615,7 +639,7 @@
       if (ch.recentRejects.length > 40) ch.recentRejects.shift();
     }
     ch.hist.push({ i: ch.cur[0], k: ch.cur[1] });
-    if (ch.hist.length > 2600) ch.hist.shift();
+    // Retain the original burn-in even when the reader requests extra batches.
   }
 
   function stepAll(n) {
@@ -675,26 +699,26 @@
     document.getElementById("iterPill").textContent = `iter: ${c0.total}`;
     const accRate = c0.total ? c0.acc / c0.total : 0;
     const mAcc = document.getElementById("mAcc");
-    mAcc.className = "metric " + (accRate >= 0.20 && accRate <= 0.52 ? "good" : "bad");
+    mAcc.className = "metric " + (accRate >= 0.20 && accRate <= 0.50 ? "good" : "bad");
     mAcc.querySelector(".m-val").textContent = c0.total ? (accRate * 100).toFixed(0) + "%" : "—";
 
-    const burn = Math.min(state.burnIn, Math.max(0, c0.hist.length - 10));
+    const burn = state.burnIn + 1;
     const iSamples = c0.hist.slice(burn).map(d => d.i);
     const kSamples = c0.hist.slice(burn).map(d => d.k);
-    if (c0.hist.length > state.burnIn + 15) {
+    if (iSamples.length >= 20) {
       document.getElementById("mImax").querySelector(".m-val").textContent =
         `${quantile(iSamples, 0.5).toFixed(2)} [${quantile(iSamples, 0.025).toFixed(2)}, ${quantile(iSamples, 0.975).toFixed(2)}]`;
       document.getElementById("mKa").querySelector(".m-val").textContent =
         `${quantile(kSamples, 0.5).toFixed(2)} [${quantile(kSamples, 0.025).toFixed(2)}, ${quantile(kSamples, 0.975).toFixed(2)}]`;
       const neff = effSampleSize(kSamples);
       const mN = document.getElementById("mNeff");
-      mN.className = "metric " + (neff >= 80 ? "good" : "bad");
+      mN.className = "metric";
       mN.querySelector(".m-val").textContent = String(neff);
 
       const rh = rHat(state.chains.map(c => c.hist.slice(burn).map(d => d.k)));
       const mR = document.getElementById("mRhat");
       if (isFinite(rh)) {
-        mR.className = "metric " + (rh < 1.05 ? "good" : "bad");
+        mR.className = "metric " + (rh <= 1.01 ? "good" : "bad");
         mR.querySelector(".m-val").textContent = rh.toFixed(3);
       } else {
         mR.className = "metric"; mR.querySelector(".m-val").textContent = "—";
@@ -904,7 +928,7 @@
 
     // Draw up to 18 posterior curves after burn-in
     const c0 = state.chains[0];
-    const pool = c0.hist.slice(Math.min(state.burnIn, Math.max(0, c0.hist.length - 1)));
+    const pool = c0.hist.slice(state.burnIn + 1);
     const stride = Math.max(1, Math.floor(pool.length / 18));
     ctx.save();
     ctx.strokeStyle = "rgba(0, 158, 115, 0.22)";
@@ -991,6 +1015,7 @@
   // Controls & Loop
   // ---------------------------------------------------------------------------
   document.getElementById("btnPlay").addEventListener("click", e => {
+    if (!state.playing && state.chains[0].total >= 2400) resetChains();
     state.playing = !state.playing;
     e.currentTarget.textContent = state.playing ? "Pause" : "Resume";
     e.currentTarget.classList.toggle("active", state.playing);
@@ -1010,8 +1035,7 @@
     state.priorMean = state.priorMean === 0.30 ? 0.65 : 0.30;
     e.currentTarget.textContent = `Prior center: ${state.priorMean.toFixed(2)}`;
     e.currentTarget.classList.toggle("active", state.priorMean > 0.35);
-    invalidateContour();
-    updateMetrics();
+    resetChains();
     drawAll();
   });
   document.getElementById("btnReset").addEventListener("click", () => { resetChains(); drawAll(); });
@@ -1023,14 +1047,14 @@
   document.getElementById("priorSdSlider").addEventListener("input", e => {
     state.priorSd = parseFloat(e.target.value);
     document.getElementById("priorSdVal").textContent = state.priorSd.toFixed(2);
-    invalidateContour();
-    drawPosterior();
+    resetChains();
+    drawAll();
   });
   document.getElementById("burnSlider").addEventListener("input", e => {
     state.burnIn = parseInt(e.target.value, 10);
     document.getElementById("burnVal").textContent = String(state.burnIn);
     updateMetrics();
-    drawTraces();
+    drawAll();
   });
 
   ["cMu0", "cSd0", "cTh", "cS"].forEach(id => {
@@ -1120,6 +1144,13 @@ model {
 
   let frame = 0;
   function loop() {
+    if (state.playing && state.chains[0].total >= 2400) {
+      state.playing = false;
+      const play = document.getElementById("btnPlay");
+      play.textContent = "Run again";
+      play.classList.remove("active");
+      drawAll();
+    }
     if (state.playing && state.chains[0].total < 2400) {
       stepAll(3);
       if (++frame % 2 === 0) drawAll();
@@ -1128,6 +1159,7 @@ model {
   }
 
   resetChains();
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.getElementById("btnPlay").click();
   stepAll(60);
   drawAll();
   drawConjugate();

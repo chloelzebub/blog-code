@@ -24,7 +24,7 @@ ALL VALIDATION CHECKS PASSED.
 
 - Confirms rank-normalized split-`R̂`, lag-autocorrelation ESS, acceptance rate, and posterior contraction
   behave sensibly across healthy, sticky, dense, and sparse 1D random-walk chains.
-- Note from Check 2: all 4 chains happened to sit in the same basin so `split-Rhat` alone stayed close to
-  `1.006`, while acceptance (`0.030`) and ESS (`226`) caught the sticky sampler—showing why `R̂` must never
-  be read without `n_eff` and acceptance rate.
+- In check 2 the split statistic was 1.0062, acceptance 0.030 and basic ESS 226.
+  The acceptance rate and estimated efficiency flagged the problem. The script does not compute
+  folded R̂ or separate bulk and tail ESS. M9 uses two chains and classical R̂ for illustration.
 - Does **not** test HMC/NUTS divergences, multimodal posteriors, or high-dimensional ODEs.
