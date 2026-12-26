@@ -18,6 +18,10 @@ assistant reads the full instructions and not a shortened version of them.
 | `mechanistic-multiverse-analysis/` | post 03 | keep assumptions on a switchboard and report which predictions depend on them | 1 planted-truth trial, 1 wording test of Part 1 |
 | `numerical-checks/` | posts 01 to 03 | separate a result from a numerical artifact before reporting it | 1 planted-bug test, 1 comparison with and without the file |
 | `prior-work-check/` | how the posts were written | find the relatives of an idea before a write-up says "I propose" | 1 known-answer test |
+| `identifiability-audit/` | notes M7, M11, M12 | check whether equations and data can separate fitted parameters | 3 planted-truth cases (flip-flop, turnover scaling, 1- vs. 2-dose E<sub>max</sub>) |
+| `error-and-shrinkage-check/` | notes M6, M13 | audit residual weighting, BLQ censoring (M1 vs. M3), and `η`-shrinkage | 3 planted-truth cases (fan test, BLQ bias, dense vs. sparse EBEs) |
+| `mcmc-diagnostics/` | notes M9, M10 | check split-`R̂`, `n_eff`, acceptance, contraction, and interval labels | 3 synthetic 4-chain RWMH cases |
+| `credibility-matrix/` | notes M14 | frame Context of Use, 3×3 risk tier (V&amp;V 40 / ICH M15), and STOP/PASS gates | 5 risk-matrix cases + 4 planted verification bugs |
 
 The tests and what each one failed to show are written up in the `validation/` folder inside each skill, with the
 scripts that produced the numbers and the scripts that build the test cases. The check scripts written by the
