@@ -9,6 +9,12 @@ Source: **Modeling notes** by Chloe George, [M7](https://chloelzebub.github.io/n
 built on Bellman & Åström (1970), Brun et al. (2001), Gutenkunst et al. (2007), Raue et al. (2009),
 and Castro & de Boer (2020). License: MIT.
 
+## When you have the data
+
+I can have two well separated columns at one fit and still have a second fit across the room. Try the example before you decide that a full-rank matrix settles the question.
+
+For a numerical task, start with the [bundled Python tools](scripts/identifiability.py). **Call the existing functions for the parts they cover.** Read [the example and conventions](references/running.md) before writing a wrapper. Keep your data, units and decision rule. If the model or estimator needs something different, explain the difference and adapt that part. Keep the helper alongside any program that imports it. For a conceptual question, use the checks below.
+
 ## What this file is
 
 A working aid, not a product. It helps two readers at once:
@@ -137,4 +143,6 @@ pin down, what they do *not* pin down, and which single measurement would unlock
   3. Oral PK → Biomarker `E_max` (low dose only peaking at `0.66× IC₅₀` vs. two doses peaking at `0.66×` and
      `6.6× IC₅₀`) — verified two-dose design collapses collinearity between `(I_max, IC₅₀)` and tightens
      the profile in that example. M12 starts with the high dose instead and also estimates absorption and noise.
-- Not yet tested on blind external real-world clinical data or non-Claude assistants.
+- Not yet tested on blind external real-world clinical data.
+
+[Run the executable checks](validation/test_geometry.py) from this folder. The examples use synthetic data.

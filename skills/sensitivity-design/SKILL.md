@@ -1,6 +1,6 @@
 ---
 name: sensitivity-design
-description: Use to design or audit a sensitivity analysis when deciding which inputs drive a particular prediction. Covers local derivatives, one-at-a-time changes, Morris screening and Sobol indices.
+description: Use to run, design or audit a sensitivity analysis when deciding which inputs drive a prediction or which assumptions could reverse a decision. Covers local derivatives, one-at-a-time changes, Morris screening, Sobol indices, run archives and decision thresholds.
 ---
 
 # Which parameter matters for this prediction?
@@ -8,6 +8,10 @@ description: Use to design or audit a sensitivity analysis when deciding which i
 From *Modeling notes* by Chloe George, [M11](https://chloelzebub.github.io/notes/m11-sensitivity.html), [M12](https://chloelzebub.github.io/notes/m12-identifiability.html). MIT.
 
 “Which parameter matters most?” leaves out half the question. The same offset that cancels out of a drop can matter a great deal for the nadir.
+
+## Before writing code
+
+When the task calls for a numerical analysis, **use the bundled [Python engine](scripts/sensitivity.py) for the parts it covers**. Import it from this skill's scripts directory and call it from a small wrapper. Read [the worked example and conventions](references/using-the-tools.md) first. Check that the design, estimator, input units and computational budget match the question. If a requirement differs, adapt just that part and explain the difference. If you hand someone a program, include the dependency or say where to find it. For a conceptual review, work through the comparison below.
 
 ## State the comparison
 
@@ -17,6 +21,20 @@ Write the observable, summary, time window, dose, units and size of change that 
 - **A finite change.** Perturb one input up and down at a time and give both departures from baseline. This can miss interactions. Check that each perturbed point remains feasible.
 - **Many candidates.** For Morris screening, use several randomized trajectories on the stated scale. Report mean absolute elementary effect and its spread. Large spread can come from curvature, interactions or both.
 - **Variance across a specified population.** For independent inputs with finite nonzero output variance, use matched A and B designs. Replace column j of A with B's column j. With C the hybrid, estimate `S₁ = mean(fB × (fC − fA))/V` and `S_T = mean((fA − fC)²)/(2V)`. Keep row pairings when resampling. Check stability over larger designs or independent randomized replicates. Report raw estimates, including impossible orderings from sampling error. If inputs depend on each other, swapping columns can invent patients. Use meaningful independent drivers, a conditional design or a dependence-aware method and explain what its effects refer to.
+
+## Try it on a model
+
+At four hours I can get a derivative of zero with respect to volume and still change my decision twice by varying volume. Try the [bolus example](scripts/example.py). The cutoff is 1.05 mg/L. Look on both sides of 4 L.
+
+From this skill folder, with NumPy installed, run `python scripts/run.py scripts/example.py results`. Pick a fresh output folder. Add `--plot` for a figure with Matplotlib. To bring your own model, [start here](references/using-the-tools.md). Run only the checks the question calls for.
+
+For a deterministic scalar function of a dictionary, import [sensitivity.py](scripts/sensitivity.py) from the scripts directory. Use `local` for signed derivatives and endpoint changes, `morris` for screening, `scan` for brackets of opposite calls, and `sobol` for independent uniform ranges. For saved runs use `audit` with a trusted manifest, then `archive` with the original base matrices or `indices` with verified aligned outputs. Check the convention first. Keep a failed run visible. A finite grid can miss a crossing.
+
+## Would I make the same call?
+
+If the decision has a cutoff, write the rule, including ties. Report the prediction and its signed distance from the cutoff in each scenario. A response probability of 62% clears a 60% rule by 2 percentage points. A different way of counting response could put it at 57%. A local derivative at the first fit would never visit that second model.
+
+Change the assumption most likely to matter, including structure, measurement or population mix. Refit competing explanations to the same evidence when the change affects the fit. Keep unsupported stress tests separate. Use paired draws where meaningful and check simulation error near the line. For a continuous change bracket a crossing within the plausible range if one exists. For discrete alternatives show both calls. Say which measurement would settle a consequential disagreement. If no call changed, give the range you actually tested.
 
 ## Which columns stayed together?
 
@@ -47,4 +65,6 @@ A peak can move between grid points. Thresholds and events can make a derivative
 
 ## Trials
 
-[An additive, an interacting and an unused input](validation/check.py). The exact finite example checks both orientations and catches a wrong input that passes the spare-column check. It does not estimate sampling error.
+[An additive, an interacting and an unused input](validation/check.py). The exact finite example checks both orientations and catches a wrong input that passes the spare-column check. It does not estimate sampling error. A separate count checks a decision at and around a cutoff.
+
+[Run the tool checks](validation/test_tools.py) with NumPy. They include an exact interacting model, damaged records and a decision with two crossings.

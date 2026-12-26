@@ -9,6 +9,12 @@ Source: **Modeling notes** by Chloe George, [M9](https://chloelzebub.github.io/n
 built on Metropolis et al. (1953), Hastings (1970), Gelman & Rubin (1992), Carpenter et al. (2017),
 Vehtari et al. (2021), and Kennedy & O'Hagan (2001). License: MIT.
 
+## When you have the data
+
+Four traces can look centered on the same number while two chains wander three times as far. I check the distance from the median as well as the values themselves.
+
+For a numerical task, start with the [bundled Python tools](scripts/chains.py). **Call the existing functions for the parts they cover.** Read [the example and conventions](references/running.md) before writing a wrapper. Keep your data, units and decision rule. If the model or estimator needs something different, explain the difference and adapt that part. Keep the helper alongside any program that imports it. For a conceptual question, use the checks below.
+
 ## What this file is
 
 A working aid, not a product. It guards against two classic Bayesian mistakes—trusting an unconverged chain
@@ -88,4 +94,6 @@ data vs. mostly echoed the prior, and (3) which uncertainty layers are inside th
      example tests full bulk and tail ESS.
   3. Sparse vs. dense sampling — verifies posterior contraction clearly jumps from prior-dominated to
      data-dominated.
-- Not yet tested on HMC/NUTS divergent real-world clinical models or non-Claude assistants.
+- Not yet tested on HMC/NUTS divergent real-world clinical models.
+
+[Run the executable checks](validation/test_chains.py) from this folder. The examples use synthetic data.

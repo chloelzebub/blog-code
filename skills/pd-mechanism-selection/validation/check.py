@@ -27,3 +27,12 @@ assert response_a == response_b
 assert tissue_a[0] == 0 and tissue_b[0] == 1
 assert abs(tissue_a[10] - tissue_b[10]) > 0.7
 print("Identical response. Measuring tissue early separates the two idealized stories.")
+
+# Instant damage with delayed disappearance versus delayed loss of viable tissue.
+for t in (0, 1, 4):
+    viable, damage = 7, 3*exp(-t)
+    delayed_loss = 7 + 3*exp(-t)
+    assert viable + damage == delayed_loss
+    assert viable < delayed_loss
+assert 7 + 3*exp(0) == 10
+print("Identical total readings. A viability measurement separates the models.")

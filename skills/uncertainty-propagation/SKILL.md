@@ -18,6 +18,12 @@ I can draw two quite different bands around the same fitted curve. One asks wher
 5. Summarize each layer separately. For alternative structures keep the individual predictions visible. A min–max envelope without probability weights describes disagreement. State what evidence would justify any weights before mixing distributions.
 6. Repeat with more draws or another seed. Count failed solves and investigate whether they remove a tail. Check calibration on withheld outcomes when available, including the denominator and any subgroup with poor coverage.
 
+## Which side did I miss?
+
+For a central 80% interval I expect about 10% below it and 10% above it with continuous observations. I can get 80 out of 100 inside and miss all 20 on the high side. Show both counts, the denominator and the width. Look again by visit, especially during recovery, and by group. For ties or censoring, state the counting rule and compare with the expected counts under the observation model.
+
+Match the check to the forecast. For a new regimen, leave one whole regimen out at a time when the data allow it. Redo fitting and any tuning inside the training split. Keep each person's history intact and resample people together with all their visits when checking precision. For a decision based on several visits, check the event frequency as well. Pointwise coverage cannot tell you how often the same person crosses twice. Once a check changes the band, save fresh data for the next test.
+
 ## Could the failed solves move the endpoint?
 
 Compare the failed fraction with the probability in each tail. For N equally weighted draws, m missing predictions and the empirical quantile at p, take rank `k = ceil(p N)` counting from one. Sort the successful predictions. Put all missing values below them, then above them. The endpoint can run from successful rank `k − m` to rank `k`. A rank outside the successful list leaves that side unresolved unless the model supplies a bound.
@@ -34,4 +40,4 @@ Independent noise can widen an interval for the next measurement even with well 
 
 ## Trials
 
-[Paired draws, a noisy observation and a peak](validation/check.py). The tiny example checks the order of operations. It cannot establish calibration.
+[Paired draws, a noisy observation and a peak](validation/check.py). The tiny example checks the order of operations. It cannot establish calibration. Two intervals with identical coverage miss on different sides.

@@ -35,15 +35,15 @@ assistant reads the full instructions and not a shortened version of them.
 | [`mechanistic-multiverse-analysis`](mechanistic-multiverse-analysis/SKILL.md) | post 03 | keep assumptions on a switchboard and report which predictions depend on them | 1 planted-truth trial, 1 wording test of Part 1 |
 | [`numerical-checks`](numerical-checks/SKILL.md) | posts 01 to 03 | separate a result from a numerical artifact before reporting it | 1 planted-bug test, 1 comparison with and without the file |
 | [`prior-work-check`](prior-work-check/SKILL.md) | how the posts were written | find the relatives of an idea before a write-up says "I propose" | 1 known-answer test |
-| [`identifiability-audit`](identifiability-audit/SKILL.md) | notes M7, M11, M12 | check whether equations and data can separate fitted parameters | 3 planted-truth cases (flip-flop, turnover scaling, 1- vs. 2-dose E<sub>max</sub>) |
+| [`identifiability-audit`](identifiability-audit/SKILL.md) | notes M7, M11, M12 | [check sensitivity columns and refit profiles](identifiability-audit/references/running.md) | scaling, hidden columns, disjoint regions and scan limits |
 | [`error-and-shrinkage-check`](error-and-shrinkage-check/SKILL.md) | notes M6, M13 | audit residual weighting, BLQ censoring (M1 vs. M3), and `η`-shrinkage | 3 planted-truth cases (fan test, BLQ bias, dense vs. sparse EBEs) |
-| [`mcmc-diagnostics`](mcmc-diagnostics/SKILL.md) | notes M9, M10 | check split-`R̂`, `n_eff`, acceptance, contraction, and interval labels | 3 synthetic 4-chain RWMH cases |
+| [`mcmc-diagnostics`](mcmc-diagnostics/SKILL.md) | notes M9, M10 | [check split and folded R̂, bulk and tail ESS and contraction](mcmc-diagnostics/references/running.md) | matched chains, unequal spreads, repeated draws and frozen chains |
 | [`credibility-matrix`](credibility-matrix/SKILL.md) | notes M14 | record the decision, explain risk and separate evidence from planned checks | 9 matrix cells and 5 planted failures |
-| [`model-formulation-audit`](model-formulation-audit/SKILL.md) | notes M1–3 | turn a diagram into rates, ODEs and a balance sheet | two volumes, a baseline and a spike |
-| [`pd-mechanism-selection`](pd-mechanism-selection/SKILL.md) | notes M4–5 | compare explanations for delayed response | two doses, a reversed axis and two sources of delay |
-| [`virtual-cohort-design`](virtual-cohort-design/SKILL.md) | notes M8, M13 | check sampling, joint constraints and selection | strata, shuffled pairs, weights and held-out IDs |
-| [`sensitivity-design`](sensitivity-design/SKILL.md) | notes M11–12 | choose an output, design and interpretation | interaction, reversed formulas, corrupted rows and IDs |
-| [`uncertainty-propagation`](uncertainty-propagation/SKILL.md) | notes M9–10, M13 | decide what belongs in a forecast band | paired draws, peaks, noise and missing predictions |
+| [`model-formulation-audit`](model-formulation-audit/SKILL.md) | notes M1–3 | trace amounts through the equations and into the assay | two volumes, a baseline, a spike and free vs. total readings |
+| [`pd-mechanism-selection`](pd-mechanism-selection/SKILL.md) | notes M4–5 | ask where the delay entered the measured response | peak timing, a reversed axis and damage that stays visible |
+| [`virtual-cohort-design`](virtual-cohort-design/SKILL.md) | notes M8, M13 | [generate dependent draws and check who responds twice](virtual-cohort-design/references/running.md) | joint distributions, exclusions, weighting and repeated visits |
+| [`sensitivity-design`](sensitivity-design/SKILL.md) | notes M11–12 | [run sensitivity analyses](sensitivity-design/references/using-the-tools.md) and check which choices change the call | interactions, damaged runs and two decision reversals |
+| [`uncertainty-propagation`](uncertainty-propagation/SKILL.md) | notes M9–10, M13 | build a forecast band and check both tails | paired draws, peaks, noise, failed solves and one-sided misses |
 
 Open the `validation/` folder next to a file for its examples. The original blog trials include write-ups
 of what the assistants missed. Their own check scripts were not kept.

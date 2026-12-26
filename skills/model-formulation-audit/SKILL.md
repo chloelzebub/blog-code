@@ -1,6 +1,6 @@
 ---
 name: model-formulation-audit
-description: Use when translating a biological diagram or verbal model into compartmental ODEs, or checking an existing flux ledger, units and baseline before fitting.
+description: Use when translating a biological diagram or verbal model into compartmental ODEs, or checking an existing flux ledger, units, observation equations and baseline before fitting.
 ---
 
 # From a drawing to the equations
@@ -16,6 +16,12 @@ I can lose half a dose on paper by drawing one arrow twice, once in amount and o
 3. Write the rate once. For a transfer of amount, enter the same rate with opposite signs. For stoichiometric reactions give the coefficients and conserved moiety. Write `dA/dt = S v`, then the observation equation. For `C=A/V` use `dC/dt=(dA/dt − C dV/dt)/V`. For a bolus record the jump. An infusion needs a rate and start and stop times.
 4. Sum the amount equations, or use the conserved weights. The sum should leave exactly the declared inputs and losses. At each zero boundary, check that the vector field points inward or along it. If removal could empty a pool, specify what happens at depletion.
 5. Substitute the initial state with the intervention off. If it was at equilibrium, each derivative must vanish. Otherwise compare with the intended untreated trajectory. For `dR/dt = k_in − k_out R` at equilibrium, one baseline fixes the ratio. It leaves the time scale free.
+
+## What made it into the tube?
+
+I can move 4 mg out of the free pool and still recover all 10 mg in the assay. Write one sample all the way from the states to the number in the file. Which forms does the assay recover? What volume did the sample come from? Does the reading cover an instant or an interval? Put the error on the scale where it was measured.
+
+Try two states with the same total and a different split. In 2 L, moving from (10, 0) to (6, 4) mg of free and bound material takes a free reading from 5 to 3 mg/L. A total reading stays at 5. If both readings are plausible, show what each predicts before using a falling trace to estimate a loss rate.
 
 ## At the instant something changes
 
@@ -33,4 +39,4 @@ An effect compartment can carry a concentration signal with negligible mass. A r
 
 ## Trials
 
-[Two unequal volumes and a turnover baseline](validation/check.py). The example deliberately omits one volume conversion. These are arithmetic checks on the examples.
+[Two unequal volumes and a turnover baseline](validation/check.py). The example deliberately omits one volume conversion. These are arithmetic checks on the examples. The same transfer gives two assay readings.

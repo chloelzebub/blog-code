@@ -28,3 +28,14 @@ assert ranks(100, 5, Fraction(5, 100)) == (None, 5)
 assert ranks(100, 6, Fraction(95, 100)) == (89, None)
 assert ranks(100, 0, Fraction(1, 2)) == (50, 50)
 print("Three failed solves out of 100 put the 95th percentile at successful rank 92 to 95.")
+
+# Strict misses put endpoints inside the interval.
+def misses(values, low, high):
+    return sum(x < low for x in values), sum(x > high for x in values)
+
+
+balanced = misses(range(100), 10, 89)
+one_sided = misses(range(100), 0, 79)
+assert balanced == (10, 10) and one_sided == (0, 20)
+assert sum(balanced) == sum(one_sided) == 20
+print("Both cover 80 of 100. Upper misses double from 10 to 20.")

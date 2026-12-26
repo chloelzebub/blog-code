@@ -55,3 +55,9 @@ assert f(bad[2][1]) == f(row[17][0])
 assert audit(row, bad) == {(17, 1)}
 assert audit(row, valid[:-1] + [valid[0]]) == {(17, 0), (17, 2)}
 print("The spare check passed. The input audit caught the extra swap and broken IDs.")
+
+# Fixed illustrative counts. The rule includes equality.
+counts = [62, 60, 57]
+assert [n - 60 for n in counts] == [2, 0, -3]
+assert [n >= 60 for n in counts] == [True, True, False]
+print("At least 60 of 100. Margins +2, 0 and -3 give yes, yes and no.")
