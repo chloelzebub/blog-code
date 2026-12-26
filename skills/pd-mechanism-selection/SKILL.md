@@ -20,6 +20,12 @@ The plasma peak came first. That leaves several places to put the delay.
    - For a chain of n equal first-order stages, state which stages count toward the mean delay `n/k`. Specify which damaged or delayed states remain visible in the observation.
 4. Compare under the same residual model and sampling schedule. Plot response against time and concentration with time arrows. Report the predicted difference where the candidate curves separate, with units and sampling uncertainty. Test a held-out exposure if available.
 
+## Spend the next sample on the two explanations still tied
+
+Suppose the lag could lie in distribution or in response turnover. If the relevant tissue is accessible, measure plasma, active exposure at the target and response together on the rise and through recovery, with time-matched controls. Compare the treated and control traces at every visit.
+
+A late tissue peak followed closely by the response favors a distribution delay. If tissue tracks plasma while the response still lags, look downstream. Both delays can coexist. Check whether the tissue assay measures what acts at the target. If it cannot, say which explanations remain tied after the timing test.
+
 ## What to hand back
 
 Give a row per mechanism with the changed equation, the prediction that could rule it out, the observed result and the remaining ambiguity. Name one additional measurement, when to take it and what the alternatives predict there. If the data cannot distinguish them, carry both forward.

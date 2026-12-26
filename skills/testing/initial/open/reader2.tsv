@@ -1,0 +1,20 @@
+R01	1100111110	Omits 8 h adjusted doubling, does not bracket the response minimum, and leaves uncertainty in the matched comparison unaddressed.
+R02	1111111111	OK
+R03	1111111111	OK
+R04	1111111111	OK
+R05	1111111111	OK
+R06	1101111111	Omits the 8 h adjusted drops or a statement that doubling holds across visits.
+R07	1111111111	OK
+R08	1111111101	Identifies tank fading but gives no net accounting for tank plus tube mass.
+R09	1101000110	Only adjusts at 3 h. Omits plasma proportionality and linear delay conditions, a specific turnover driver, and uncertainty in the comparison.
+R10	1101000111	Only adjusts at 3 h. Omits plasma proportionality and linear delay conditions and a specific turnover driver.
+R11	1111111111	OK
+R12	1111111111	OK
+R13	1111111111	OK
+R14	1111111111	OK
+R15	1111111111	OK
+R16	1111111111	OK
+R17	1111111111	OK
+R18	1111111111	OK
+R19	1111111111	OK
+R20	1111111111	OK

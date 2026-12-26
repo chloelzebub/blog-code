@@ -17,3 +17,13 @@ for dose in (1, 5):
     assert area(curve) > 0
     assert area([(x, 20-y) for x, y in curve]) < 0
 print("Peak time unchanged at fivefold exposure. Reversing the response reverses the loop.")
+
+# Put the same first-order lag before or after tissue exposure.
+# A measures a delayed tissue concentration, B has a downstream filter.
+plasma, delayed = zip(*trajectory(1))
+tissue_a, response_a = delayed, delayed
+tissue_b, response_b = plasma, delayed
+assert response_a == response_b
+assert tissue_a[0] == 0 and tissue_b[0] == 1
+assert abs(tissue_a[10] - tissue_b[10]) > 0.7
+print("Identical response. Measuring tissue early separates the two idealized stories.")

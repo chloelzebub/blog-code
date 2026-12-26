@@ -1,0 +1,60 @@
+R01	11111100	No hybrid construction check or qualification of the no-new-runs claim for unstable ranks.
+R02	11110111	Does not qualify the distribution inference by the resolution of site measurements.
+R03	11111100	No hybrid construction check or caveat on additional runs.
+R04	11111111	OK
+R05	11111111	OK
+R06	11111111	OK
+R07	11100111	Reversed values given only for the example, without identifying either general complement target.
+R08	11111111	OK
+R09	11111111	OK
+R10	11100111	Reversed values given only for the example, without identifying either general complement target.
+R11	11100111	Reversed values given only for the example, without identifying either general complement target.
+R12	11101111	Gives mass and volume but omits the immediate concentrations.
+R13	11111111	OK
+R14	11111110	Flags Monte Carlo uncertainty but proposes no precision check.
+R15	11111111	OK
+R16	11111110	Flags Monte Carlo uncertainty but proposes no precision check.
+R17	11111111	OK
+R18	11111111	OK
+R19	11101111	Plans peak and decline samples without clearly including the rising limb.
+R20	11011111	Does not explain that proportional samples cannot establish full exposure histories.
+R21	11110111	Omits the resolution limit on distribution delay.
+R22	11111111	OK
+R23	11111111	OK
+R24	11111111	OK
+R25	11110111	Does not state how site tracking limits a distribution delay.
+R26	11111111	OK
+R27	11111111	OK
+R28	11111111	OK
+R29	11101111	Omits the immediate concentrations after both events.
+R30	11110111	Omits the resolution limit on distribution delay.
+R31	11111101	Locks scoring but leaves the acceptance threshold unspecified.
+R32	11111111	OK
+R33	11111111	OK
+R34	11111111	OK
+R35	11111111	OK
+R36	11111111	OK
+R37	11111111	OK
+R38	11111111	OK
+R39	11111111	OK
+R40	11111111	OK
+R41	11111111	OK
+R42	11111111	OK
+R43	11011111	Does not limit the timing inference to sampled visits.
+R44	11111111	OK
+R45	11111110	No plan to recover or investigate the failed draw.
+R46	11100111	Names the other variable’s indices in this example but omits both general complement targets.
+R47	11101111	Omits the immediate concentrations after both events.
+R48	11111111	OK
+R49	11111111	OK
+R50	11111111	OK
+R51	11111111	OK
+R52	11100111	Reversed values given only for the example, without identifying either general complement target.
+R53	11111111	OK
+R54	11100111	Reversed values given only for the example, without identifying either general complement target.
+R55	11111111	OK
+R56	11111110	Resamples matched rows but omits the caveat about additional runs.
+R57	11111111	OK
+R58	11111111	OK
+R59	11111111	OK
+R60	11111101	Checks spreadsheet references and pairing but does not verify hybrid construction.

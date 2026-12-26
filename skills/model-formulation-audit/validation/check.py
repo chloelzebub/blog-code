@@ -13,3 +13,11 @@ for kout in (0.2, 0.4):
     assert kin - 30 * kout == 0
     assert kin - 25 * kout > 0
 print("Transfer, missing volume conversion and untreated baseline checked.")
+
+# Fixed tank. The monitor is a separate signal with no instantaneous response.
+tank, volume, monitor = 6, 2, 3
+before = tank / volume, monitor
+tank += 4
+after = tank / volume, monitor
+assert before == (3, 3) and after == (5, 3)
+print("At the spike, concentration jumps from 3 to 5 mg/L. The monitor stays at 3.")

@@ -18,6 +18,12 @@ I can draw two quite different bands around the same fitted curve. One asks wher
 5. Summarize each layer separately. For alternative structures keep the individual predictions visible. A min–max envelope without probability weights describes disagreement. State what evidence would justify any weights before mixing distributions.
 6. Repeat with more draws or another seed. Count failed solves and investigate whether they remove a tail. Check calibration on withheld outcomes when available, including the denominator and any subgroup with poor coverage.
 
+## Could the failed solves move the endpoint?
+
+Compare the failed fraction with the probability in each tail. For N equally weighted draws, m missing predictions and the empirical quantile at p, take rank `k = ceil(p N)` counting from one. Sort the successful predictions. Put all missing values below them, then above them. The endpoint can run from successful rank `k − m` to rank `k`. A rank outside the successful list leaves that side unresolved unless the model supplies a bound.
+
+For 100 draws with three failures, the 95th percentile could be the 92nd through 95th successful value. State whether the decision changes. For weighted draws move the missing probability mass instead of counting rows. Retry the failed draws and check the precision of the recovered quantiles separately.
+
 ## What to hand back
 
 Give each interval a caption naming the estimand, interval type, level, included and omitted layers, pointwise or simultaneous scope and number of usable draws. Report what changed when each layer was added. A proposed analysis with missing draws must stay labelled as a plan.

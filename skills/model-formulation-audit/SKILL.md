@@ -17,6 +17,12 @@ I can lose half a dose on paper by drawing one arrow twice, once in amount and o
 4. Sum the amount equations, or use the conserved weights. The sum should leave exactly the declared inputs and losses. At each zero boundary, check that the vector field points inward or along it. If removal could empty a pool, specify what happens at depletion.
 5. Substitute the initial state with the intervention off. If it was at equilibrium, each derivative must vanish. Otherwise compare with the intended untreated trajectory. For `dR/dt = k_in − k_out R` at equilibrium, one baseline fixes the ratio. It leaves the time scale free.
 
+## At the instant something changes
+
+Give the coder an event list. End the integration step at each jump or rate switch, apply simultaneous actions in the specified order, then restart. If the order matters and the protocol is silent, show both readings. Stop a pump at depletion before a numerical step can take the amount below zero.
+
+Give one number the coder can check. In a fixed 2 L tank containing 6 mg, an instantaneous 4 mg addition takes the concentration from 3 to 5 mg/L. A lagged monitor stays at its previous reading at that instant. Label the sample before or after the jump.
+
 ## What to hand back
 
 Return the ledger, equations, observation map and a short balance sheet with units, boundary behavior and the untreated check. Show the first term that fails and the smallest repair. Keep alternative explanations separate when the drawing leaves a choice open. State which checks were algebraic, simulated or still pending.

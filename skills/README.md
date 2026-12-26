@@ -9,6 +9,8 @@ These are working aids, not products. Each proposes and shows its evidence; the 
 what it was tested on and where it stops, under "Where this breaks" and "Trials". Keep those sections when
 editing.
 
+[Compare the replies blind](testing/README.md) or read the [trial summary](TRIALS.md).
+
 ## Try one
 
 Open the linked file, give the full text to an assistant that can read instructions and add the question.
@@ -37,11 +39,11 @@ assistant reads the full instructions and not a shortened version of them.
 | [`error-and-shrinkage-check`](error-and-shrinkage-check/SKILL.md) | notes M6, M13 | audit residual weighting, BLQ censoring (M1 vs. M3), and `η`-shrinkage | 3 planted-truth cases (fan test, BLQ bias, dense vs. sparse EBEs) |
 | [`mcmc-diagnostics`](mcmc-diagnostics/SKILL.md) | notes M9, M10 | check split-`R̂`, `n_eff`, acceptance, contraction, and interval labels | 3 synthetic 4-chain RWMH cases |
 | [`credibility-matrix`](credibility-matrix/SKILL.md) | notes M14 | record the decision, explain risk and separate evidence from planned checks | 9 matrix cells and 5 planted failures |
-| [`model-formulation-audit`](model-formulation-audit/SKILL.md) | notes M1–3 | turn a diagram into rates, ODEs and a balance sheet | two volumes and a baseline |
-| [`pd-mechanism-selection`](pd-mechanism-selection/SKILL.md) | notes M4–5 | compare explanations for delayed response | two doses and a reversed axis |
-| [`virtual-cohort-design`](virtual-cohort-design/SKILL.md) | notes M8, M13 | check sampling, joint constraints and selection | 64 strata, shuffled pairs and weights |
-| [`sensitivity-design`](sensitivity-design/SKILL.md) | notes M11–12 | choose an output, design and interpretation | exact interaction and unused input |
-| [`uncertainty-propagation`](uncertainty-propagation/SKILL.md) | notes M9–10, M13 | decide what belongs in a forecast band | paired draws, peaks and noise |
+| [`model-formulation-audit`](model-formulation-audit/SKILL.md) | notes M1–3 | turn a diagram into rates, ODEs and a balance sheet | two volumes, a baseline and a spike |
+| [`pd-mechanism-selection`](pd-mechanism-selection/SKILL.md) | notes M4–5 | compare explanations for delayed response | two doses, a reversed axis and two sources of delay |
+| [`virtual-cohort-design`](virtual-cohort-design/SKILL.md) | notes M8, M13 | check sampling, joint constraints and selection | strata, shuffled pairs, weights and held-out IDs |
+| [`sensitivity-design`](sensitivity-design/SKILL.md) | notes M11–12 | choose an output, design and interpretation | interaction, reversed formulas, corrupted rows and IDs |
+| [`uncertainty-propagation`](uncertainty-propagation/SKILL.md) | notes M9–10, M13 | decide what belongs in a forecast band | paired draws, peaks, noise and missing predictions |
 
 Open the `validation/` folder next to a file for its examples. The original blog trials include write-ups
 of what the assistants missed. Their own check scripts were not kept.
@@ -113,7 +115,6 @@ list what was not read or not searched.
 
 I started with four skills from the posts and the work around them. The notes added four diagnostic
 skills and five more on formulation, PD mechanisms, cohorts, sensitivity and uncertainty. I use an LLM
-to help draft the files. Each of the five new skills has a small synthetic check. I also wanted to see
-what a separate assistant would do with just the instructions and one question per file. The
-[trial record](TRIALS.md) shows what it got right and what needed clarifying. These examples say
-little about how the files will fare on unfamiliar clinical data.
+to help draft the files. Each of the five new skills has a small synthetic check. The [trial record](TRIALS.md)
+compares replies to the same questions with the original files, with the revisions and without either.
+These examples say little about how the files will fare on unfamiliar clinical data.

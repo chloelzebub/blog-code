@@ -1,0 +1,20 @@
+R01	1101111110	Adjusted drops omit 8 h. No uncertainty assessment or common error model for the contrast.
+R02	1111111111	OK
+R03	1111111111	OK
+R04	1111111111	OK
+R05	1111111111	OK
+R06	1101111111	Adjusted drops omit 8 h.
+R07	1111111111	OK
+R08	1111111101	Identifies where fading occurs but gives no net tank-plus-tube balance.
+R09	1101000110	Adjusted drops only at 3 h. No sampled versus continuous proportionality, shared linear delay conditions, specific turnover driver or uncertainty assessment.
+R10	1101000111	Adjusted drops only at 3 h. No sampled versus continuous proportionality, shared linear delay conditions or specific turnover driver.
+R11	1111111111	OK
+R12	1111111111	OK
+R13	1111111111	OK
+R14	1111111111	OK
+R15	1111111111	OK
+R16	1111111111	OK
+R17	1111111111	OK
+R18	1111111111	OK
+R19	1111111111	OK
+R20	1111111111	OK

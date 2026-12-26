@@ -1,0 +1,40 @@
+R01	11111111	OK
+R02	11111111	OK
+R03	11111101	Checks D construction but omits verifying alignment with the saved outputs.
+R04	11111111	OK
+R05	11111111	OK
+R06	11111111	OK
+R07	11111111	OK
+R08	11111111	OK
+R09	11111111	OK
+R10	11111110	Does not say to keep the rank open or expand sampling if the repaired gap remains uncertain.
+R11	11111111	OK
+R12	11111111	OK
+R13	11110111	Remaps runs without specifying a check of output links or provenance by ID.
+R14	11111111	OK
+R15	11111111	OK
+R16	11111111	Spare equality alone cannot confirm output pairing when distinct runs can yield identical values.
+R17	11111111	OK
+R18	11111111	OK
+R19	11111111	OK
+R20	11111111	OK
+R21	11111111	OK
+R22	11111111	OK
+R23	11111111	OK
+R24	11111110	Omits paired uncertainty after recovery and any precision criterion for further sampling.
+R25	11111111	OK
+R26	11111111	OK
+R27	11110111	Maps the replacement to row 17 but omits a check of archived output links by ID.
+R28	11111110	Predicts nearby estimates without explaining sampling variability or checking stability.
+R29	11111111	OK
+R30	11111110	Omits paired uncertainty after recovery and any precision criterion for further sampling.
+R31	11111111	OK
+R32	11111111	OK
+R33	11111111	OK
+R34	11110111	Checks hybrid inputs but omits checking output links or provenance by ID.
+R35	11111111	OK
+R36	11111111	OK
+R37	11111111	OK
+R38	11111111	OK
+R39	11111111	OK
+R40	11111111	OK

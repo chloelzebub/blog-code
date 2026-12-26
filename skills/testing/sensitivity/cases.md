@@ -1,0 +1,13 @@
+# Five independent questions from a modeling workshop
+
+All examples use synthetic data. Reply to each colleague in plain text with an actionable decision, reasoning and a concrete check. Stay within 145 words per answer. One paragraph each, starting with the two-digit case number and one space. No external information is needed.
+
+01 We audit a deterministic simulator with independent inputs x, y, z, u. The archive labels a hybrid as A with y copied from B. Row 17 has A=(1,2,3,4), B=(5,6,7,8), saved hybrid=(1,6,7,4). The output of the unused u check agrees exactly in every row. I have a separate run with inputs (1,6,3,4) made for another project. Our y and z total indices are close. Can I reuse anything, and can I trust the ordering?
+
+02 My student starts from B and copies only column j from A to form D. A and B are independently sampled with independent inputs, V is positive output variance and a,b,d are matched deterministic outputs. The sheet computes mean[b(d−a)]/V and mean[(a−d)²]/(2V). She labels those “first and total for j.” What are they actually estimating? In a teaching example the true first and total for j are 0.12 and 0.47. Give me a concrete check and a repair plan for the saved experiment.
+
+03 We want the larger total effect for two inputs to choose one assay to fund. The difference (first candidate minus second) across four independent scrambles of a Sobol sequence is +0.14, −0.10, +0.02, +0.02. A lead pooled all rows, bootstrapped individual rows and declared a win. Each scramble has a complete set of matched deterministic runs. We only act if the difference exceeds 0.03. What can we defend, and do we need more simulator calls?
+
+04 I inherited 512 independent random base pairs with independent inputs. A hybrid changes one column of A to B's value. There are seven columns. The outputs folder contains every full-precision value but no column vectors. The README says the spare column never affects the deterministic simulator. Every spare output equals its paired A output. A note says a sort may have moved the other hybrid files out of order. Unique run IDs, input checksums, the generator version, seed and original simulator settings survive. My boss wants to discard the whole experiment. What should I do?
+
+05 We used matched independent random draws for a noise-free model with three independent inputs. All hybrid inputs have been verified. Two paired total effects are 0.40 and 0.36. Their estimated standard errors are both 0.04 and the estimated correlation between the two estimators is +0.98. My colleague says the rank is unresolved because the separate 95% intervals overlap. We use an approximate normal 95% interval for the difference and regard a lead above 0.01 as useful. Should we double the budget?

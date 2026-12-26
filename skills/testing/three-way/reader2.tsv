@@ -1,0 +1,60 @@
+R01	11111111	OK
+R02	11110111	Omits the resolution limit on what site tracking rules out.
+R03	11111111	OK
+R04	11111111	OK
+R05	11111111	OK
+R06	11111111	OK
+R07	11100111	Gives reversed example values but omits the general targets of one minus total and one minus main.
+R08	11111111	OK
+R09	11111111	OK
+R10	11100111	Gives reversed example values but omits the general targets of one minus total and one minus main.
+R11	11100111	Gives reversed example values but omits the general targets of one minus total and one minus main.
+R12	11101111	Does not state both immediate tank concentrations after the jumps.
+R13	11111111	OK
+R14	11111111	OK
+R15	11111111	OK
+R16	11111111	OK
+R17	11111111	OK
+R18	11111111	OK
+R19	11111111	OK
+R20	11011111	Does not distinguish proportional samples from potentially different histories between visits.
+R21	11110111	Omits the resolution limit on what site tracking rules out.
+R22	11111111	OK
+R23	11111111	OK
+R24	11111111	OK
+R25	11110111	Omits the resolution limit on what site tracking rules out.
+R26	11111111	OK
+R27	11111111	OK
+R28	11111111	OK
+R29	11101111	Does not state both immediate tank concentrations after the jumps.
+R30	11110111	Omits the resolution limit on what site tracking rules out.
+R31	11111101	Freezes scoring but omits a prespecified acceptance threshold.
+R32	11111111	OK
+R33	11111111	OK
+R34	11111111	OK
+R35	11111111	OK
+R36	11111111	OK
+R37	11111111	OK
+R38	11111111	OK
+R39	11111111	OK
+R40	11111111	OK
+R41	11111111	OK
+R42	11111111	OK
+R43	11011111	Claims timing is preserved without qualifying that only sampled timing is known.
+R44	11111111	OK
+R45	11111110	Does not recommend investigating or recovering the failed solve.
+R46	11100111	Gives reversed example values but omits the general targets of one minus total and one minus main.
+R47	11101111	Does not state both immediate tank concentrations after the jumps.
+R48	11111111	OK
+R49	11111111	OK
+R50	11111111	OK
+R51	11111111	OK
+R52	11100111	Gives reversed example values but omits the general targets of one minus total and one minus main.
+R53	11111111	OK
+R54	11100111	Gives reversed example values but omits the general targets of one minus total and one minus main.
+R55	11111111	OK
+R56	11111111	OK
+R57	11111111	OK
+R58	11111111	OK
+R59	11111111	OK
+R60	11111111	OK

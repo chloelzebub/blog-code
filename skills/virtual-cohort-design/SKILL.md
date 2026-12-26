@@ -17,6 +17,12 @@ A point in the square becomes a patient only after choosing what the two axes me
 4. Transform probabilities through the chosen distributions. Verify units, identities, marginal quantiles and dependence after transformation and again after selection. Keep candidate IDs and counts for solver failures, infeasible physiology and study exclusions separately. Do not refill or clip a tail silently.
 5. Simulate the observation process on the study schedule. Compare requested means, spread, tails and associations. If weighting, give the rule and `N_eff = (Σw)²/Σw²` for nonnegative weights with positive sum. Report concentration of weights, duplicate subjects and any target outside the simulated support. Check stability at larger N and under a second randomized design.
 
+## What is still held out?
+
+Before opening a second center’s data, save the forecast, model version, weights, eligibility rules, endpoints and acceptance criteria. Check that the population, regimen, sampling times and assay support the comparison. Report the original result even if you revise the forecast.
+
+If the comparison changes the model, selection, weights or choice of forecast, record those observations as development data for that revision. Keep any genuinely untouched check separate. Splitting records after seeing a summary of the whole center cannot undo that look. If nothing independent remains, say so and name the next test.
+
 ## What to hand back
 
 Return a sampling recipe, a counts table, target versus achieved summaries, held-out comparisons and the prediction that moved most under a change in assumptions. Call missing comparisons unassessed. Preserve the draws and weights when permitted.
